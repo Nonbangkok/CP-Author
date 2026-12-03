@@ -6,7 +6,7 @@
     {
       "slug": "mst",
       "title": "Minimum Spanning Tree (Kruskal + DSU, Prim)",
-      "summary": "spanning tree และ cut property, Kruskal กับ DSU (union by size + path compression), Prim แบบ heap และแบบ O(N^2), ทริกเส้นบังคับ K กลุ่ม และเมื่อราคาซ้ำกัน",
+      "summary": "spanning tree และ cut property, Kruskal กับ DSU (union by size + path compression), Prim แบบ heap และแบบ O(N^2), ทริกเส้นบังคับ, แบ่ง K กลุ่ม, เส้นที่แพงที่สุดบนทาง (และ maximum spanning tree) และเมื่อราคาซ้ำกัน",
       "minutes": 31,
       "file": "mst.md",
       "problems": [

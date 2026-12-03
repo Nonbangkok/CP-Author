@@ -7,7 +7,7 @@
       "slug": "matrix-exponentiation",
       "title": "Matrix Exponentiation",
       "summary": "เขียน recurrence เชิงเส้นเป็นการคูณเมทริกซ์ ยกกำลังแบบ binary exponentiation ใน O(k^3 log N) และนับ walk ยาว L บนกราฟด้วย A^L",
-      "minutes": 24,
+      "minutes": 23,
       "file": "matrix-exponentiation.md",
       "problems": [
         { "id": "lp_mat01_magic_beanstalk", "role": "example" },
