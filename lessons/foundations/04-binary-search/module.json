@@ -19,7 +19,7 @@
       "slug": "binary-search-answer",
       "title": "Binary Search on the Answer",
       "summary": "เปลี่ยนโจทย์หาค่าที่ดีที่สุดให้เป็นคำถามใช่หรือไม่ แล้วตัดครึ่งที่คำตอบ",
-      "minutes": 18,
+      "minutes": 16,
       "file": "binary-search-answer.md",
       "problems": [
         { "id": "lp_bsx01_booth_spacing", "role": "example" },
