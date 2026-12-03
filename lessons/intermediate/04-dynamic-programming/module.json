@@ -28,7 +28,7 @@
       "slug": "dp-grids-knapsack",
       "title": "DP on Grids & Knapsack",
       "summary": "state สองมิติ: เส้นทางในตาราง, LCS กับ edit distance, 0/1 knapsack แบบอาเรย์เดียว (ทำไมต้องวนถอยหลัง), unbounded knapsack และการย้อนหาของที่เลือก",
-      "minutes": 21,
+      "minutes": 20,
       "file": "dp-grids-knapsack.md",
       "problems": [
         {
