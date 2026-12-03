@@ -11,7 +11,7 @@
 ```text
 mCap = 6, mFront = 4, mSize = 4
 
-ดัชนี:  0    1    2    3    4    5
+index:   0    1    2    3    4    5
 mData: [ C ][ D ][ . ][ . ][ A ][ B ]
                             หน้า
 ลำดับในคิว: A B C D
