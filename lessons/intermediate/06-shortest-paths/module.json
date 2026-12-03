@@ -7,7 +7,7 @@
       "slug": "shortest-paths",
       "title": "Shortest Paths",
       "summary": "ทำไม BFS ไม่พอเมื่อเส้นเชื่อมมีน้ำหนัก, Dijkstra กับ priority_queue, Bellman–Ford กับวงจรลบ, Floyd–Warshall ทุกคู่, 0-1 BFS และกราฟของสถานะ",
-      "minutes": 29,
+      "minutes": 30,
       "file": "shortest-paths.md",
       "problems": [
         {

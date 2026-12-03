@@ -155,7 +155,7 @@ if (it != ms.end()) ms.erase(it);   // ลบ 5 ออกตัวเดีย�
 
 ## priority_queue: หยิบตัวที่สำคัญที่สุดเสมอ
 
-`priority_queue<T>` คือฮีป `top()` ดูตัวที่ **มากที่สุด** ใน $O(1)$ ส่วน `push` และ `pop` ใช้ $O(\log N)$ วนดูสมาชิกทั้งหมดไม่ได้ และลบตัวกลางไม่ได้ (ใครอยากรู้ไส้ในดูบท *Binary Heap Basics* ของแทร็ก Data Structures)
+`priority_queue<T>` คือฮีป `top()` ดูตัวที่ **มากที่สุด** ใน $O(1)$ ส่วน `push` และ `pop` ใช้ $O(\log N)$ วนดูสมาชิกทั้งหมดไม่ได้ และลบตัวกลางไม่ได้ (ใครอยากรู้ไส้ในดูบท Binary Heap Basics ของแทร็ก Data Structures)
 
 ```cpp
 priority_queue<int> mx;                                  // max-heap: top() คือค่ามากสุด

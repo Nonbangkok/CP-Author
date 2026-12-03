@@ -139,7 +139,7 @@ long long mulAdd(long long x, long long y, long long m) {
 }
 ```
 
-โครงเหมือน `power` ทุกบรรทัด แต่ช้ากว่า `__int128` หลายสิบเท่า (คูณครั้งหนึ่งวน $O(\log y)$ รอบ) ใช้เฉพาะตอนคอมไพเลอร์ไม่มี `__int128`
+โครงเหมือน `power` ทุกบรรทัด แต่ช้ากว่า `__int128` หลายสิบเท่า (คูณครั้งหนึ่งวน $O(\log y)$ รอบ) ใช้เฉพาะตอน compiler ไม่มี `__int128`
 
 :::problem lp_bexp02_geometric_sum
 
