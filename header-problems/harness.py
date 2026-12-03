@@ -68,6 +68,10 @@ PROBLEM_CATEGORIES = [
     "Binary Search",
     "Constructive",
     "Bitmasks",
+    "Sorting",
+    "2D-Grid",
+    "Implementation",
+    "Other",
 ]
 DIFFICULTY_MIN = 800
 DIFFICULTY_MAX = 3500
