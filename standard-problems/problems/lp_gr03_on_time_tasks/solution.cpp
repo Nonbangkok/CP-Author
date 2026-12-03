@@ -13,7 +13,7 @@ int main() {
   for (auto &[d, t] : tasks) cin >> t >> d;
   sort(tasks.begin(), tasks.end());
   priority_queue<long long> chosen;
-  long long total = 0;  // up to 2 * 10^9 just before a drop, right at the int limit: kept 64-bit
+  long long total = 0;  // at most 2 * 10^9 just before a drop: fits in int, but barely, so kept 64-bit
   for (auto &[d, t] : tasks) {
     chosen.push(t);
     total += t;

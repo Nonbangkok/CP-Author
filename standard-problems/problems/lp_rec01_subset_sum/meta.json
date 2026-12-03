@@ -2,7 +2,7 @@
   "id": "lp_rec01_subset_sum",
   "title": "Exact Change",
   "author": "Nonbangkok",
-  "categories": ["Other", "Bitmasks"],
+  "categories": ["Bitmasks"],
   "difficulty": 900,
   "collection": "Learn — Foundations",
   "lesson": "recursion",
