@@ -2,7 +2,7 @@
   "id": "lp_swp01_busiest_moment",
   "title": "Busiest Moment",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Sorting"],
   "difficulty": 1300,
   "collection": "Learn — Intermediate",
   "lesson": "sweep-line",

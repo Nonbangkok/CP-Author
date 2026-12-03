@@ -2,7 +2,7 @@
   "id": "lp_sw01_best_window",
   "title": "Best Window",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Implementation"],
   "difficulty": 1000,
   "collection": "Learn — Foundations",
   "lesson": "sliding-window",

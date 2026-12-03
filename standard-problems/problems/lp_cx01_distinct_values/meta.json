@@ -2,7 +2,7 @@
   "id": "lp_cx01_distinct_values",
   "title": "Distinct Values",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Sorting"],
   "difficulty": 1000,
   "collection": "Learn — Foundations",
   "lesson": "complexity",
