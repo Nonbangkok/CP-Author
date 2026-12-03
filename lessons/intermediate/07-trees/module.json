@@ -1,12 +1,12 @@
 {
   "slug": "trees",
   "title": "Trees",
-  "summary": "กราฟที่ไม่มีวงจร: ตั้งราก หา parent, depth, subtree size, ทำ DP บนต้นไม้ หาเส้นผ่านศูนย์กลาง และตอบ LCA ด้วย binary lifting",
+  "summary": "กราฟที่ไม่มีวง: ตั้งราก หา parent, depth, ขนาดซับทรี, ทำ DP บนต้นไม้ หาเส้นผ่านศูนย์กลาง และตอบ LCA ด้วย binary lifting",
   "lessons": [
     {
       "slug": "tree-basics",
       "title": "Tree Basics",
-      "summary": "สมบัติของต้นไม้, ตั้งรากด้วย DFS แบบ stack, depth กับ subtree size, diameter ด้วยการค้นสองรอบ และ tree DP สองสถานะ",
+      "summary": "สมบัติของต้นไม้, ตั้งรากด้วย DFS แบบ stack, depth กับขนาดซับทรี, diameter ด้วยการค้นสองรอบ และ tree DP สองสถานะ",
       "minutes": 23,
       "file": "tree-basics.md",
       "problems": [

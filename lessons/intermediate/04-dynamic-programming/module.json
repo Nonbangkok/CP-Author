@@ -7,7 +7,7 @@
       "slug": "dp-basics",
       "title": "DP Basics",
       "summary": "ปัญหาย่อยที่ซ้ำกัน, memoisation กับ tabulation, สี่คำถามก่อนเขียน DP, ขึ้นบันได, LIS, coin change แบบนับวิธีกับเหรียญน้อยสุด",
-      "minutes": 24,
+      "minutes": 25,
       "file": "dp-basics.md",
       "problems": [
         {
@@ -28,7 +28,7 @@
       "slug": "dp-grids-knapsack",
       "title": "DP on Grids & Knapsack",
       "summary": "state สองมิติ: เส้นทางในตาราง, LCS กับ edit distance, 0/1 knapsack แบบอาเรย์เดียว (ทำไมต้องวนถอยหลัง), unbounded knapsack และการย้อนหาของที่เลือก",
-      "minutes": 20,
+      "minutes": 21,
       "file": "dp-grids-knapsack.md",
       "problems": [
         {

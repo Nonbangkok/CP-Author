@@ -28,7 +28,7 @@
       "slug": "flood-fill",
       "title": "Flood Fill on Grids",
       "summary": "ตารางคือกราฟที่ซ่อนอยู่: เพื่อนบ้าน 4/8 ทิศด้วย dr/dc, นับเกาะและพื้นที่, BFS บนตาราง และ multi-source BFS",
-      "minutes": 20,
+      "minutes": 19,
       "file": "flood-fill.md",
       "problems": [
         {
