@@ -7,7 +7,7 @@
       "slug": "array-stack",
       "title": "Stack on an Array",
       "summary": "นับจาก top ให้ถูก และเก็บข้อมูลเสริมไว้ตอบเร็ว ๆ",
-      "minutes": 6,
+      "minutes": 7,
       "file": "array-stack.md",
       "problems": [
         { "id": "hp_stk01_top", "role": "example" },
