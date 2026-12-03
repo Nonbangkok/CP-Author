@@ -16,6 +16,15 @@ prefix score reproduces the statement's subtasks: cases 1-5 are the 50%
 subtask (n, q <= 2,000), cases 6-10 the remaining 50% (n up to 80,000), where
 an O(n) physical reverse must time out.
 
+Every block opens with a fixed primer: reverse (if needed), the pre-written
+reserve() with an odd capacity, then a push. In the reversed state the
+reference's push steps mFront one slot BACK, and reserve() has just reset
+mFront to 0 on an mCap that is not a power of two. Growing only through push
+doubles mCap from 1, and for a power-of-two mCap the unsigned
+`(mFront - 1) % mCap` is mCap - 1 by luck (2^64 is a multiple of mCap); on an
+odd mCap it lands on the wrong slot, so a backward step written that way
+fails. Ring follows the reference's bookkeeping to check the primer did that.
+
 Input format is the secret grader's command stream (see grader_main.cpp):
 
     B
@@ -23,6 +32,7 @@ Input format is the secret grader's command stream (see grader_main.cpp):
     a_1 ... a_n
     q command lines: "1 x" push | "2" pop | "3" front | "4" back
                      | "5" reverse | "6" size | "7" copy check
+                     | "8 m" reserve(m)
 """
 
 import os
@@ -71,6 +81,51 @@ PLAN = [
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 
+# The statement's cap on reserve(m).
+RESERVE_MAX = 300_000
+
+
+class Ring:
+    """The reference's ring bookkeeping: capacity 1, ensureCapacity doubling
+    (or growing to exactly the request when that is more), expand() resetting
+    mFront to 0 and leaving aux alone, and a reversed push stepping mFront
+    one slot back."""
+
+    def __init__(self) -> None:
+        self.cap = 1
+        self.size = 0
+        self.front = 0
+        self.aux = False
+
+    def _ensure(self, capacity: int) -> None:
+        if capacity > self.cap:
+            self.cap = max(capacity, 2 * self.cap)
+            self.front = 0
+
+    def reserve(self, capacity: int) -> None:
+        self._ensure(capacity)
+
+    def push(self) -> bool:
+        """Returns whether this push steps back from mFront == 0 on an mCap
+        that is not a power of two."""
+        self._ensure(self.size + 1)
+        odd_wrap = False
+        if self.aux:
+            odd_wrap = self.front == 0 and self.cap & (self.cap - 1) != 0
+            self.front = (self.front + self.cap - 1) % self.cap
+        self.size += 1
+        return odd_wrap
+
+    def pop(self) -> None:
+        if self.size == 0:
+            return
+        if not self.aux:
+            self.front = (self.front + 1) % self.cap
+        self.size -= 1
+
+    def reverse(self) -> None:
+        self.aux = not self.aux
+
 
 def element(rng: random.Random, kind: int) -> str:
     """One queue element, written the way `std::cin >> value` reads it."""
@@ -81,30 +136,66 @@ def element(rng: random.Random, kind: int) -> str:
     return str(rng.randint(-4_000_000_000, 4_000_000_000))
 
 
-def block(rng: random.Random, kind: int, n: int, count: int, mix: dict) -> list[str]:
+def block(rng: random.Random, kind: int, n: int, count: int, mix: dict) -> tuple[list[str], int]:
     usable = dict(mix)
     if n > COPY_CHECK_MAX_N:
         usable[7] = 0
     ops = [op for op, weight in usable.items() if weight > 0]
     weights = [usable[op] for op in ops]
 
-    lines = ["%d %d %d" % (kind, n, count)]
-    lines.append(" ".join(element(rng, kind) for _ in range(n)))
-    for _ in range(count):
+    elements = [element(rng, kind) for _ in range(n)]
+    ring = Ring()
+    for _ in range(n):
+        ring.push()
+    odd_wraps = 0
+
+    # The primer (see the module docstring): reversed, reserve an odd
+    # capacity above 2 * mCap, which ensureCapacity grants exactly and which
+    # resets mFront to 0, then push, then read both ends.
+    commands = ["5"]
+    ring.reverse()
+    capacity = 2 * ring.cap + 1 + 2 * rng.randint(0, 3)
+    if capacity > RESERVE_MAX:
+        raise RuntimeError("reserve(%d) is above the statement's cap" % capacity)
+    commands.append("8 %d" % capacity)
+    ring.reserve(capacity)
+    assert ring.cap == capacity and ring.front == 0
+    commands.append("1 " + element(rng, kind))
+    odd_wraps += int(ring.push())
+    commands.extend(["3", "4"])
+
+    while len(commands) < count:
         op = rng.choices(ops, weights=weights, k=1)[0]
         if op == 1:
-            lines.append("1 " + element(rng, kind))
+            commands.append("1 " + element(rng, kind))
+            odd_wraps += int(ring.push())
         else:
-            lines.append(str(op))
-    return lines
+            commands.append(str(op))
+            if op == 2:
+                ring.pop()
+            elif op == 5:
+                ring.reverse()
+    if len(commands) > count:
+        raise RuntimeError("block uses %d commands, over its budget of %d" % (len(commands), count))
+
+    lines = ["%d %d %d" % (kind, n, count)]
+    lines.append(" ".join(elements))
+    lines.extend(commands)
+    return lines, odd_wraps
 
 
 def build_case(index: int) -> str:
     seed, blocks = PLAN[index]
     rng = random.Random(seed)
     lines = [str(len(blocks))]
+    odd_wraps = 0
     for kind, n, count, mix in blocks:
-        lines.extend(block(rng, kind, n, count, mix))
+        block_lines, block_wraps = block(rng, kind, n, count, mix)
+        lines.extend(block_lines)
+        odd_wraps += block_wraps
+    if odd_wraps == 0:
+        raise RuntimeError("case %d never steps back from mFront == 0 on a non-power-of-two mCap"
+                           % (index + 1))
     return "\n".join(lines) + "\n"
 
 

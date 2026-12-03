@@ -25,7 +25,12 @@ the two states this problem is about and ASSERT that it reached them:
     (writing `mFront - 1` on a size_t gives a huge number instead);
   * push_front on a ring that is exactly full, where ensureCapacity re-packs
     the elements and resets mFront, so a slot computed before the call is
-    stale.
+    stale;
+  * push_front while mFront == 0 on a ring whose mCap is NOT a power of two.
+    Growing only through push/push_front doubles mCap from 1, and for a
+    power-of-two mCap `(mFront - 1) % mCap` is mCap - 1 by luck (2^64 is a
+    multiple of mCap). So every block calls the pre-written reserve() with an
+    odd capacity first; there the unsigned wrap lands on the wrong slot.
 
 Input format is the secret grader's command stream (see grader_main.cpp):
 
@@ -34,7 +39,7 @@ Input format is the secret grader's command stream (see grader_main.cpp):
     a_1 ... a_n
     q command lines: "1 x" push | "2" pop | "3" front | "4" back
                      | "5 x" push_front | "6" size | "7" copy check
-                     | "8" digest
+                     | "8" digest | "9 m" reserve(m)
 """
 
 import os
@@ -57,6 +62,9 @@ COPY_CHECK_MAX = 300
 # `digest` costs the REFERENCE O(size) per call — it is the only command here
 # that is not O(1) — so each block gets a hard budget of them.
 DIGESTS_PER_BLOCK = 12
+
+# The statement's cap on reserve(m).
+RESERVE_MAX = 300_000
 
 # Case plan: (seed, [(kind, n, q, mix), ...]). Kind 1 = int, 2 = string,
 # 3 = long long — every case but the degenerate one exercises at least two
@@ -102,13 +110,19 @@ class Ring:
         self._ensure(self.size + 1)
         self.size += 1
 
-    def push_front(self) -> tuple[bool, bool]:
-        """Returns (mFront was 0, the array had to grow) before the write."""
+    def reserve(self, capacity: int) -> None:
+        self._ensure(capacity)
+
+    def push_front(self) -> tuple[bool, bool, bool]:
+        """Returns (mFront was 0, the array had to grow) before the write,
+        and whether the step back started from mFront == 0 on an mCap that is
+        not a power of two (where `(mFront - 1) % mCap` is wrong)."""
         at_zero = self.front == 0
         grew = self._ensure(self.size + 1)
+        odd_wrap = self.front == 0 and self.cap & (self.cap - 1) != 0
         self.front = (self.front + self.cap - 1) % self.cap
         self.size += 1
-        return at_zero, grew
+        return at_zero, grew, odd_wrap
 
     def pop(self) -> None:
         if self.size == 0:
@@ -134,6 +148,13 @@ class Counters:
     def __init__(self) -> None:
         self.at_zero = 0
         self.grew = 0
+        self.odd_wrap = 0
+
+    def record(self, outcome: tuple[bool, bool, bool]) -> None:
+        at_zero, grew, odd_wrap = outcome
+        self.at_zero += int(at_zero)
+        self.grew += int(grew)
+        self.odd_wrap += int(odd_wrap)
 
 
 def primer(rng: random.Random, ring: Ring, kind: int, n: int, hits: Counters) -> list[str]:
@@ -145,9 +166,7 @@ def primer(rng: random.Random, ring: Ring, kind: int, n: int, hits: Counters) ->
     """
     commands: list[str] = []
     commands.append("5 " + element(rng, kind))
-    at_zero, grew = ring.push_front()
-    hits.at_zero += int(at_zero)
-    hits.grew += int(grew)
+    hits.record(ring.push_front())
     commands.append("3")
     commands.append("4")
 
@@ -155,10 +174,27 @@ def primer(rng: random.Random, ring: Ring, kind: int, n: int, hits: Counters) ->
         commands.append("1 " + element(rng, kind))
         ring.push()
     commands.append("5 " + element(rng, kind))
-    at_zero, grew = ring.push_front()
-    hits.at_zero += int(at_zero)
-    hits.grew += int(grew)
+    hits.record(ring.push_front())
     commands.append("8")
+    return commands
+
+
+def odd_primer(rng: random.Random, ring: Ring, kind: int, hits: Counters) -> list[str]:
+    """reserve() an odd capacity above 2 * mCap, then push_front at once.
+
+    ensureCapacity grows to exactly the requested size when it is more than
+    twice mCap, and expand() resets mFront to 0, so the push_front right after
+    steps back from slot 0 of an array whose length is not a power of two.
+    `back` and `digest` then read the whole ring through the new mFront.
+    """
+    capacity = 2 * ring.cap + 1 + 2 * rng.randint(0, 3)
+    if capacity > RESERVE_MAX:
+        raise RuntimeError("reserve(%d) is above the statement's cap" % capacity)
+    ring.reserve(capacity)
+    assert ring.cap == capacity and ring.front == 0
+    commands = ["9 %d" % capacity, "5 " + element(rng, kind)]
+    hits.record(ring.push_front())
+    commands.extend(["4", "8"])
     return commands
 
 
@@ -170,6 +206,7 @@ def block(rng: random.Random, kind: int, n: int, budget: int, mix: dict,
         ring.push()
 
     commands = primer(rng, ring, kind, n, hits)
+    commands.extend(odd_primer(rng, ring, kind, hits))
 
     ops = sorted(mix)
     weights = [mix[op] for op in ops]
@@ -193,12 +230,12 @@ def block(rng: random.Random, kind: int, n: int, budget: int, mix: dict,
             ring.pop()
         elif op == 5:
             commands.append("5 " + element(rng, kind))
-            at_zero, grew = ring.push_front()
-            hits.at_zero += int(at_zero)
-            hits.grew += int(grew)
+            hits.record(ring.push_front())
         else:
             commands.append(str(op))
 
+    if len(commands) > budget:
+        raise RuntimeError("block uses %d commands, over its budget of %d" % (len(commands), budget))
     lines = ["%d %d %d" % (kind, n, len(commands))]
     lines.append(" ".join(elements))
     lines.extend(commands)
@@ -218,6 +255,9 @@ def build_case(index: int) -> str:
         raise RuntimeError("case %d never calls push_front with mFront == 0" % (index + 1))
     if hits.grew == 0:
         raise RuntimeError("case %d never calls push_front on a full ring" % (index + 1))
+    if hits.odd_wrap == 0:
+        raise RuntimeError("case %d never steps back from mFront == 0 on a non-power-of-two mCap"
+                           % (index + 1))
     return "\n".join(lines) + "\n"
 
 

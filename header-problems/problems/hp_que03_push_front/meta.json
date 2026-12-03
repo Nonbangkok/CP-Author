@@ -32,7 +32,10 @@
     "{",
     "  mFront = (mFront + 1) % mCap;",
     "  mSize--;",
-    "}"
+    "}",
+    "",
+    "// grows mData to at least n slots (ensureCapacity may give more)",
+    "void reserve(size_t n) { ensureCapacity(n); }"
   ],
   "pdf_probe": "ต้องวนไปอยู่ที่ช่องสุดท้ายของอาเรย์",
   "has_tle_subtask": true,

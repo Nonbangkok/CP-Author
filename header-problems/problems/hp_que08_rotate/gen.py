@@ -28,6 +28,13 @@ times. In the large cases three quarters of the commands use r = size - small,
 i.e. "turn back a handful of positions", which costs the intended solution
 O(1) and the forward-only version almost the whole queue.
 
+Every block also calls the pre-written reserve() with an odd capacity and
+then turns the ring one position BACK from mFront == 0. Growing only through
+push doubles mCap from 1, and for a power-of-two mCap the unsigned
+`(mFront - 1) % mCap` is mCap - 1 by luck (2^64 is a multiple of mCap); on an
+odd mCap it lands on the wrong slot, so a backward step written that way
+fails.
+
 Input format is the secret grader's command stream (see grader_main.cpp):
 
     B
@@ -35,7 +42,7 @@ Input format is the secret grader's command stream (see grader_main.cpp):
     a_1 ... a_n
     q command lines: "1 x" push | "2" pop | "3" front | "4" back
                      | "5 k" rotate(k) | "6" size | "7" copy check
-                     | "8" digest
+                     | "8" digest | "9 m" reserve(m)
 """
 
 import os
@@ -66,6 +73,9 @@ EDGE_TURN = 24
 
 # The statement's cap on k.
 K_MAX = 2_000_000_000
+
+# The statement's cap on reserve(m).
+RESERVE_MAX = 300_000
 
 # Element writes the REFERENCE may spend on half-way rotations in one block,
 # where it legitimately pays about n/2.
@@ -119,21 +129,31 @@ class Ring:
         self.front = (self.front + 1) % self.cap
         self.size -= 1
 
-    def rotate(self, effective: int) -> None:
+    def reserve(self, capacity: int) -> None:
+        if capacity > self.cap:
+            self.cap = max(capacity, 2 * self.cap)
+            self.front = 0
+
+    def rotate(self, effective: int) -> bool:
         """Move mFront the way the reference does, by the shorter side.
 
         Turning forward by r and backward by mSize - r leave the queue
         logically identical but mFront in two different slots, so the
         simulation has to make the same choice the reference makes or its
         `wrapped` answer drifts away from reality.
+
+        Returns whether the backward walk steps back FROM slot 0 of an mCap
+        that is not a power of two, where `(mFront - 1) % mCap` goes wrong.
         """
         if self.size == 0 or effective == 0:
-            return
+            return False
         if effective <= self.size - effective:
             self.front = (self.front + effective) % self.cap
-        else:
-            back = (self.size - effective) % self.cap
-            self.front = (self.front + self.cap - back) % self.cap
+            return False
+        back = (self.size - effective) % self.cap
+        odd_wrap = back > self.front and self.cap & (self.cap - 1) != 0
+        self.front = (self.front + self.cap - back) % self.cap
+        return odd_wrap
 
     @property
     def wrapped(self) -> bool:
@@ -157,6 +177,7 @@ class Counters:
         self.backward = 0
         self.forward = 0
         self.across_wrap = 0
+        self.odd_wrap = 0
         self.naive_cost = 0      # positions a forward-only rotation turns
         self.reference_cost = 0  # positions the intended rotation turns
 
@@ -259,7 +280,7 @@ def block(rng: random.Random, kind: int, n: int, budget: int, mix: dict,
             hits.forward += 1
         if ring.wrapped:
             hits.across_wrap += 1
-        ring.rotate(effective)
+        hits.odd_wrap += int(ring.rotate(effective))
         return inflate(remainder)
 
     ops = sorted(mix)
@@ -282,7 +303,7 @@ def block(rng: random.Random, kind: int, n: int, budget: int, mix: dict,
         if ring.wrapped:
             hits.across_wrap += 1
         text = inflate(remainder) if inflated else remainder
-        ring.rotate(effective)
+        hits.odd_wrap += int(ring.rotate(effective))
         commands.append("5 %d" % text)
 
     # The four k values every block must see, whatever the dice say: no turn,
@@ -293,6 +314,19 @@ def block(rng: random.Random, kind: int, n: int, budget: int, mix: dict,
         forced(1)
         forced(ring.size - 1, inflated=True)
         commands.append("8")
+
+    # reserve() an odd capacity above 2 * mCap: ensureCapacity grows to
+    # exactly that size and expand() resets mFront to 0, so the backward turn
+    # right after steps from slot 0 of a ring that is not a power of two.
+    if ring.size >= 3:
+        capacity = 2 * ring.cap + 1 + 2 * rng.randint(0, 3)
+        if capacity > RESERVE_MAX:
+            raise RuntimeError("reserve(%d) is above the statement's cap" % capacity)
+        commands.append("9 %d" % capacity)
+        ring.reserve(capacity)
+        assert ring.cap == capacity and ring.front == 0
+        forced(ring.size - 1)
+        commands.extend(["4", "8"])
 
     while len(commands) < budget:
         op = rng.choices(ops, weights=weights, k=1)[0]
@@ -316,6 +350,8 @@ def block(rng: random.Random, kind: int, n: int, budget: int, mix: dict,
         else:
             commands.append(str(op))
 
+    if len(commands) > budget:
+        raise RuntimeError("block uses %d commands, over its budget of %d" % (len(commands), budget))
     lines = ["%d %d %d" % (kind, n, len(commands))]
     lines.append(" ".join(elements))
     lines.extend(commands)
@@ -336,6 +372,9 @@ def build_case(index: int) -> str:
         raise RuntimeError("case %d never rotates by 0 or by a full turn" % (index + 1))
     if hits.forward == 0 or hits.backward == 0:
         raise RuntimeError("case %d does not use both turn directions" % (index + 1))
+    if hits.odd_wrap == 0:
+        raise RuntimeError("case %d never steps back from mFront == 0 on a non-power-of-two mCap"
+                           % (index + 1))
     if biggest >= 4 and hits.across_wrap == 0:
         raise RuntimeError("case %d never rotates a wrapped ring" % (index + 1))
     if biggest >= 2000 and hits.huge_k == 0:
