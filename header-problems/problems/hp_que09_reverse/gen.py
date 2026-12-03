@@ -13,7 +13,7 @@ invalidate every stored output.
 
 Cases are ordered SMALLEST FIRST so that the judge's stop-on-first-failure
 prefix score reproduces the statement's subtasks: cases 1-5 are the 50%
-subtask (n, q <= 2,000), cases 6-10 the remaining 50% (n up to 80,000), where
+subtask (n, q <= 2,000), cases 6-10 the remaining 50% (n up to 36,000), where
 an O(n) physical reverse must time out.
 
 Every block opens with a fixed primer: reverse (if needed), the pre-written

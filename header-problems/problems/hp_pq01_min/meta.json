@@ -19,7 +19,7 @@
     "",
     "// already implemented here, and only the grader calls it: does the array\n// still satisfy the heap property (every parent at least as important as its\n// children, measured with mLess)? You never need to call it yourself.\nbool heap_ok() const\n{\n  for (size_t c = 1; c < mSize; c++)\n    if (mLess(mData[(c - 1) / 2], mData[c]))\n      return false;\n  return true;\n}"
   ],
-  "pdf_probe": "สมาชิกที่สำคัญน้อยที่สุดต้องเป็นใบของต้นไม้",
+  "pdf_probe": "สมาชิกที่สำคัญน้อยที่สุดอย่างน้อยหนึ่งตัวต้องเป็นใบของต้นไม้",
   "has_tle_subtask": false,
   "subtasks": [
     {
