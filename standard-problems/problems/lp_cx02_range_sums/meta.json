@@ -2,7 +2,7 @@
   "id": "lp_cx02_range_sums",
   "title": "Range Sums",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Implementation", "Math"],
   "difficulty": 1100,
   "collection": "Learn — Foundations",
   "lesson": "complexity",

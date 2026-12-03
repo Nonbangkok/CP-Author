@@ -2,7 +2,7 @@
   "id": "lp_gs02_report_card",
   "title": "Report Card",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Implementation", "Math"],
   "difficulty": 900,
   "collection": "Learn — Foundations",
   "lesson": "cpp-for-cp",

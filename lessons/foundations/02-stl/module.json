@@ -7,7 +7,7 @@
       "slug": "stl-containers-sorting",
       "title": "Containers & Sorting",
       "summary": "vector, pair, sort กับ comparator ที่ถูกต้อง, unique และ lower_bound",
-      "minutes": 16,
+      "minutes": 18,
       "file": "containers-sorting.md",
       "problems": [
         { "id": "lp_stl01_leaderboard", "role": "example" },
@@ -18,7 +18,7 @@
     {
       "slug": "stl-set-map-pq",
       "title": "set, map, priority_queue, deque",
-      "summary": "container ที่แก้ไขได้เร็วและยังถามได้เร็ว: เลือกให้ถูกงาน แล้วไม่ต้อง TLE",
+      "summary": "container ที่แก้ได้เร็วและถามได้เร็ว เลือกให้ถูกงานแล้วจะไม่ TLE",
       "minutes": 18,
       "file": "set-map-pq.md",
       "problems": [

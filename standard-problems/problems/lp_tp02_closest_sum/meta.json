@@ -2,7 +2,7 @@
   "id": "lp_tp02_closest_sum",
   "title": "Closest Sum",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Sorting", "Implementation"],
   "difficulty": 1100,
   "collection": "Learn — Foundations",
   "lesson": "two-pointers",

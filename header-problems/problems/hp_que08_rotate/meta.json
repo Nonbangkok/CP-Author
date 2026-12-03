@@ -32,7 +32,10 @@
     "{",
     "  mFront = (mFront + 1) % mCap;",
     "  mSize--;",
-    "}"
+    "}",
+    "",
+    "// grows mData to at least n slots (ensureCapacity may give more)",
+    "void reserve(size_t n) { ensureCapacity(n); }"
   ],
   "pdf_probe": "หมุนไปข้างหน้าหรือหมุนย้อนกลับก็ได้",
   "has_tle_subtask": true,

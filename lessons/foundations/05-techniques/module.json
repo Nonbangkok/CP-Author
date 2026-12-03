@@ -19,7 +19,7 @@
       "slug": "sliding-window",
       "title": "Sliding Window",
       "summary": "หน้าต่างขนาดคงที่ (เติมตัวใหม่ ทิ้งตัวเก่า), หน้าต่างยืดหดได้ และการนับค่าที่ไม่ซ้ำในหน้าต่าง",
-      "minutes": 17,
+      "minutes": 16,
       "file": "sliding-window.md",
       "problems": [
         { "id": "lp_sw01_best_window", "role": "example" },

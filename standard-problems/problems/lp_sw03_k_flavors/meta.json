@@ -2,7 +2,7 @@
   "id": "lp_sw03_k_flavors",
   "title": "At Most K Flavors",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Implementation", "Data Structures"],
   "difficulty": 1400,
   "collection": "Learn — Foundations",
   "lesson": "sliding-window",

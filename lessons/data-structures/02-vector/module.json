@@ -7,7 +7,7 @@
       "slug": "dynamic-array",
       "title": "Dynamic Array",
       "summary": "ทำไม push_back ถึงเร็ว ทั้งที่บางครั้งต้องย้ายข้อมูลทั้งก้อน",
-      "minutes": 10,
+      "minutes": 5,
       "file": "dynamic-array.md",
       "problems": [
         { "id": "hp_vec01_fill", "role": "example" },
@@ -18,13 +18,14 @@
     {
       "slug": "shifting-elements",
       "title": "Insert & Erase by Shifting",
-      "summary": "เลื่อนข้อมูลให้ถูกทิศ และลบหลายตัวในรอบเดียว",
-      "minutes": 15,
+      "summary": "เลื่อนข้อมูลให้ถูกทิศ ลบหลายตัวหรือแทรกทั้งก้อนในรอบเดียว",
+      "minutes": 8,
       "file": "shifting-elements.md",
       "problems": [
         { "id": "hp_vec04_erase", "role": "example" },
         { "id": "hp_vec05_insert", "role": "practice" },
         { "id": "hp_vec06_erase_many", "role": "practice" },
+        { "id": "hp_vec07_range_insert", "role": "practice" },
         { "id": "hp_vec09_compress", "role": "challenge" },
         { "id": "hp_vec10_rotate", "role": "challenge" }
       ]

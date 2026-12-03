@@ -2,7 +2,7 @@
   "id": "lp_gs01_piggy_bank",
   "title": "Piggy Bank",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Implementation"],
   "difficulty": 800,
   "collection": "Learn — Foundations",
   "lesson": "cpp-for-cp",

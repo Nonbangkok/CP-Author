@@ -2,7 +2,7 @@
   "id": "lp_stl01_leaderboard",
   "title": "Leaderboard",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Sorting"],
   "difficulty": 900,
   "collection": "Learn — Foundations",
   "lesson": "stl-containers-sorting",

@@ -5,6 +5,12 @@
 // It differs from starter_main.cpp on purpose:
 //   * it reads a COMMAND STREAM, so reverse() is interleaved with push/pop/
 //     front/back/size instead of being called once at the end;
+//   * `reserve m` (a pre-written member over ensureCapacity) leaves mCap at an
+//     odd size with mFront == 0 while the queue is reversed, and a push
+//     follows at once, which the reference turns into a step BACK from slot
+//     0. Pushes alone only ever double mCap from 1, and on a power-of-two mCap
+//     the unsigned `(mFront - 1) % mCap` happens to equal mCap - 1, so without
+//     it that bug would pass every case;
 //   * it instantiates THREE different T (int, std::string, long long), so a
 //     student.h that only works for int fails;
 //   * it exercises the pre-existing members the student may have edited
@@ -26,6 +32,7 @@
 //       5                  reverse
 //       6                  print size
 //       7                  copy check (see below)
+//       8 m                reserve(m): grow mData to at least m slots
 //
 // Output: one line per printing command, then "D <size>" and the drained
 // elements of the block, space separated, on one line.
@@ -129,6 +136,15 @@ namespace
       case 7:
         copy_check(q);
         break;
+      case 8:
+      {
+        size_t capacity;
+        std::cin >> capacity;
+        // Pre-written member: grows mData through ensureCapacity, so the
+        // generator can leave mCap at a size that is NOT a power of two.
+        q.reserve(capacity);
+        break;
+      }
       default:
         std::cerr << "unknown command " << op << '\n';
         return;

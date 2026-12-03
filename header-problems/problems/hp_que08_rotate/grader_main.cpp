@@ -14,6 +14,11 @@
 //   * `digest` walks a COPY of the queue front to back for a single line of
 //     output, so a rotation that is off by one position is caught even on a
 //     50,000-element queue;
+//   * `reserve m` (a pre-written member over ensureCapacity) leaves mCap at an
+//     odd size with mFront == 0, and a one-position backward turn follows.
+//     Pushes alone only ever double mCap from 1, and on a power-of-two mCap
+//     the unsigned `(mFront - 1) % mCap` happens to equal mCap - 1, so
+//     without it that bug would pass every case;
 //   * it instantiates THREE different T (int, std::string, long long), so a
 //     student.h that only works for int fails;
 //   * it exercises the members the student did not write (push, pop, front,
@@ -35,6 +40,7 @@
 //       6                  print size
 //       7                  copy check (see below)
 //       8                  print the digest of the whole queue
+//       9 m                reserve(m): grow mData to at least m slots
 //
 // Output: one line per printing command, then the block epilogue line
 // "D <size> [elements] H <digest>".
@@ -198,6 +204,15 @@ namespace
       case 8:
         print_digest(q);
         break;
+      case 9:
+      {
+        size_t capacity;
+        std::cin >> capacity;
+        // Pre-written member: grows mData through ensureCapacity, so the
+        // generator can leave mCap at a size that is NOT a power of two.
+        q.reserve(capacity);
+        break;
+      }
       default:
         std::cerr << "unknown command " << op << '\n';
         return;

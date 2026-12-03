@@ -7,7 +7,7 @@
       "slug": "ring-buffer",
       "title": "Queue as a Ring Buffer",
       "summary": "mFront กับ modulo และกับดัก size_t ตอนถอยหลัง",
-      "minutes": 14,
+      "minutes": 7,
       "file": "ring-buffer.md",
       "problems": [
         { "id": "hp_que01_at", "role": "example" },

@@ -2,7 +2,7 @@
   "id": "lp_sw02_shortest_segment",
   "title": "Shortest Segment",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Implementation"],
   "difficulty": 1200,
   "collection": "Learn — Foundations",
   "lesson": "sliding-window",

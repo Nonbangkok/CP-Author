@@ -2,7 +2,7 @@
   "id": "lp_swp02_camera_coverage",
   "title": "Camera Coverage",
   "author": "Nonbangkok",
-  "categories": [],
+  "categories": ["Sorting"],
   "difficulty": 1500,
   "collection": "Learn — Intermediate",
   "lesson": "sweep-line",
