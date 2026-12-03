@@ -7,7 +7,7 @@
       "slug": "fenwick-tree",
       "title": "Fenwick Tree",
       "summary": "lowbit (i & -i), point update + prefix sum, ผลรวมช่วงจากผลต่างของ prefix, range add / point query ด้วยอาเรย์ผลต่าง, Fenwick บนค่าหลังย่อค่า, หาตัวที่ k ด้วยการไต่ลง และคำถามแบบ offline",
-      "minutes": 24,
+      "minutes": 27,
       "file": "fenwick-tree.md",
       "problems": [
         { "id": "lp_fw01_shelf_stock", "role": "example" },
