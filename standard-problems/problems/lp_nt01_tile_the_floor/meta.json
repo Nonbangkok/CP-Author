@@ -1,0 +1,18 @@
+{
+  "id": "lp_nt01_tile_the_floor",
+  "title": "Tile the Floor",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1000,
+  "collection": "Learn — Foundations",
+  "lesson": "number-theory",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$a, b \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$a, b \\leq 10^6$ และ $Q \\leq 100$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม ($a, b$ ใหญ่ได้ถึง $10^9$ จึงไล่ลองทุกความยาวไม่ทัน)" }
+  ],
+  "pdf_probe": "ลานจัตุรัสที่เล็กที่สุด"
+}

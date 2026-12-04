@@ -1,0 +1,18 @@
+{
+  "id": "lp_nt03_divisor_parade",
+  "title": "Divisor Parade",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1500,
+  "collection": "Learn — Foundations",
+  "lesson": "number-theory",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 10^4$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่หารถึง $\\sqrt{a_i}$ ทุกตัวไม่ทัน)" }
+  ],
+  "pdf_probe": "ตัวหารที่เป็นกำลังสองสมบูรณ์"
+}

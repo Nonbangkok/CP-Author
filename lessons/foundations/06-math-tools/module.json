@@ -1,8 +1,20 @@
 {
   "slug": "math-tools",
   "title": "Math Tools",
-  "summary": "เครื่องมือคณิตศาสตร์ที่ใช้บ่อย: ยกกำลังเร็วแบบ mod และการใช้บิตแทนเซตของของ",
+  "summary": "เครื่องมือคณิตศาสตร์ที่ใช้บ่อย: gcd, จำนวนเฉพาะกับตะแกรง, ยกกำลังเร็วแบบ mod และการใช้บิตแทนเซตของของ",
   "lessons": [
+    {
+      "slug": "number-theory",
+      "title": "Number Theory Basics",
+      "summary": "gcd/lcm ด้วย Euclid, หารถึง √n เพื่อเช็กจำนวนเฉพาะและแยกตัวประกอบ, นับตัวหาร, ตะแกรงของ Eratosthenes และ smallest prime factor sieve",
+      "minutes": 26,
+      "file": "number-theory.md",
+      "problems": [
+        { "id": "lp_nt01_tile_the_floor", "role": "example" },
+        { "id": "lp_nt02_prime_stretch", "role": "practice" },
+        { "id": "lp_nt03_divisor_parade", "role": "challenge" }
+      ]
+    },
     {
       "slug": "binary-exponentiation",
       "title": "Binary Exponentiation",

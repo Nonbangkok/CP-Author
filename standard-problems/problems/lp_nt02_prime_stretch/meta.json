@@ -1,0 +1,18 @@
+{
+  "id": "lp_nt02_prime_stretch",
+  "title": "Prime Stretch",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1200,
+  "collection": "Learn — Foundations",
+  "lesson": "number-theory",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$r \\leq 1{,}000$ และ $Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$r \\leq 10^5$ และ $Q \\leq 50$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่เช็กทีละเลขในทุกช่วงไม่ทัน)" }
+  ],
+  "pdf_probe": "โคมสีแดงกี่ดวง"
+}
