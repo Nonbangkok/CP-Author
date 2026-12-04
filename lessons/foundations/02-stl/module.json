@@ -19,7 +19,7 @@
       "slug": "stl-set-map-pq",
       "title": "set, map, priority_queue, deque",
       "summary": "container ที่แก้ได้เร็วและถามได้เร็ว เลือกให้ถูกงานแล้วจะไม่ TLE",
-      "minutes": 18,
+      "minutes": 19,
       "file": "set-map-pq.md",
       "problems": [
         { "id": "lp_stl04_seen_before", "role": "example" },

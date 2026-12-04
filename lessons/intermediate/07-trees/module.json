@@ -7,7 +7,7 @@
       "slug": "tree-basics",
       "title": "Tree Basics",
       "summary": "สมบัติของต้นไม้, ตั้งรากด้วย DFS แบบ stack, depth กับขนาดซับทรี, diameter ด้วยการค้นสองรอบ และ tree DP สองสถานะ",
-      "minutes": 24,
+      "minutes": 25,
       "file": "tree-basics.md",
       "problems": [
         {

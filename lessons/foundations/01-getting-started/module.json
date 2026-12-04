@@ -19,7 +19,7 @@
       "slug": "complexity",
       "title": "Time & Space Complexity",
       "summary": "Big O, นับจำนวนการทำงาน, อ่าน constraints แล้วเลือกอัลกอริทึม, prefix sum และประเมินหน่วยความจำ",
-      "minutes": 17,
+      "minutes": 18,
       "file": "complexity.md",
       "problems": [
         { "id": "lp_cx01_distinct_values", "role": "example" },
