@@ -5,12 +5,13 @@
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 N, K <= 50 and Q <= 1,000; cases 4-6 N, K <= 2,000 and Q <= 5; cases
-7-10 N, K, L <= 10^6. Every case mixes the kinds below: shares that fit
-(K * L < N), exact fits (K * L = N, answer 1), impossible shares (K * L > N,
-answer 0, including K * L far past 2^31 so a 32-bit product wraps), L = 0 and
-K = 1. slow.cpp runs an O(K * N) DP per query: case 4 (five queries
-N = K = 2,000, L = 0) is its worst case inside subtask 2, and case 7 must time
-out. Case 7 is the only case at Q = 10^5 (the harness's 6 MiB testcase budget).
+7-10 N, K, L <= 10^6. Every case except 4 (slow.cpp's worst query repeated)
+mixes the kinds below: shares that fit (K * L < N), exact fits (K * L = N,
+answer 1), impossible shares (K * L > N, answer 0, including K * L far past
+2^31 so a 32-bit product wraps), L = 0 and K = 1. slow.cpp runs an O(K * N)
+DP per query: case 4 (five queries N = K = 2,000, L = 0) is its worst case
+inside subtask 2, and case 7 must time out. Case 7 is the only case at
+Q = 10^5 (the harness's 6 MiB testcase budget).
 """
 
 import random

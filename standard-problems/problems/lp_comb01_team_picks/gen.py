@@ -5,9 +5,10 @@
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 n <= 1,000 and Q <= 10^4; cases 4-6 n <= 10^5 and Q <= 1,000; cases
-7-10 n <= 10^6. Every case has queries with r > n (answer 0), r = n (answer 1)
-and r = 1. slow.cpp multiplies min(r, n - r) terms per query: case 4 (1,000
-queries of C(10^5, 5 * 10^4)) is its worst case inside subtask 2, and case 7
+7-10 n <= 10^6. Every case except 4 has queries with r > n (answer 0), r = n
+(answer 1) and r = 1 (case 4 repeats slow.cpp's worst query). slow.cpp
+multiplies min(r, n - r) terms per query: case 4 (1,000 queries of
+C(10^5, 5 * 10^4)) is its worst case inside subtask 2, and case 7
 (2 * 10^5 queries, the first C(10^6, 5 * 10^5)) must time out. Case 7 is the
 only case at Q = 2 * 10^5 (the harness's 6 MiB testcase budget); cases 8-10 keep
 n up to 10^6 with fewer queries.
