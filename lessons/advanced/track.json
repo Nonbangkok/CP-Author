@@ -1,6 +1,6 @@
 {
   "slug": "advanced",
   "title": "Advanced",
-  "description": "เครื่องมือขั้นสูงที่เจอบ่อยตอนแข่ง: minimum spanning tree, Fenwick tree, segment tree แบบธรรมดาและแบบ lazy propagation และการยกกำลังเมทริกซ์",
+  "description": "เครื่องมือขั้นสูงที่เจอบ่อยตอนแข่ง: minimum spanning tree กับท่า DSU, Fenwick tree, segment tree แบบธรรมดาและแบบ lazy propagation, modular inverse กับ combinatorics และการยกกำลังเมทริกซ์",
   "modules": ["01-mst", "02-fenwick", "03-segment-tree", "04-math"]
 }
