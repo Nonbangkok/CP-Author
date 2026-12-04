@@ -65,6 +65,27 @@
           "role": "challenge"
         }
       ]
+    },
+    {
+      "slug": "bitmask-dp",
+      "title": "Bitmask DP",
+      "summary": "ใช้ mask เป็น state: dp[mask][last] สำหรับเดินให้ครบทุกจุด (Hamiltonian path, TSP), dp[mask] ที่คนถัดไปคือ popcount สำหรับจับคู่ และไล่ submask แบ่งของเป็นกลุ่มใน O(3^N)",
+      "minutes": 24,
+      "file": "bitmask-dp.md",
+      "problems": [
+        {
+          "id": "lp_bmdp01_delivery_loop",
+          "role": "example"
+        },
+        {
+          "id": "lp_bmdp02_shift_roster",
+          "role": "practice"
+        },
+        {
+          "id": "lp_bmdp03_study_groups",
+          "role": "challenge"
+        }
+      ]
     }
   ]
 }

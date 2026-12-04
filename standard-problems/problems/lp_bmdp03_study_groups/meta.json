@@ -1,0 +1,18 @@
+{
+  "id": "lp_bmdp03_study_groups",
+  "title": "Study Groups",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming", "Bitmasks"],
+  "difficulty": 1900,
+  "collection": "Learn — Intermediate",
+  "lesson": "bitmask-dp",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 6$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 9$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกวิธีแบ่งกลุ่มไม่ทัน)" }
+  ],
+  "pdf_probe": "คะแนนรวมที่มากที่สุด"
+}

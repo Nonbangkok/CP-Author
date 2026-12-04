@@ -1,0 +1,18 @@
+{
+  "id": "lp_bmdp02_shift_roster",
+  "title": "Shift Roster",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming", "Bitmasks"],
+  "difficulty": 1700,
+  "collection": "Learn — Intermediate",
+  "lesson": "bitmask-dp",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 6$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 9$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกวิธีจัดไม่ทัน)" }
+  ],
+  "pdf_probe": "ความไม่สะดวกรวมที่น้อยที่สุด"
+}
