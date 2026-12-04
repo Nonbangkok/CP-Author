@@ -1,8 +1,10 @@
-// Reference for lp_topo01_course_order: Kahn's algorithm with a min-heap.
-// Every step takes the smallest course whose prerequisites are all done; the
-// courses that can come first are exactly the ones with in-degree 0, so this
-// greedy builds the lexicographically smallest order. Fewer than N courses
-// taken means a cycle: print -1. O((N + M) log N), no recursion.
+// Reference for lp_topo01_course_order (Kitchen Order): Kahn's algorithm with a
+// min-heap. Every step takes the smallest dish whose sauces are all ready; the
+// dishes that can come first are exactly the ones with in-degree 0, so this
+// greedy builds the lexicographically smallest order. A dish on a cycle, or one
+// a cycle leads to, never reaches in-degree 0 and is left out: the heap simply
+// runs dry, and whatever came out is the answer (no check against N). Line 2 is
+// empty when nothing can be made. O((N + M) log N), no recursion.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -31,14 +33,11 @@ int main() {
     for (int v : adj[u])
       if (--indeg[v] == 0) ready.push(v);
   }
-  if ((int)order.size() < n) {
-    cout << -1 << '\n';
-    return 0;
-  }
-  string out;
-  for (int i = 0; i < n; i++) {
+  string out = to_string(order.size()) + '\n';
+  for (size_t i = 0; i < order.size(); i++) {
+    if (i) out += ' ';
     out += to_string(order[i]);
-    out += i + 1 < n ? ' ' : '\n';
   }
+  out += '\n';
   cout << out;
 }

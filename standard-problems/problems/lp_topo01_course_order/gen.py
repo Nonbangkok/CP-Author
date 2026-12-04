@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Testcase generator for lp_topo01_course_order.
+"""Testcase generator for lp_topo01_course_order (Kitchen Order).
 
     python3 gen.py <output-directory>
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 N, M <= 1,000; cases 4-6 N, M <= 5,000; cases 7-10 N, M <= 2 * 10^5.
-Every DAG is built from a hidden random order (each prerequisite points forward
+Every DAG is built from a hidden random order (each "a before b" points forward
 in it) and then relabelled, so the heap really decides. Covers N = 1, M = 0
-(answer 1..N), a reversed chain, cycles hidden among many acyclic courses
-(answer -1), and (case 7, the largest case) one chain through all 200,000
-courses plus one shortcut, M = 200,000: the scanning slow.cpp needs about
-4 * 10^10 steps there and must time out, and a recursive DFS would be 200,000
-calls deep. Testcases must fit the harness's 6 MiB budget, so only case 7 is
-full size.
+(answer 1..N), one cycle through every dish (nothing can be made: count 0 and
+an empty line 2), cycles hidden among many acyclic dishes (only the dishes the
+cycle cannot reach are printed), and (case 7, the largest case) one chain
+through all 200,000 dishes plus one shortcut, M = 200,000: the scanning
+slow.cpp needs about 4 * 10^10 steps there and must time out, and a recursive
+DFS would be 200,000 calls deep. Testcases must fit the harness's 6 MiB budget,
+so only case 7 is full size.
 """
 
 import random
@@ -86,14 +87,14 @@ def main() -> None:
     rng = random.Random(20261204 + 401)
     cases.append((1000, relabel(rng, 1000, random_dag(rng, 1000, 1000)), 1000))
     rng = random.Random(20261204 + 402)
-    cases.append((800, relabel(rng, 800, with_cycle(rng, 800, 1000, 3)), 1000))  # -1
+    cases.append((800, relabel(rng, 800, with_cycle(rng, 800, 1000, 3)), 1000))  # partial
 
     # --- subtask 2: N, M <= 5,000
     cases.append((5000, [], 5000))                                           # 1 2 ... 5000
     rng = random.Random(20261204 + 404)
     cases.append((5000, relabel(rng, 5000, random_dag(rng, 5000, 5000, span=40)), 5000))
-    n = 5000                                                                 # n -> n-1 -> ... -> 1
-    cases.append((n, [(b, a) for a, b in chain(n)] + [(n, 1)], 5000))
+    n = 5000                                                                 # n -> n-1 -> ... -> 1 -> n
+    cases.append((n, [(b, a) for a, b in chain(n)] + [(1, n)], 5000))       # nothing: 0 and an empty line
 
     # --- subtask 3: N, M <= 2 * 10^5
     rng = random.Random(20261204 + 407)
@@ -104,7 +105,7 @@ def main() -> None:
     rng = random.Random(20261204 + 408)
     cases.append((30000, relabel(rng, 30000, random_dag(rng, 30000, 45000)), MAX_N))
     rng = random.Random(20261204 + 409)
-    cases.append((40000, relabel(rng, 40000, with_cycle(rng, 40000, 40000, 15000)), MAX_N))  # -1
+    cases.append((40000, relabel(rng, 40000, with_cycle(rng, 40000, 40000, 15000)), MAX_N))  # partial
     rng = random.Random(20261204 + 410)
     cases.append((25000, relabel(rng, 25000, random_dag(rng, 25000, 25000, span=6)), MAX_N))
 

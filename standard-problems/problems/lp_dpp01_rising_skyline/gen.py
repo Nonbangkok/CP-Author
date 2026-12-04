@@ -4,22 +4,22 @@
     python3 gen.py <output-directory>
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
-cases 1-3 N <= 500; cases 4-6 N <= 5,000; cases 7-10 N <= 2 * 10^5.
+cases 1-3 N <= 500; cases 4-6 N <= 5,000; cases 7-10 N <= 3 * 10^5.
 Covers N = 1, a strictly decreasing street (answer 1), many equal heights
 (the strict / lower_bound trap: a non-decreasing street whose answer is the
-number of distinct heights, and 2 * 10^5 heights from 1..100), noisy rising
+number of distinct heights, and 3 * 10^5 heights from 1..100), noisy rising
 streets (long answers) and descending blocks (answer = number of blocks).
-Case 7 is N = 2 * 10^5 with heights up to 10^9: the O(N^2) slow.cpp must
-time out there. Testcases must fit the harness's 6 MiB budget, so case 10
-has N = 10^5 and the heights of cases 8-10 stay below 5 * 10^6.
+Case 7 is N = 3 * 10^5 with heights up to 10^6: the O(N^2) slow.cpp must
+time out there. Testcases must fit the harness's 6 MiB budget, so case 8 has
+N = 2 * 10^5 and case 10 has N = 10^5.
 """
 
 import random
 import sys
 from pathlib import Path
 
-MAX_N = 200_000
-MAX_A = 10**9
+MAX_N = 300_000
+MAX_A = 10**6
 
 
 def rising(rng: random.Random, n: int, step: int, noise: int) -> list[int]:
@@ -56,11 +56,11 @@ def main() -> None:
     rng = random.Random(20261204 + 505)
     cases.append((rising(rng, 5000, 3, 40), 5000))
 
-    # --- subtask 3: N <= 2 * 10^5
+    # --- subtask 3: N <= 3 * 10^5
     rng = random.Random(20261204 + 506)
     cases.append(([rng.randint(1, MAX_A) for _ in range(MAX_N)], MAX_N))      # slow.cpp must TLE here
     rng = random.Random(20261204 + 507)
-    cases.append((rising(rng, MAX_N, 20, 3000), MAX_N))
+    cases.append((rising(rng, 200_000, 4, 600), MAX_N))                     # up to 800,601
     rng = random.Random(20261204 + 508)
     cases.append(([rng.randint(1, 100) for _ in range(MAX_N)], MAX_N))
     cases.append((blocks(100_000, 37), MAX_N))                                # 2,703 descending blocks

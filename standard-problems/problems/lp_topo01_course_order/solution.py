@@ -1,5 +1,6 @@
 # Python reference for lp_topo01_course_order (must pass under the judge's x4 time).
-# Kahn's algorithm with heapq as the min-heap; no recursion.
+# Kahn's algorithm with heapq as the min-heap; no recursion. Whatever comes out
+# of the heap is printed; line 2 is empty when nothing can be made.
 import heapq
 import sys
 
@@ -25,10 +26,7 @@ def main() -> None:
             indeg[v] -= 1
             if indeg[v] == 0:
                 push(ready, v)
-    if len(order) < n:
-        print(-1)
-    else:
-        sys.stdout.write(" ".join(map(str, order)) + "\n")
+    sys.stdout.write(f"{len(order)}\n{' '.join(map(str, order))}\n")
 
 
 main()

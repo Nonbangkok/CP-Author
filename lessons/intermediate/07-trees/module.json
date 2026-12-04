@@ -28,7 +28,7 @@
       "slug": "tree-dp",
       "title": "Tree DP & Rerooting",
       "summary": "rerooting สองรอบเพื่อตอบทุกราก, knapsack บนต้นไม้กับเหตุผลที่รวมแล้วแค่ O(N²) และเก็บค่าดีที่สุดสองอันดับสำหรับค่าที่ส่งจากพ่อลงไปหาลูก",
-      "minutes": 28,
+      "minutes": 29,
       "file": "tree-dp.md",
       "problems": [
         {

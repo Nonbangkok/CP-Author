@@ -1,6 +1,7 @@
-// Naive: every step scans all N courses for the smallest one that is not taken
-// yet and has no prerequisite left. O(N^2 + M): fine for N <= 5,000, times out
-// on the last subtask (the first case there is a chain of 200,000 courses).
+// Naive: every step scans all N dishes for the smallest one that is not made
+// yet and has no sauce left to wait for, and stops when there is none.
+// O(N^2 + M): fine for N <= 5,000, times out on the last subtask (the first
+// case there is a chain of 200,000 dishes).
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -17,23 +18,22 @@ int main() {
     adj[a].push_back(b);
     indeg[b]++;
   }
-  vector<char> taken(n + 1, 0);
+  vector<char> made(n + 1, 0);
   vector<int> order;
   for (int step = 0; step < n; step++) {
     int pick = -1;
     for (int v = 1; v <= n; v++) {
-      if (!taken[v] && indeg[v] == 0) {
+      if (!made[v] && indeg[v] == 0) {
         pick = v;
         break;
       }
     }
-    if (pick == -1) {
-      cout << -1 << '\n';
-      return 0;
-    }
-    taken[pick] = 1;
+    if (pick == -1) break;
+    made[pick] = 1;
     order.push_back(pick);
     for (int v : adj[pick]) indeg[v]--;
   }
-  for (int i = 0; i < n; i++) cout << order[i] << (i + 1 < n ? ' ' : '\n');
+  cout << order.size() << '\n';
+  for (size_t i = 0; i < order.size(); i++) cout << (i ? " " : "") << order[i];
+  cout << '\n';
 }

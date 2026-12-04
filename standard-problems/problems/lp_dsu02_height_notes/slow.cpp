@@ -2,6 +2,7 @@
 // and, for every note or question, BFS from u giving each reached marker its
 // height relative to u. v reached: the note is checked against that value /
 // the question is answered; v not reached: the note is recorded / UNKNOWN.
+// Query "3 u": the largest height relative to u over everything the BFS reaches.
 // O(N + notes) per operation: fine for N, Q <= 5,000, times out on the last subtask.
 #include <bits/stdc++.h>
 using namespace std;
@@ -42,7 +43,15 @@ int main() {
   };
   while (q--) {
     int type, u, v;
-    cin >> type >> u >> v;
+    cin >> type >> u;
+    if (type == 3) {
+      long long d, best = 0;
+      relative(u, 0, d);  // marker 0 does not exist: the BFS covers u's whole group
+      for (int x : bfs) best = max(best, rel[x]);
+      cout << best << '\n';
+      continue;
+    }
+    cin >> v;
     long long d;
     bool known = relative(u, v, d);
     if (type == 1) {

@@ -19,7 +19,7 @@
       "slug": "dsu-techniques",
       "title": "DSU Techniques",
       "summary": "DSU เป็นโครงสร้างข้อมูลเต็มตัว: เก็บขนาดและผลรวมของกลุ่มไว้ที่หัวหน้า, weighted DSU กับ parity ที่เช็ก bipartite ได้ทีละเส้น และย้อนเวลาให้การลบเส้นกลายเป็นการรวม",
-      "minutes": 29,
+      "minutes": 30,
       "file": "dsu-techniques.md",
       "problems": [
         { "id": "lp_dsu01_island_census", "role": "example" },

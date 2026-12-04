@@ -1,6 +1,6 @@
 // Naive: the O(N^2) DP from DP Basics. dp[i] = the longest strictly increasing
 // run that ends at building i; try every earlier building j as the one before
-// it. Fine for N <= 5,000, times out on the last subtask (N up to 2 * 10^5).
+// it. Fine for N <= 5,000, times out on the last subtask (N up to 3 * 10^5).
 #include <bits/stdc++.h>
 using namespace std;
 

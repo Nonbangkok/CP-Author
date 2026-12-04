@@ -16,7 +16,9 @@ path, and the mirror order for the other choice. Case 7, the largest, builds a
 chain over 155,001 markers before asking about its far end: a recursive find
 without union by size is ~155,000 calls deep there, and the BFS-per-operation
 slow.cpp must time out. Every full-size-subtask case has CONFLICT notes,
-UNKNOWN and known questions. Testcases must fit the harness's 6 MiB budget,
+UNKNOWN and known questions, and "3 u" queries (the highest marker of u's
+group, relative to u): on a marker with no recorded note (a group of one,
+answer 0), inside small groups and on both ends of the long chain. Testcases must fit the harness's 6 MiB budget,
 so only case 7 is full size.
 """
 
@@ -44,9 +46,10 @@ def wrong(rng: random.Random, w: int) -> int:
 
 
 def hidden_case(rng: random.Random, n: int, q: int, p_note: float, p_wrong: float,
-                pair, spread: int = MAX_W // 2) -> list[Op]:
+                pair, spread: int = MAX_W // 2, p_top: float = 0.3) -> list[Op]:
     """Notes from hidden heights in [-spread, spread] (so |true w| <= 10^9),
-    wrong with probability p_wrong; questions otherwise. pair() picks u, v."""
+    wrong with probability p_wrong; questions otherwise, a fraction p_top of
+    them "3 u" on any marker. pair() picks u, v."""
     h = [0] + [rng.randint(-spread, spread) for _ in range(n)]
     ops: list[Op] = []
     for _ in range(q):
@@ -54,6 +57,8 @@ def hidden_case(rng: random.Random, n: int, q: int, p_note: float, p_wrong: floa
         if rng.random() < p_note:
             w = h[v] - h[u]
             ops.append((1, u, v, wrong(rng, w) if rng.random() < p_wrong else w))
+        elif rng.random() < p_top:
+            ops.append((3, rng.randint(1, n)))
         else:
             ops.append((2, u, v))
     return ops
@@ -81,6 +86,8 @@ def chain_case(rng: random.Random, n: int, q: int, length: int, mirror: bool,
         ops.append((1, b, a, -step) if mirror else (1, a, b, step))
     ops.append((2, chain[0], chain[-1]))
     ops.append((2, chain[-1], chain[0]))
+    ops.append((3, chain[0]))
+    ops.append((3, chain[-1]))
     hr = {x: rng.randint(-999, 999) for x in rest}
     while len(ops) < q:
         r = rng.random()
@@ -103,12 +110,16 @@ def chain_case(rng: random.Random, n: int, q: int, length: int, mirror: bool,
             ops.append((2, rng.choice(rest), rng.choice(rest + chain[:100])))
         elif r < 0.83 and rest:
             ops.append((1, rng.choice(rest), rng.choice(chain), rng.randint(-999, 999)))
-        elif r < 0.9:
+        elif r < 0.88:
             x = rng.choice(chain)
             ops.append((1, x, x, 0 if rng.random() < 0.5 else rng.randint(1, 9)))
-        else:
+        elif r < 0.92:
             x = rng.randint(1, n)
             ops.append((2, x, x))
+        elif r < 0.96:
+            ops.append((3, rng.choice(chain)))
+        else:
+            ops.append((3, rng.choice(rest) if rest else rng.choice(chain)))
     return ops[:q]
 
 
@@ -116,7 +127,12 @@ def validate(n: int, ops: list[Op], cap: int) -> None:
     assert 1 <= n <= cap <= MAX_N and 1 <= len(ops) <= cap
     asked = False
     for op in ops:
-        assert 1 <= op[1] <= n and 1 <= op[2] <= n
+        assert 1 <= op[1] <= n
+        if op[0] == 3:
+            assert len(op) == 2
+            asked = True
+            continue
+        assert 1 <= op[2] <= n
         if op[0] == 1:
             assert len(op) == 4 and -MAX_W <= op[3] <= MAX_W
         else:
@@ -130,7 +146,7 @@ def main() -> None:
     cases: list[tuple[int, list[Op], int]] = []
 
     # --- subtask 1: N, Q <= 1,000
-    cases.append((1, [(2, 1, 1), (1, 1, 1, 0), (1, 1, 1, 7), (2, 1, 1), (1, 1, 1, -3)], 1000))
+    cases.append((1, [(3, 1), (2, 1, 1), (1, 1, 1, 0), (1, 1, 1, 7), (2, 1, 1), (3, 1), (1, 1, 1, -3)], 1000))
     rng = random.Random(20261204 + 921)
     n = 300
     cases.append((n, hidden_case(rng, n, 1000, 0.6, 0.3, lambda: rng.sample(range(1, n + 1), 2)), 1000))
@@ -141,7 +157,7 @@ def main() -> None:
         b = rng.randrange(n // 10) * 10
         return b + rng.randint(1, 10), b + rng.randint(1, 10)
     ops = [(1, i, i + 1, MAX_W) for i in range(1, 8)]                        # h[8] - h[1] = 7 * 10^9
-    ops += [(2, 1, 8), (2, 8, 1), (1, 1, 8, -MAX_W), (2, 2, 9)]
+    ops += [(2, 1, 8), (2, 8, 1), (1, 1, 8, -MAX_W), (2, 2, 9), (3, 1), (3, 8), (3, 4), (3, 9)]
     ops += hidden_case(rng, n, 1000 - len(ops), 0.5, 0.4, small_blocks)
     cases.append((n, ops, 1000))
 
