@@ -86,6 +86,27 @@
           "role": "challenge"
         }
       ]
+    },
+    {
+      "slug": "interval-dp",
+      "title": "Interval DP",
+      "summary": "state เป็นช่วง dp[l][r] วนตามความยาว: แบ่งช่วงที่ตำแหน่ง k แบบ matrix chain ใน O(N^3), ตาราง palindrome ช่องละ O(1) และคิดจากตัวที่โดนหยิบเป็นตัวสุดท้าย",
+      "minutes": 23,
+      "file": "interval-dp.md",
+      "problems": [
+        {
+          "id": "lp_idp01_rice_sacks",
+          "role": "example"
+        },
+        {
+          "id": "lp_idp02_palindrome_cuts",
+          "role": "practice"
+        },
+        {
+          "id": "lp_idp03_last_lantern",
+          "role": "challenge"
+        }
+      ]
     }
   ]
 }

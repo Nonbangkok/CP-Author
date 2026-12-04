@@ -1,0 +1,18 @@
+{
+  "id": "lp_idp01_rice_sacks",
+  "title": "Rice Sacks",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming"],
+  "difficulty": 1600,
+  "collection": "Learn — Intermediate",
+  "lesson": "interval-dp",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 6$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 10$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกลำดับการเทไม่ทัน)" }
+  ],
+  "pdf_probe": "แรงงานรวมที่น้อยที่สุด"
+}

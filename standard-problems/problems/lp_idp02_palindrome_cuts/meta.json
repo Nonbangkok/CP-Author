@@ -1,0 +1,18 @@
+{
+  "id": "lp_idp02_palindrome_cuts",
+  "title": "Palindrome Cuts",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming", "String"],
+  "difficulty": 1700,
+  "collection": "Learn — Intermediate",
+  "lesson": "interval-dp",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 15$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 200$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ตรวจแต่ละท่อนทีละตัวอักษรไม่ทัน)" }
+  ],
+  "pdf_probe": "จำนวนท่อนที่น้อยที่สุด"
+}
