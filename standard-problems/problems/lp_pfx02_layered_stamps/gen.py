@@ -4,20 +4,19 @@
     python3 gen.py <output-directory>
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
-cases 1-3 N, M, K <= 100; cases 4-6 N, M <= 300, K <= 3,000; cases 7-10
-N = M = 1,000. Case 7 has 30,000 stamps, a third of them covering most of the
-sheet, so painting cell by cell (about 8e9 steps) must time out there; case 10 has
-50,000 stamps that all share the centre cell. T is picked from the real layer
-counts (the most common one, the largest, 0, or K), so the answers are not
-all zero.
+cases 1-3 N, M, K, Q <= 100; cases 4-6 N, M <= 300, K, Q <= 2,000; cases 7-10
+N = M = 1,000. Case 7 has 3,000 stamps and 3,000 questions, a third of each
+covering most of the screen, so painting and adding pixel by pixel (about 2e9
+steps) must time out there. Case 8 stamps the whole screen 50,000 times with
+w = 10^4 and asks the whole screen first: 5e14, far beyond int. Weights are
+mixed in sign elsewhere, and all negative in case 10.
 """
 
 import random
 import sys
-from collections import Counter
-from itertools import accumulate
-from operator import add
 from pathlib import Path
+
+W = 10**4
 
 
 def span_pair(rng: random.Random, size: int, kind: str) -> tuple[int, int]:
@@ -26,64 +25,53 @@ def span_pair(rng: random.Random, size: int, kind: str) -> tuple[int, int]:
     if kind == "short":
         lo = rng.randint(1, size)
         return lo, min(size, lo + rng.randint(0, 5))
-    if kind == "centre":  # always contains the middle cell
-        mid = (size + 1) // 2
-        return rng.randint(1, mid), rng.randint(mid, size)
+    if kind == "full":
+        return 1, size
     return tuple(sorted((rng.randint(1, size), rng.randint(1, size))))
 
 
-def layer_counts(n: int, m: int, stamps: list[tuple[int, int, int, int]]) -> Counter:
-    d = [[0] * (m + 2) for _ in range(n + 2)]
-    for r1, c1, r2, c2 in stamps:
-        d[r1][c1] += 1
-        d[r1][c2 + 1] -= 1
-        d[r2 + 1][c1] -= 1
-        d[r2 + 1][c2 + 1] += 1
-    counts: Counter = Counter()
-    above = [0] * (m + 2)
-    for i in range(1, n + 1):
-        above = list(map(add, above, accumulate(d[i])))
-        counts.update(above[1:m + 1])
-    return counts
+def rect(rng: random.Random, n: int, m: int, kind: str) -> str:
+    this = kind if kind != "mixed" else rng.choice(["wide", "short", "any"])
+    r1, r2 = span_pair(rng, n, this)
+    c1, c2 = span_pair(rng, m, this)
+    return f"{r1} {c1} {r2} {c2}"
 
 
-def case(rng: random.Random, n: int, m: int, k: int, kind: str, pick: str) -> str:
-    stamps = []
-    for _ in range(k):
-        this = kind if kind != "mixed" else rng.choice(["wide", "short", "any"])
-        r1, r2 = span_pair(rng, n, this)
-        c1, c2 = span_pair(rng, m, this)
-        stamps.append((r1, c1, r2, c2))
-    counts = layer_counts(n, m, stamps)
-    if pick == "zero":
-        t = 0
-    elif pick == "all":
-        t = k
-    elif pick == "max":
-        t = max(counts)
-    else:  # the most common positive layer count
-        t = max((c for c in counts if c > 0), key=lambda c: (counts[c], c))
-    lines = [f"{n} {m} {k} {t}"] + [f"{r1} {c1} {r2} {c2}" for r1, c1, r2, c2 in stamps]
+def weight(rng: random.Random, sign: str) -> int:
+    if sign == "max":
+        return W
+    if sign == "neg":
+        return -rng.randint(1, W)
+    if sign == "small":
+        return rng.randint(-3, 3)
+    return rng.randint(-W, W)
+
+
+def case(rng: random.Random, n: int, m: int, k: int, q: int, stamps: str, sign: str, asks: str) -> str:
+    lines = [f"{n} {m} {k} {q}"]
+    lines += [f"{rect(rng, n, m, stamps)} {weight(rng, sign)}" for _ in range(k)]
+    lines.append(f"1 1 {n} {m}")  # the whole screen first
+    lines += [rect(rng, n, m, asks) for _ in range(q - 1)]
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     out = Path(sys.argv[1])
     plans = [
-        (1, 1, 1, "any", "all"),
-        (100, 100, 100, "mixed", "zero"),
-        (100, 100, 100, "any", "all"),           # T = K, nobody is under every stamp: 0
-        (300, 300, 3000, "any", "mode"),
-        (1, 300, 3000, "mixed", "max"),          # a single row
-        (300, 300, 3000, "centre", "all"),
-        (1000, 1000, 30000, "mixed", "mode"),    # first large case: slow.cpp must TLE here
-        (1000, 1000, 100000, "any", "mode"),
-        (1000, 1000, 100000, "short", "zero"),
-        (1000, 1000, 50000, "centre", "all"),
+        (1, 1, 1, 1, "any", "mix", "any"),
+        (100, 100, 100, 100, "mixed", "mix", "mixed"),
+        (1, 100, 100, 100, "mixed", "max", "mixed"),           # a single row, all +10^4
+        (300, 300, 2000, 2000, "any", "mix", "any"),
+        (300, 1, 2000, 2000, "mixed", "neg", "mixed"),         # a single column, all negative
+        (300, 300, 2000, 2000, "mixed", "small", "mixed"),
+        (1000, 1000, 3000, 3000, "mixed", "mix", "mixed"),     # first large case: slow.cpp must TLE here
+        (1000, 1000, 50000, 1000, "full", "max", "any"),       # the largest total
+        (1000, 1000, 50000, 50000, "any", "mix", "mixed"),
+        (1000, 1000, 20000, 20000, "wide", "neg", "any"),
     ]
-    for index, (n, m, k, kind, pick) in enumerate(plans, start=1):
-        rng = random.Random(20261204 + 100 + index)
-        (out / f"input{index:02d}.txt").write_text(case(rng, n, m, k, kind, pick), encoding="utf-8")
+    for index, (n, m, k, q, stamps, sign, asks) in enumerate(plans, start=1):
+        rng = random.Random(20261204 + 300 + index)
+        (out / f"input{index:02d}.txt").write_text(case(rng, n, m, k, q, stamps, sign, asks), encoding="utf-8")
 
 
 if __name__ == "__main__":

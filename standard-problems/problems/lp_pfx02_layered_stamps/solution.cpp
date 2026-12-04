@@ -1,29 +1,31 @@
-// Reference for lp_pfx02_layered_stamps: 2D difference array. Each stamp
-// touches four corners of d, then a 2D prefix sum turns d into the layer count
-// of every cell, O(K + NM). Row N + 1 and column M + 1 catch the corners that
-// fall just outside the sheet.
+// Reference for lp_pfx02_layered_stamps: every stamp touches four corners of a
+// 2D difference array; one 2D prefix sum turns it into the final brightness,
+// a second one into rectangle totals, so each question is four lookups.
+// O(K + NM + Q). Totals reach N*M*K*10^4 = 5 * 10^14: long long.
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-  int n, m, k, t;
-  cin >> n >> m >> k >> t;
-  vector<vector<int>> d(n + 2, vector<int>(m + 2, 0));
+  int n, m, k, q;
+  cin >> n >> m >> k >> q;
+  vector<vector<long long>> g(n + 2, vector<long long>(m + 2, 0));
   for (int s = 0; s < k; s++) {
     int r1, c1, r2, c2;
-    cin >> r1 >> c1 >> r2 >> c2;
-    d[r1][c1]++;
-    d[r1][c2 + 1]--;
-    d[r2 + 1][c1]--;
-    d[r2 + 1][c2 + 1]++;
+    long long w;
+    cin >> r1 >> c1 >> r2 >> c2 >> w;
+    g[r1][c1] += w;
+    g[r1][c2 + 1] -= w;
+    g[r2 + 1][c1] -= w;
+    g[r2 + 1][c2 + 1] += w;
   }
-  int answer = 0;
-  for (int i = 1; i <= n; i++)
-    for (int j = 1; j <= m; j++) {
-      d[i][j] += d[i - 1][j] + d[i][j - 1] - d[i - 1][j - 1];
-      if (d[i][j] == t) answer++;
-    }
-  cout << answer << '\n';
+  for (int pass = 0; pass < 2; pass++)  // 1st: brightness of each pixel, 2nd: totals from (1, 1)
+    for (int i = 1; i <= n; i++)
+      for (int j = 1; j <= m; j++) g[i][j] += g[i - 1][j] + g[i][j - 1] - g[i - 1][j - 1];
+  while (q--) {
+    int r1, c1, r2, c2;
+    cin >> r1 >> c1 >> r2 >> c2;
+    cout << g[r2][c2] - g[r1 - 1][c2] - g[r2][c1 - 1] + g[r1 - 1][c1 - 1] << '\n';
+  }
 }
