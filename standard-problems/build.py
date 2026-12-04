@@ -148,7 +148,7 @@ def write_zip(archive: Path, ids: list[str] | None) -> None:
         names = sorted(p.name for p in sp.DIST_DIR.iterdir()
                        if p.is_dir() and not p.name.startswith(".") and (p / "config.json").is_file())
     else:
-        names = list(ids)
+        names = list(dict.fromkeys(ids))
         for name in names:
             if not (sp.DIST_DIR / name / "config.json").is_file():
                 raise HarnessError(f"not built: {name}")
@@ -186,11 +186,18 @@ def main(argv: list[str]) -> int:
         hh.require_container()
         sp.DIST_DIR.mkdir(parents=True, exist_ok=True)
         sp.WORK_DIR.mkdir(parents=True, exist_ok=True)
-        problem_dirs = sp.resolve_problem_dirs([] if args.all else args.problems)
+        zip_path = None
+        if args.zip:
+            zip_path = (sp.ROOT / args.zip).resolve()
+            if not zip_path.is_relative_to(sp.ROOT.resolve()):
+                raise HarnessError(f"--zip {args.zip}: the path must be inside standard-problems/")
+            if zip_path == (sp.DIST_DIR / sp.ZIP_NAME).resolve():
+                raise HarnessError(f"--zip {args.zip}: that is the default archive; omit --zip to write it")
+        problem_dirs = sp.resolve_problem_dirs([] if args.all else list(dict.fromkeys(args.problems)))
         for problem_dir in problem_dirs:
             build_problem(problem_dir)
         if args.zip:
-            write_zip(sp.ROOT / args.zip, [p.name for p in problem_dirs])
+            write_zip(zip_path, [p.name for p in problem_dirs])
         elif not args.no_zip:
             write_zip(sp.DIST_DIR / sp.ZIP_NAME, None)
     except HarnessError as error:
