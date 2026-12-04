@@ -7,7 +7,7 @@
       "slug": "string-algorithms",
       "title": "String Algorithms",
       "summary": "ทำไม naive matching เป็น O(NM), prefix function / KMP, คาบของสตริง, Z-function และ polynomial hashing กับเรื่อง anti-hash",
-      "minutes": 21,
+      "minutes": 23,
       "file": "string-algorithms.md",
       "problems": [
         {

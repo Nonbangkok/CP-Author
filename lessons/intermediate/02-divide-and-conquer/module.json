@@ -7,7 +7,7 @@
       "slug": "divide-and-conquer",
       "title": "Divide and Conquer",
       "summary": "split / solve / combine, recursion tree กับ O(n log n), merge sort, นับ inversion ระหว่าง merge, maximum subarray แบบแบ่งครึ่ง และชิมลาง closest pair",
-      "minutes": 23,
+      "minutes": 25,
       "file": "divide-and-conquer.md",
       "problems": [
         {

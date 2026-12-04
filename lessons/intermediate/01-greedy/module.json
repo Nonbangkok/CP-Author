@@ -7,7 +7,7 @@
       "slug": "greedy",
       "title": "Greedy Choices and Exchange Arguments",
       "summary": "greedy พังเมื่อไร, exchange argument, activity selection, การเรียงตาม key ที่ถูก, greedy คู่กับ priority_queue และ fractional knapsack",
-      "minutes": 30,
+      "minutes": 32,
       "file": "greedy.md",
       "problems": [
         {

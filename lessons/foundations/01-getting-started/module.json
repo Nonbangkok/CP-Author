@@ -7,7 +7,7 @@
       "slug": "cpp-for-cp",
       "title": "C++ for Competitive Programming",
       "summary": "fast I/O, อ่านจนจบไฟล์, int หรือ long long, และพิมพ์ทศนิยมให้ตรงรูปแบบ",
-      "minutes": 17,
+      "minutes": 18,
       "file": "cpp-for-cp.md",
       "problems": [
         { "id": "lp_gs01_piggy_bank", "role": "example" },
@@ -19,7 +19,7 @@
       "slug": "complexity",
       "title": "Time & Space Complexity",
       "summary": "Big O, นับจำนวนการทำงาน, อ่าน constraints แล้วเลือกอัลกอริทึม, prefix sum และประเมินหน่วยความจำ",
-      "minutes": 16,
+      "minutes": 18,
       "file": "complexity.md",
       "problems": [
         { "id": "lp_cx01_distinct_values", "role": "example" },

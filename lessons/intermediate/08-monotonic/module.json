@@ -7,7 +7,7 @@
       "slug": "monotonic-stack-queue",
       "title": "Monotonic Stack & Monotonic Queue",
       "summary": "next greater element, ตัวที่เล็กกว่าที่ใกล้ที่สุดทั้งสองข้าง, สี่เหลี่ยมที่ใหญ่ที่สุดในฮิสโตแกรม และ deque สำหรับค่ามากสุด/น้อยสุดในหน้าต่าง",
-      "minutes": 21,
+      "minutes": 22,
       "file": "monotonic-stack-queue.md",
       "problems": [
         {
