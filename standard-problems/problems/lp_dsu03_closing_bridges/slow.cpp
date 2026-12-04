@@ -1,6 +1,6 @@
 // Naive: after every closure, rebuild a fresh DSU over all bridges still open
 // and count the parts. O(N + M) per closure, O(Q (N + M)) in all: fine for
-// N, M <= 5,000, times out on the last subtask.
+// N, M <= 3,000, times out on the last subtask.
 #include <bits/stdc++.h>
 using namespace std;
 

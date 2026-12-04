@@ -3,7 +3,7 @@
   "title": "Through the Town",
   "author": "Nonbangkok",
   "categories": ["Tree", "Dynamic Programming"],
-  "difficulty": 2000,
+  "difficulty": 1800,
   "collection": "Learn — Intermediate",
   "lesson": "tree-dp",
   "time_limit_ms": 1000,

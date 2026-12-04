@@ -8,9 +8,10 @@ cases 1-3 N <= 15; cases 4-6 N <= 200; cases 7-10 N <= 2,000. Spot 1 is the
 flag ground; every other label is shuffled, so p_i may be larger than i.
 Values mix signs everywhere (one case is all negative), so "exactly K" bites:
 the best set often has to pass through negative spots, and taking the best
-spot that can be opened next is wrong on every case with N > 1 and K < N
-(checked when the seeds were chosen). Shapes: random, deep, caterpillar,
-binary, and "gates": negative spots that guard groups of valuable ones.
+spot that can be opened next is wrong on every case with 1 < K < N
+(checked when the seeds were chosen). K = 1 (case 2) and K = N (case 4) pin
+the two ends of the range. Shapes: random, deep, caterpillar, binary, and
+"gates": negative spots that guard groups of valuable ones.
 Case 7 (N = 2,000, K = 1,500) is where merging with full K-length loops
 (O(N K^2), about 2 * 10^9 steps) must time out. Sums reach 10^12: 64-bit.
 """
@@ -93,9 +94,9 @@ def main() -> None:
     out = Path(sys.argv[1])
     plans = [  # (n, k, shape, values, cap)
         (1, 1, "random", "negative", 15),
-        (10, 5, "random", "mixed", 15),
+        (10, 1, "random", "mixed", 15),           # K = 1: only the flag ground
         (15, 9, "gates", "gates", 15),
-        (200, 100, "random", "mixed", 200),
+        (200, 200, "random", "mixed", 200),       # K = N: every spot
         (200, 150, "gates", "gates", 200),
         (200, 37, "deep", "mixed", 200),
         (2000, 1500, "random", "mixed", MAX_N),   # slow.cpp must TLE here

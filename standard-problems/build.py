@@ -193,7 +193,14 @@ def main(argv: list[str]) -> int:
                 raise HarnessError(f"--zip {args.zip}: the path must be inside standard-problems/")
             if zip_path == (sp.DIST_DIR / sp.ZIP_NAME).resolve():
                 raise HarnessError(f"--zip {args.zip}: that is the default archive; omit --zip to write it")
-        problem_dirs = sp.resolve_problem_dirs([] if args.all else list(dict.fromkeys(args.problems)))
+        # Path() drops a trailing slash (shell completion adds one), so lp_a/ and lp_a dedupe to one id.
+        ids = list(dict.fromkeys(Path(problem).as_posix() for problem in args.problems))
+        problem_dirs = sp.resolve_problem_dirs([] if args.all else ids)
+        if zip_path is not None:
+            for problem_dir in problem_dirs:
+                if zip_path.is_relative_to((sp.DIST_DIR / problem_dir.name).resolve()):
+                    raise HarnessError(f"--zip {args.zip}: the path is inside dist/{problem_dir.name}/, "
+                                       "which the build rewrites; put the archive elsewhere")
         for problem_dir in problem_dirs:
             build_problem(problem_dir)
         if args.zip:

@@ -1,7 +1,7 @@
 {
   "slug": "mst",
   "title": "Minimum Spanning Tree",
-  "summary": "เลือกเส้นเชื่อมให้ทุกจุดถึงกันด้วยราคารวมน้อยที่สุด: cut property, Kruskal กับ DSU และ Prim กับ priority_queue แล้วต่อด้วย DSU เต็มตัว: ข้อมูลของกลุ่ม, weighted DSU และย้อนเวลาเมื่อต้องลบเส้น",
+  "summary": "เลือกเส้นเชื่อมให้ทุกจุดถึงกันด้วยราคารวมน้อยที่สุด: cut property, Kruskal กับ DSU และ Prim กับ priority_queue แล้วต่อด้วย DSU เต็มตัว ทั้งข้อมูลของกลุ่ม, weighted DSU และย้อนเวลาเมื่อต้องลบเส้น",
   "lessons": [
     {
       "slug": "mst",

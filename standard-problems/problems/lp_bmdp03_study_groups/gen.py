@@ -6,9 +6,10 @@
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 N <= 6; cases 4-6 N <= 9; cases 7-10 N <= 13. Covers N = 1, G = 1
 (answer 0), every pair 10^6 with G = N (the largest answer, 78 * 10^6, one
-group), every pair negative (answer 0, everyone alone), hidden cliques of
-friends a little larger than G (the cap decides who is left out), and random
-mixed signs. slow.cpp lists every split: case 6 (N = 9, G = 9, Bell(9) =
+group), hidden cliques of friends a little larger than G (the cap decides who
+is left out), random mixed signs, and N = 13 with G = 6 and mostly positive
+mixed signs, so the cap binds on a full-size random case too (sample 2 covers
+every pair negative). slow.cpp lists every split: case 6 (N = 9, G = 9, Bell(9) =
 21,147 splits) is its heaviest before subtask 3, and case 7 (N = 13, G = 13,
 Bell(13) = 27,644,437 splits) must time out.
 """
@@ -70,7 +71,7 @@ def main() -> None:
     rng = random.Random(20261204 + 627)
     cases.append((4, cliques(rng, MAX_N, 5), MAX_N))
     rng = random.Random(20261204 + 628)
-    cases.append((5, random_mixed(rng, 12, -MAX_S, -1), MAX_N))             # all negative: 0
+    cases.append((6, random_mixed(rng, MAX_N, -4 * 10**5, MAX_S), MAX_N))   # mixed, mostly positive: the cap binds
 
     assert len(cases) == 10
     for index, (g, s, cap) in enumerate(cases, start=1):

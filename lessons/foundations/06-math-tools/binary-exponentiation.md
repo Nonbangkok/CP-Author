@@ -161,7 +161,7 @@ $$a^{-1} \equiv a^{p-2} \pmod p$$
 
 ถ้าโจทย์ให้ mod เป็นจำนวนเฉพาะอย่าง $998244353$ หรือ $10^9 + 7$ แล้วน้องต้องหารระหว่างทาง เช่นหาร factorial ตอนคิดจำนวนวิธีเลือก ก็ใช้ท่านี้ได้เลย
 
-ส่วนการสร้างตาราง factorial กับ inverse factorial ไว้ตอบ $\binom{n}{r}$ ทีละ $O(1)$ และโจทย์นับวิธีแบบอื่น ๆ พี่รวบไว้ในบท Modular Inverse & Combinatorics ของสาย Advanced
+ส่วนการสร้างตาราง factorial กับ inverse factorial ไว้ตอบ $\binom{n}{r}$ ทีละ $O(1)$ และโจทย์นับวิธีแบบอื่น ๆ พี่รวบไว้ในบท Modular Inverse & Combinatorics ในแทร็ก Advanced
 
 ## จุดที่พลาดบ่อย
 

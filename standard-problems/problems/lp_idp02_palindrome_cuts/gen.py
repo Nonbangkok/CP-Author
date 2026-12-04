@@ -10,11 +10,12 @@ their neighbours, so "cut off the longest palindrome at the front" is wrong),
 random strings over two or three letters (many short palindromes), and a
 string that is almost all 'a' with a few other letters (most candidate pieces
 are long near-palindromes; at N = 3000 only two letters are not 'a', so
-slow.cpp's letter-by-letter checks run long). Every case after N = 1 defeats the
-longest-front-palindrome greedy. slow.cpp checks each candidate piece letter
-by letter: case 7 (almost all 'a', N = 3000) must time out. It is also
-solution.py's heaviest input (about 1.5 * 10^6 palindromic substrings; the
-worst possible, all one letter, is 4.5 * 10^6).
+slow.cpp's letter-by-letter checks run long), and the all-'a' string at
+N = 3000 (answer 1, every substring a palindrome). Every case after N = 1
+except the all-'a' one defeats the longest-front-palindrome greedy. slow.cpp
+checks each candidate piece letter by letter: case 7 (almost all 'a',
+N = 3000) must time out. Case 10 (all 'a', about 4.5 * 10^6 palindromic
+substrings, the worst possible) is solution.py's heaviest input.
 """
 
 import random
@@ -75,8 +76,7 @@ def main() -> None:
     cases.append((glued_palindromes(rng, MAX_N, "abc", 300), MAX_N))
     rng = random.Random(20261204 + 728)
     cases.append((random_string(rng, MAX_N, "ab"), MAX_N))
-    rng = random.Random(20261204 + 729)
-    cases.append((glued_palindromes(rng, MAX_N - 1, "ab", 60), MAX_N))
+    cases.append(("a" * MAX_N, MAX_N))                                 # all 'a': answer 1
 
     assert len(cases) == 10
     for index, (s, cap) in enumerate(cases, start=1):
