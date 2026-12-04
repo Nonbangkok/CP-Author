@@ -1,0 +1,18 @@
+{
+  "id": "lp_tdp02_scout_camp",
+  "title": "Scout Camp",
+  "author": "Nonbangkok",
+  "categories": ["Tree", "Dynamic Programming"],
+  "difficulty": 1700,
+  "collection": "Learn — Intermediate",
+  "lesson": "tree-dp",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 15$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 200$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (รวมตารางด้วยลูปยาว $K$ ทุกครั้งไม่ทัน)" }
+  ],
+  "pdf_probe": "ผลรวมความคุ้มค่าที่มากที่สุด"
+}

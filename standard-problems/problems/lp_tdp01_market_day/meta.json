@@ -1,0 +1,18 @@
+{
+  "id": "lp_tdp01_market_day",
+  "title": "Market Day",
+  "author": "Nonbangkok",
+  "categories": ["Tree", "Dynamic Programming"],
+  "difficulty": 1800,
+  "collection": "Learn — Intermediate",
+  "lesson": "tree-dp",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 500$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 2{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (เดินจากทุกหมู่บ้านไม่ทัน)" }
+  ],
+  "pdf_probe": "ระยะขนแผงรวม"
+}
