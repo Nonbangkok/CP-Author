@@ -1,7 +1,8 @@
 // Reference for lp_comb01_team_picks: factorial and inverse-factorial tables up
-// to the largest n asked, O(N) (one Fermat power for invfact[N], then
+// to the largest n or r asked, O(N) (one Fermat power for invfact[N], then
 // invfact[i - 1] = invfact[i] * i going down), so each query is
-// C(n, r) = n! / (r! (n - r)!) in O(1), and 0 when r > n.
+// C(n, r) * C(r, s) with C(n, r) = n! / (r! (n - r)!) in O(1), and 0 when
+// r > n (or s > r).
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -18,27 +19,28 @@ long long power(long long a, long long b) {
   return result;
 }
 
+vector<long long> fact, invfact;
+
+long long C(int n, int r) {
+  if (r < 0 || r > n) return 0;
+  return fact[n] * invfact[r] % MOD * invfact[n - r] % MOD;
+}
+
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
   int q;
   cin >> q;
-  vector<pair<int, int>> asks(q);
+  vector<array<int, 3>> asks(q);
   int top = 1;
-  for (auto& [n, r] : asks) {
-    cin >> n >> r;
-    top = max(top, n);
+  for (auto& [n, r, s] : asks) {
+    cin >> n >> r >> s;
+    top = max({top, n, r});
   }
-  vector<long long> fact(top + 1), invfact(top + 1);
-  fact[0] = 1;
+  fact.assign(top + 1, 1);
+  invfact.assign(top + 1, 1);
   for (int i = 1; i <= top; i++) fact[i] = fact[i - 1] * i % MOD;
   invfact[top] = power(fact[top], MOD - 2);
   for (int i = top; i >= 1; i--) invfact[i - 1] = invfact[i] * i % MOD;
-  for (auto [n, r] : asks) {
-    if (r > n) {
-      cout << 0 << '\n';
-      continue;
-    }
-    cout << fact[n] * invfact[r] % MOD * invfact[n - r] % MOD << '\n';
-  }
+  for (auto [n, r, s] : asks) cout << C(n, r) * C(r, s) % MOD << '\n';
 }

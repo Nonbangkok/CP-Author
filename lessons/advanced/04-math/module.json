@@ -7,7 +7,7 @@
       "slug": "modular-combinatorics",
       "title": "Modular Inverse & Combinatorics",
       "summary": "ทำไม mod ต้องเป็นจำนวนเฉพาะ, ตาราง factorial กับ inverse factorial ที่ตอบ nCr mod p ได้ใน O(1), stars and bars สำหรับแจกของที่เหมือนกัน และ inclusion–exclusion เมื่อทุกตัวต้องผ่านเงื่อนไข",
-      "minutes": 22,
+      "minutes": 23,
       "file": "modular-combinatorics.md",
       "problems": [
         { "id": "lp_comb01_team_picks", "role": "example" },
