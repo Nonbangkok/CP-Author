@@ -7,7 +7,7 @@
       "slug": "tree-basics",
       "title": "Tree Basics",
       "summary": "สมบัติของต้นไม้, ตั้งรากด้วย DFS แบบ stack, depth กับขนาดซับทรี, diameter ด้วยการค้นสองรอบ และ tree DP สองสถานะ",
-      "minutes": 23,
+      "minutes": 24,
       "file": "tree-basics.md",
       "problems": [
         {
@@ -28,7 +28,7 @@
       "slug": "lca",
       "title": "Lowest Common Ancestor",
       "summary": "LCA คืออะไร, ไล่ขึ้นทีละชั้นแบบตรง ๆ, binary lifting เต็ม template, ระยะทางระหว่างสองจุด และเกริ่น Euler tour",
-      "minutes": 18,
+      "minutes": 19,
       "file": "lca.md",
       "problems": [
         {

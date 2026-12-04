@@ -7,7 +7,7 @@
       "slug": "state-space-search",
       "title": "State Space Search",
       "summary": "backtracking + pruning, BFS บน state, การเข้ารหัส state, BFS จากเป้าหมาย และ meet in the middle เบื้องต้น",
-      "minutes": 26,
+      "minutes": 28,
       "file": "state-space-search.md",
       "problems": [
         {

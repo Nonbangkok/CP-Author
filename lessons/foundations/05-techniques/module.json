@@ -7,7 +7,7 @@
       "slug": "two-pointers",
       "title": "Two Pointers",
       "summary": "สองฝั่งเดินเข้าหากัน, slow/fast เดินทางเดียวกัน, รวมสองอาเรย์ที่เรียงแล้ว และทำไมรวมแล้วขยับแค่ O(N) ครั้ง",
-      "minutes": 18,
+      "minutes": 19,
       "file": "two-pointers.md",
       "problems": [
         { "id": "lp_tp01_swan_boats", "role": "example" },

@@ -7,7 +7,7 @@
       "slug": "graphs-bfs-dfs",
       "title": "Graphs, BFS and DFS",
       "summary": "จุดยอดกับเส้นเชื่อม, adjacency list vs matrix, DFS (recursive และ stack ของเราเอง), connected components, หาวง, BFS หาระยะที่สั้นที่สุด และพรีวิว bipartite",
-      "minutes": 23,
+      "minutes": 25,
       "file": "graphs-bfs-dfs.md",
       "problems": [
         {
@@ -28,7 +28,7 @@
       "slug": "flood-fill",
       "title": "Flood Fill on Grids",
       "summary": "ตารางคือกราฟที่ซ่อนอยู่: เพื่อนบ้าน 4/8 ทิศด้วย dr/dc, นับเกาะและพื้นที่, BFS บนตาราง และ multi-source BFS",
-      "minutes": 19,
+      "minutes": 21,
       "file": "flood-fill.md",
       "problems": [
         {

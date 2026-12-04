@@ -7,7 +7,7 @@
       "slug": "binary-search-array",
       "title": "Binary Search on an Array",
       "summary": "lower_bound, upper_bound และวิธีเขียน binary search เองโดยไม่พลาด off-by-one",
-      "minutes": 16,
+      "minutes": 17,
       "file": "binary-search-array.md",
       "problems": [
         { "id": "lp_bsa01_count_range", "role": "example" },
@@ -19,7 +19,7 @@
       "slug": "binary-search-answer",
       "title": "Binary Search on the Answer",
       "summary": "เปลี่ยนโจทย์หาค่าที่ดีที่สุดให้เป็นคำถามใช่หรือไม่ แล้วตัดครึ่งที่คำตอบ",
-      "minutes": 16,
+      "minutes": 17,
       "file": "binary-search-answer.md",
       "problems": [
         { "id": "lp_bsx01_booth_spacing", "role": "example" },

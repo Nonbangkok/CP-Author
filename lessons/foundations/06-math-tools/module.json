@@ -7,7 +7,7 @@
       "slug": "binary-exponentiation",
       "title": "Binary Exponentiation",
       "summary": "หา a^b mod m ใน O(log b) ด้วยการยกกำลังสองซ้ำ ๆ พร้อมกฎ modular arithmetic ที่ต้องรู้",
-      "minutes": 13,
+      "minutes": 14,
       "file": "binary-exponentiation.md",
       "problems": [
         { "id": "lp_bexp01_power_mod", "role": "example" },
@@ -18,7 +18,7 @@
       "slug": "bitmasks",
       "title": "Bitmasks",
       "summary": "ใช้จำนวนเต็มหนึ่งตัวแทนเซต: ตัวดำเนินการบิต, ไล่ทุกเซตย่อย, ไล่ submask และเทคนิค XOR",
-      "minutes": 14,
+      "minutes": 15,
       "file": "bitmasks.md",
       "problems": [
         { "id": "lp_bit01_bit_ops", "role": "example" },
