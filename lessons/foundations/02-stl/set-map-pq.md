@@ -13,7 +13,7 @@
 
 ## map: ผูกค่ากับ key
 
-`map<K, V>` เก็บคู่ `(key, value)` โดย key ไม่ซ้ำและเรียงอยู่เสมอ ข้างในเป็น balanced binary search tree (red-black tree) งานหลักเลยเป็น $O(\log N)$ งานที่น้องจะได้ใช้มันบ่อยที่สุดคือ **นับความถี่** ดูโค้ดนี้เลย
+`map<K, V>` เก็บคู่ `(key, value)` โดย key ไม่ซ้ำและเรียงอยู่เสมอ ข้างในเป็น balanced binary search tree (red-black tree) งานหลักเลยเป็น $O(\log N)$ ส่วนที่น้องจะได้ใช้บ่อยที่สุดคือ **นับความถี่** ดูโค้ดนี้เลย
 
 ```cpp
 #include <bits/stdc++.h>
@@ -155,7 +155,7 @@ if (it != ms.end()) ms.erase(it);   // ลบ 5 ออกตัวเดีย�
 
 ## priority_queue: หยิบตัวที่สำคัญที่สุดเสมอ
 
-`priority_queue<T>` คือฮีป `top()` ดูตัวที่ **มากที่สุด** ใน $O(1)$ ส่วน `push` และ `pop` ใช้ $O(\log N)$ วนดูสมาชิกทั้งหมดไม่ได้ และลบตัวกลางไม่ได้ (ถ้าน้องอยากรู้ไส้ใน ดูบท Binary Heap Basics ของแทร็ก Data Structures)
+`priority_queue<T>` คือฮีป `top()` ดูตัวที่ **มากที่สุด** ใน $O(1)$ ส่วน `push` และ `pop` ใช้ $O(\log N)$ วนดูสมาชิกทั้งหมดไม่ได้ และลบตัวกลางไม่ได้ (ข้างในทำงานยังไง ไปดูต่อได้ในบท Binary Heap Basics ของแทร็ก Data Structures)
 
 ```cpp
 priority_queue<int> mx;                                  // max-heap: top() คือค่ามากสุด
