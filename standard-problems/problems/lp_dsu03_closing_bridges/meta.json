@@ -1,0 +1,18 @@
+{
+  "id": "lp_dsu03_closing_bridges",
+  "title": "Closing Bridges",
+  "author": "Nonbangkok",
+  "categories": ["Data Structures", "Graph"],
+  "difficulty": 1900,
+  "collection": "Learn — Advanced",
+  "lesson": "dsu-techniques",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 3{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (นับใหม่หลังปิดทุกครั้งไม่ทัน)" }
+  ],
+  "pdf_probe": "เมืองแบ่งเป็นกี่ส่วน"
+}
