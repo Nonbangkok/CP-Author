@@ -27,12 +27,16 @@ import subprocess
 import sys
 import time
 import zipfile
+from pathlib import Path
 
 import sp
 from sp import HarnessError, Meta, hh
 
 REFERENCE_TIMEOUT_MS_MIN = 20_000
 REFERENCE_TIME_WARN_FRACTION = 0.5
+# The judge refuses a batch upload past these (backend ARCHIVE_LIMITS): 500 MiB uncompressed, 5000 entries.
+ARCHIVE_MAX_BYTES = 500 * 1024 * 1024
+ARCHIVE_MAX_ENTRIES = 5000
 
 
 def generate_inputs(meta: Meta) -> None:
@@ -138,20 +142,32 @@ def build_problem(problem_dir) -> dict:
     return summary
 
 
-def write_zip() -> None:
-    archive = sp.DIST_DIR / sp.ZIP_NAME
-    built = sorted(p for p in sp.DIST_DIR.iterdir()
-                   if p.is_dir() and not p.name.startswith(".") and (p / "config.json").is_file())
-    if not built:
+def write_zip(archive: Path, ids: list[str] | None) -> None:
+    """Zip dist/<id>/ for each id (None = every built problem in dist/) into archive."""
+    if ids is None:
+        names = sorted(p.name for p in sp.DIST_DIR.iterdir()
+                       if p.is_dir() and not p.name.startswith(".") and (p / "config.json").is_file())
+    else:
+        names = list(ids)
+        for name in names:
+            if not (sp.DIST_DIR / name / "config.json").is_file():
+                raise HarnessError(f"not built: {name}")
+    if not names:
         raise HarnessError("nothing to zip: dist/ has no built problem")
+    files = [path for name in names for path in sorted((sp.DIST_DIR / name).rglob("*")) if path.is_file()]
+    total = sum(path.stat().st_size for path in files)
+    if len(files) > ARCHIVE_MAX_ENTRIES:
+        raise HarnessError(f"{len(files)} entries exceeds the judge's {ARCHIVE_MAX_ENTRIES}-entry archive limit")
+    if total > ARCHIVE_MAX_BYTES:
+        raise HarnessError(f"{hh.human_bytes(total)} uncompressed exceeds the judge's "
+                           f"{hh.human_bytes(ARCHIVE_MAX_BYTES)} archive limit")
+    archive.parent.mkdir(parents=True, exist_ok=True)
     archive.unlink(missing_ok=True)
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zip_file:
-        for problem in built:
-            for path in sorted(problem.rglob("*")):
-                if path.is_file():
-                    zip_file.write(path, path.relative_to(sp.DIST_DIR).as_posix())
-    print(f"==> dist/{sp.ZIP_NAME}  {hh.human_bytes(archive.stat().st_size)}  "
-          f"({len(built)} problem(s): {', '.join(p.name for p in built)})")
+        for path in files:
+            zip_file.write(path, path.relative_to(sp.DIST_DIR).as_posix())
+    print(f"==> {archive.relative_to(sp.ROOT).as_posix()}  {hh.human_bytes(archive.stat().st_size)}  "
+          f"({len(names)} problem(s): {', '.join(names)})")
 
 
 def main(argv: list[str]) -> int:
@@ -160,15 +176,23 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--no-zip", action="store_true",
                         help="skip rewriting dist/standard-problems.zip (for several builds running at once)")
+    parser.add_argument("--zip", metavar="PATH",
+                        help="write only the named problems (all with --all) to PATH, relative to standard-problems/, "
+                             "and leave dist/standard-problems.zip alone")
     args = parser.parse_args(argv)
+    if args.zip and args.no_zip:
+        parser.error("--zip and --no-zip contradict each other")
     try:
         hh.require_container()
         sp.DIST_DIR.mkdir(parents=True, exist_ok=True)
         sp.WORK_DIR.mkdir(parents=True, exist_ok=True)
-        for problem_dir in sp.resolve_problem_dirs([] if args.all else args.problems):
+        problem_dirs = sp.resolve_problem_dirs([] if args.all else args.problems)
+        for problem_dir in problem_dirs:
             build_problem(problem_dir)
-        if not args.no_zip:
-            write_zip()
+        if args.zip:
+            write_zip(sp.ROOT / args.zip, [p.name for p in problem_dirs])
+        elif not args.no_zip:
+            write_zip(sp.DIST_DIR / sp.ZIP_NAME, None)
     except HarnessError as error:
         print(f"\nBUILD FAILED: {error}", file=sys.stderr)
         return 1
