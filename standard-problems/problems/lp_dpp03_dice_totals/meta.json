@@ -1,0 +1,18 @@
+{
+  "id": "lp_dpp03_dice_totals",
+  "title": "Dice Totals",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming"],
+  "difficulty": 1800,
+  "collection": "Learn — Intermediate",
+  "lesson": "dp-patterns",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 32,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, S \\leq 100$" },
+    { "cases": 3, "percent": 30, "note": "$N, S \\leq 600$ และ $F_i \\leq 200$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ทุกหน้าของทุกลูกไม่ทัน)" }
+  ],
+  "pdf_probe": "จำนวนผลทอย"
+}

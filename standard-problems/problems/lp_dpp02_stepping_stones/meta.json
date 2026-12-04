@@ -1,0 +1,18 @@
+{
+  "id": "lp_dpp02_stepping_stones",
+  "title": "Stepping Stones",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming"],
+  "difficulty": 1500,
+  "collection": "Learn — Intermediate",
+  "lesson": "dp-patterns",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 10^4$ และ $K \\leq 10^4$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (บวก $K$ ค่าใหม่ทุกก้อนไม่ทัน)" }
+  ],
+  "pdf_probe": "จำนวนวิธีกระโดด"
+}

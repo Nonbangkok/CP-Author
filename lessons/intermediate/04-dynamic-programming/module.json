@@ -44,6 +44,27 @@
           "role": "challenge"
         }
       ]
+    },
+    {
+      "slug": "dp-patterns",
+      "title": "DP Patterns",
+      "summary": "LIS แบบ O(N log N) ด้วย lower_bound และการย้อนหาตัวลำดับ, transition ที่บวกเป็นช่วงด้วย prefix sum, rolling array เก็บสองแถว (และเมื่อไรแถวเดียวพอ)",
+      "minutes": 23,
+      "file": "dp-patterns.md",
+      "problems": [
+        {
+          "id": "lp_dpp01_rising_skyline",
+          "role": "example"
+        },
+        {
+          "id": "lp_dpp02_stepping_stones",
+          "role": "practice"
+        },
+        {
+          "id": "lp_dpp03_dice_totals",
+          "role": "challenge"
+        }
+      ]
     }
   ]
 }
