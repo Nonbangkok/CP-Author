@@ -3,6 +3,7 @@
 
     ./run.sh build --all
     ./run.sh build lp_bsa01_count_range [...]
+    ./run.sh build lp_a lp_b --zip dist/<name>.zip   # only those problems, to a .zip directly in dist/
 
 For each problem: run the reference on samples/ for the examples, render
 statement.html with the red-gate-v1 template to <id>.pdf (and prove the math
@@ -171,14 +172,16 @@ def write_zip(archive: Path, ids: list[str] | None) -> None:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Build standard problems into the batch-upload layout.")
+    parser = argparse.ArgumentParser(
+        usage="build.py [--all | <id> ...] [--no-zip | --zip dist/<name>.zip]",
+        description="Build standard problems into the batch-upload layout.")
     parser.add_argument("problems", nargs="*")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--no-zip", action="store_true",
                         help="skip rewriting dist/standard-problems.zip (for several builds running at once)")
     parser.add_argument("--zip", metavar="PATH",
-                        help="write only the named problems (all with --all) to PATH, relative to standard-problems/, "
-                             "and leave dist/standard-problems.zip alone")
+                        help="write only the named problems (all with --all) to PATH, a .zip file directly in dist/ "
+                             "(relative to standard-problems/), and leave dist/standard-problems.zip alone")
     args = parser.parse_args(argv)
     if args.zip and args.no_zip:
         parser.error("--zip and --no-zip contradict each other")
@@ -189,18 +192,13 @@ def main(argv: list[str]) -> int:
         zip_path = None
         if args.zip:
             zip_path = (sp.ROOT / args.zip).resolve()
-            if not zip_path.is_relative_to(sp.ROOT.resolve()):
-                raise HarnessError(f"--zip {args.zip}: the path must be inside standard-problems/")
+            if zip_path.suffix != ".zip" or zip_path.is_dir() or zip_path.parent != sp.DIST_DIR.resolve():
+                raise HarnessError(f"--zip {args.zip}: must name a .zip file directly in dist/ (e.g. dist/batch.zip)")
             if zip_path == (sp.DIST_DIR / sp.ZIP_NAME).resolve():
                 raise HarnessError(f"--zip {args.zip}: that is the default archive; omit --zip to write it")
         # Path() drops a trailing slash (shell completion adds one), so lp_a/ and lp_a dedupe to one id.
         ids = list(dict.fromkeys(Path(problem).as_posix() for problem in args.problems))
         problem_dirs = sp.resolve_problem_dirs([] if args.all else ids)
-        if zip_path is not None:
-            for problem_dir in problem_dirs:
-                if zip_path.is_relative_to((sp.DIST_DIR / problem_dir.name).resolve()):
-                    raise HarnessError(f"--zip {args.zip}: the path is inside dist/{problem_dir.name}/, "
-                                       "which the build rewrites; put the archive elsewhere")
         for problem_dir in problem_dirs:
             build_problem(problem_dir)
         if args.zip:

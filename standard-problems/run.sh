@@ -21,7 +21,7 @@ if [ "${OJ_CONTENT_REBUILD:-0}" = "1" ] || ! docker image inspect "$IMAGE" >/dev
 fi
 
 if [ "$#" -eq 0 ]; then
-  echo "usage: ./run.sh {build|verify|shell} [args...]" >&2
+  echo -e "usage: ./run.sh {build|verify|shell} [args...]\n  build [--all | <id> ...] [--no-zip | --zip dist/<name>.zip]" >&2
   exit 2
 fi
 

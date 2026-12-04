@@ -35,7 +35,7 @@ def pick_r(rng: random.Random, lo: int, hi: int, kind: str) -> tuple[int, int]:
 
 def pick_s(rng: random.Random, r: int, kind: str) -> int:
     if kind == "half":
-        return max(1, r // 2 + rng.randint(-2, 2))
+        return max(1, min(r, r // 2 + rng.randint(-2, 2)))
     shape = rng.choices(["any", "one", "all", "half"], weights=(5, 2, 2, 1))[0]
     if shape == "one":
         return 1

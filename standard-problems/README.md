@@ -22,8 +22,8 @@ that links them (the lessons dry run refuses ids the grader does not have).
 
 The judge refuses an upload over 500 MiB uncompressed or 5000 entries, so a big
 batch is imported in parts: `./run.sh build [--all | <id> ...] --zip dist/<name>.zip`
-builds the named problems and writes only them to that ZIP (path relative to
-`standard-problems/`), leaving `dist/standard-problems.zip` alone; it fails if the
+builds the named problems and writes only them to that ZIP (a `.zip` file
+directly in `dist/`, path relative to `standard-problems/`), leaving `dist/standard-problems.zip` alone; it fails if the
 ZIP would break either limit.
 
 ## A problem
