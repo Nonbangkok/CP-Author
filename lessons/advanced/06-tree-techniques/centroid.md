@@ -220,10 +220,13 @@ int main() {
 // ใช้ adj, par, removed_ และ findCentroid จาก template ข้างบน
 vector<vector<pair<int, int>>> anc;   // anc[x] = (c, d(x, c)) ของทุกด่าน c ที่ก้อนมี x เรียงจากชั้นบนลงล่าง
 vector<int> dist_;
+const int INF = 1e9;
+vector<int> best;  // best[c] = ระยะจาก c ถึงจุดแดงที่ใกล้สุดในก้อนของ c
 
 void build() {
   anc.assign(n + 1, {});
   dist_.assign(n + 1, 0);
+  best.assign(n + 1, INF);
   vector<int> pieces = {1};
   while (!pieces.empty()) {
     int s = pieces.back();
@@ -247,9 +250,6 @@ void build() {
       if (!removed_[v]) pieces.push_back(v);
   }
 }
-
-const int INF = 1e9;
-vector<int> best;                                  // best[c] = ระยะจาก c ถึงจุดแดงที่ใกล้สุดในก้อนของ c
 
 void paint(int u) {                                // ทาสีแดงที่ u
   for (auto [c, d] : anc[u]) best[c] = min(best[c], d);
