@@ -1,0 +1,18 @@
+{
+  "slug": "range-queries-2",
+  "title": "Range Queries II",
+  "summary": "ถามช่วงด้วยท่าอื่นนอกจาก segment tree: sparse table ที่ตอบ min, max และ gcd ของอาเรย์ที่ไม่เปลี่ยนได้ใน O(1), sqrt decomposition ที่แบ่งอาเรย์เป็นก้อนละราว √N และ Mo's algorithm ที่สลับลำดับคำถามแล้วค่อยตอบทีหลัง",
+  "lessons": [
+    {
+      "slug": "sparse-table",
+      "title": "Sparse Table",
+      "summary": "ตารางคำตอบของช่วงยาว 2^k สร้างใน O(N log N), ตาราง lg, ถาม min/max/gcd ใน O(1) ด้วยสองก้อนที่ทับกัน, เก็บตำแหน่งพร้อมกฎตอนค่าเท่ากัน และทำไมผลรวมต้องแบ่งก้อนไม่ทับใน O(log N)",
+      "minutes": 24,
+      "file": "sparse-table.md",
+      "problems": [
+        { "id": "lp_spt01_peak_finder", "role": "example" },
+        { "id": "lp_spt02_fading_signal", "role": "challenge" }
+      ]
+    }
+  ]
+}
