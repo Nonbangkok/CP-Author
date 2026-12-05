@@ -1,7 +1,7 @@
 {
   "slug": "math",
   "title": "Math Tools",
-  "summary": "คณิตสายแข่งขัน: นับจำนวนวิธีแบบ mod ด้วยตาราง factorial, stars and bars และ inclusion–exclusion แล้วแปลง recurrence เชิงเส้นเป็นเมทริกซ์ ยกกำลังแบบเร็ว",
+  "summary": "คณิตสายแข่งขัน: นับจำนวนวิธีแบบ mod ด้วยตาราง factorial, stars and bars และ inclusion–exclusion, แปลง recurrence เชิงเส้นเป็นเมทริกซ์แล้วยกกำลังแบบเร็ว, ตัดสินเกมสองคนด้วย Nim กับค่า Grundy และหาค่าคาดหมายด้วย linearity กับ DP",
   "lessons": [
     {
       "slug": "modular-combinatorics",
