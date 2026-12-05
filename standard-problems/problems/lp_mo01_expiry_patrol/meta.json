@@ -1,6 +1,6 @@
 {
-  "id": "lp_mo01_shelf_check",
-  "title": "Shelf Check",
+  "id": "lp_mo01_expiry_patrol",
+  "title": "Expiry Patrol",
   "author": "Nonbangkok",
   "categories": ["Data Structures"],
   "difficulty": 1800,
@@ -14,5 +14,5 @@
     { "cases": 3, "percent": 30, "note": "$N, Q \\leq 10^4$" },
     { "cases": 4, "percent": 40, "note": "$N, Q \\leq 5 \\times 10^4$ (ไล่ดูทีละช่องทุกคำถามไม่ทัน)" }
   ],
-  "pdf_probe": "หมดอายุภายในวันที่"
+  "pdf_probe": "ตรวจวันละหนึ่งช่อง"
 }

@@ -21,7 +21,7 @@
       "minutes": 30,
       "file": "sqrt-mo.md",
       "problems": [
-        { "id": "lp_mo01_shelf_check", "role": "example" },
+        { "id": "lp_mo01_expiry_patrol", "role": "example" },
         { "id": "lp_mo02_regular_visitors", "role": "practice" },
         { "id": "lp_mo03_twin_sums", "role": "challenge" }
       ]

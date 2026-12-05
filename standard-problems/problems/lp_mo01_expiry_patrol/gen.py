@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Testcase generator for lp_mo01_shelf_check (Shelf Check).
+"""Testcase generator for lp_mo01_expiry_patrol (Expiry Patrol).
 
     python3 gen.py <output-directory>
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 N, Q <= 1,000; cases 4-6 N, Q <= 10^4; cases 7-10 N, Q <= 5*10^4.
-Days are 1..10^9. Covers N = 1, k equal to a stored day (<= counts it),
-k below every day and above every day, many equal days (a replacement must
-remove exactly one copy from its block), replacing a slot with the day it
-already has, l = r, the full range, ranges inside one block and ranges that
-start or end on a block boundary of several block sizes (64, 256, 400, 512,
-1024), and update-heavy runs. Every case has at least one check.
-Case 7 (the largest) has N = Q = 5*10^4 and only checks of long ranges: the
-scan-every-slot slow.cpp needs about 2 * 10^9 steps and must time out.
+Days are 1..10^9. A patrol (l, r, t) checks slot j on day t + (j - l) and
+counts d_j < t + j - l. Covers N = 1, a carton checked exactly on its expiry
+day (not counted) and one day after (counted), t so small that nothing is
+expired and so large that everything is, diagonal shelves d_j = j + c (many
+equal d_j - j inside a block, so a restock must remove exactly one copy of
+the old value), restocking a slot with the day it already has, l = r, the
+full range, ranges inside one block and ranges that start or end on a block
+boundary of several block sizes (64, 256, 400, 512, 1024), and restock-heavy
+runs. Every case has at least one patrol.
+Case 7 (the largest) has N = Q = 5*10^4 and only patrols of long ranges: the
+check-every-slot slow.cpp needs about 2 * 10^9 steps and must time out.
 Testcases must fit the harness's 6 MiB budget, so only case 7 is full size.
 """
 
@@ -61,8 +64,13 @@ def ops(rng: random.Random, d: list[int], q: int, p_update: float, day) -> list[
             out.append((1, i, x))
         else:
             l, r = rand_range(rng, n)
-            k = rng.choice(d[l - 1:r]) if rng.random() < 0.4 else day()  # k on a stored day
-            out.append((2, l, r, k))
+            if rng.random() < 0.4:                  # some slot checked on its expiry day (+0) or the day after (+1)
+                j = rng.randint(l, r)
+                t = d[j - 1] - (j - l) + rng.choice((0, 1))
+                t = max(1, min(MAX_D, t))
+            else:
+                t = day()
+            out.append((2, l, r, t))
     if all(o[0] == 1 for o in out):
         out[-1] = (2, 1, n, day())
     return out
@@ -80,7 +88,7 @@ def hand() -> Case:
 
 
 def single() -> Case:
-    return [7], [(2, 1, 1, 6), (2, 1, 1, 7), (1, 1, 5), (2, 1, 1, 6), (1, 1, MAX_D), (2, 1, 1, MAX_D)]
+    return [7], [(2, 1, 1, 7), (2, 1, 1, 8), (1, 1, 5), (2, 1, 1, 6), (1, 1, MAX_D), (2, 1, 1, MAX_D), (2, 1, 1, 1)]
 
 
 def rand_case(seed: int, n: int, q: int, p_update: float, hi: int) -> Case:
@@ -91,7 +99,7 @@ def rand_case(seed: int, n: int, q: int, p_update: float, hi: int) -> Case:
 
 
 def long_checks(seed: int, n: int, q: int) -> Case:
-    """Only checks, almost all spanning 80%+ of the shelf: slow.cpp walks
+    """Only patrols, almost all spanning 80%+ of the shelf: slow.cpp walks
     about n * q * 0.85 slots."""
     rng = random.Random(seed)
     d = [rng.randint(1, MAX_D) for _ in range(n)]
@@ -112,20 +120,46 @@ def few_days(seed: int, n: int, q: int, p_update: float) -> Case:
 
 
 def extremes(seed: int, n: int, q: int) -> Case:
-    """k below every day (answer 0) and at or above every day (answer r-l+1)."""
+    """Days in [10^5, 10^9 - 10^5]: t = 1 finds nothing (the last check day is
+    at most n < 10^5), t = 10^9 finds every carton (answer r - l + 1)."""
     rng = random.Random(seed)
-    d = [rng.randint(2, MAX_D - 1) for _ in range(n)]
+    lo, hi = 100_000, MAX_D - 100_000
+    d = [rng.randint(lo, hi) for _ in range(n)]
     out: list[Op] = []
     for j in range(q):
         if j % 4 == 3:
             i = rng.randint(1, n)
-            x = rng.randint(2, MAX_D - 1)
+            x = rng.randint(lo, hi)
             d[i - 1] = x
             out.append((1, i, x))
         else:
             l, r = rand_range(rng, n)
-            out.append((2, l, r, rng.choice((1, MAX_D, MAX_D - 1))))
+            out.append((2, l, r, rng.choice((1, 2, MAX_D, MAX_D - 1))))
     return d, out
+
+
+def diagonal(seed: int, n: int, q: int, p_update: float) -> Case:
+    """Mostly d_j = j + c: d_j - j is the same value c many times in every
+    block (a restock must remove one copy), and a patrol with t = c + l + s
+    finds every such carton when s = 1 and none when s = 0."""
+    rng = random.Random(seed)
+    c = 1000
+    noisy = lambda i: i + c if rng.random() < 0.8 else rng.randint(1, 3 * n)
+    d = [noisy(i) for i in range(1, n + 1)]
+    start = d[:]
+    out: list[Op] = []
+    for _ in range(q):
+        if rng.random() < p_update:
+            i = rng.randint(1, n)
+            x = noisy(i)
+            d[i - 1] = x
+            out.append((1, i, x))
+        else:
+            l, r = rand_range(rng, n)
+            out.append((2, l, r, c + l + rng.choice((-1, 0, 0, 1, 1, 2))))
+    if all(o[0] == 1 for o in out):
+        out[-1] = (2, 1, n, c + 2)
+    return start, out
 
 
 def validate(case: Case, cap: int) -> None:
@@ -138,7 +172,7 @@ def validate(case: Case, cap: int) -> None:
         if o[0] == 1:
             assert len(o) == 3 and 1 <= o[1] <= n and 1 <= o[2] <= MAX_D
         else:
-            assert len(o) == 4 and 1 <= o[1] <= o[2] <= n and 1 <= o[3] <= MAX_D
+            assert len(o) == 4 and 1 <= o[1] <= o[2] <= n and 1 <= o[3] <= MAX_D  # t
 
 
 def main() -> None:
@@ -153,13 +187,13 @@ def main() -> None:
 
     # --- subtask 2: N, Q <= 10^4
     cases.append((rand_case(seed + 2, 10_000, 10_000, 0.3, MAX_D), 10_000))
-    cases.append((few_days(seed + 3, 10_000, 10_000, 0.7), 10_000))
+    cases.append((diagonal(seed + 3, 10_000, 10_000, 0.6), 10_000))
     cases.append((extremes(seed + 4, 10_000, 10_000), 10_000))
 
     # --- subtask 3: full
     cases.append((long_checks(seed + 5, MAX_N, MAX_Q), MAX_N))  # slow.cpp must TLE here
     cases.append((rand_case(seed + 6, MAX_N, 20_000, 0.5, 1000), MAX_N))
-    cases.append((few_days(seed + 7, 30_000, 20_000, 0.5), MAX_N))
+    cases.append((diagonal(seed + 7, 30_000, 20_000, 0.5), MAX_N))
     cases.append((rand_case(seed + 8, 40_000, 15_000, 0.2, MAX_D), MAX_N))
 
     assert len(cases) == 10
