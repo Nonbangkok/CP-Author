@@ -1,6 +1,6 @@
 {
   "slug": "advanced",
   "title": "Advanced",
-  "description": "เครื่องมือขั้นสูงที่เจอบ่อยตอนแข่ง: minimum spanning tree กับท่า DSU, Fenwick tree, segment tree แบบธรรมดาและแบบ lazy propagation, modular inverse กับ combinatorics, การยกกำลังเมทริกซ์, การถามช่วงด้วย sparse table, sqrt decomposition กับ Mo's algorithm และเทคนิคบนต้นไม้อย่าง Euler tour",
-  "modules": ["01-mst", "02-fenwick", "03-segment-tree", "04-math", "05-range-queries-2", "06-tree-techniques"]
+  "description": "เครื่องมือขั้นสูงที่เจอบ่อยตอนแข่ง: minimum spanning tree กับท่า DSU, Fenwick tree, segment tree แบบธรรมดาและแบบ lazy propagation, modular inverse กับ combinatorics, การยกกำลังเมทริกซ์, การถามช่วงด้วย sparse table, sqrt decomposition กับ Mo's algorithm, เทคนิคบนต้นไม้อย่าง Euler tour และการแบ่งกราฟมีทิศทางเป็น strongly connected components",
+  "modules": ["01-mst", "02-fenwick", "03-segment-tree", "04-math", "05-range-queries-2", "06-tree-techniques", "07-graph-connectivity"]
 }

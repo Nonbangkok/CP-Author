@@ -1,0 +1,19 @@
+{
+  "slug": "graph-connectivity",
+  "title": "Graph Connectivity",
+  "summary": "ดูว่ากราฟต่อกันแน่นแค่ไหน: strongly connected components ที่ยุบวงในกราฟมีทิศทางให้เหลือ DAG, สะพานกับจุดตัดที่ตัดทิ้งแล้วกราฟขาด และ max flow ที่ถามว่าส่งของผ่านกราฟได้มากสุดเท่าไร",
+  "lessons": [
+    {
+      "slug": "scc",
+      "title": "Strongly Connected Components",
+      "summary": "แบ่งกราฟมีทิศทางเป็นก้อนที่ไปหากันได้ด้วย Kosaraju (DFS สองรอบแบบ iterative) หรือ Tarjan (รอบเดียวด้วย low), ยุบก้อนเป็นกราฟย่อซึ่งเป็น DAG แล้วทำ DP ต่อ และใช้ SCC ตอบ 2-SAT",
+      "minutes": 27,
+      "file": "scc.md",
+      "problems": [
+        { "id": "lp_scc01_one_way_districts", "role": "example" },
+        { "id": "lp_scc02_treasure_walk", "role": "practice" },
+        { "id": "lp_scc03_club_slots", "role": "challenge" }
+      ]
+    }
+  ]
+}
