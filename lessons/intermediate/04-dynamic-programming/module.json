@@ -1,7 +1,7 @@
 {
   "slug": "dynamic-programming",
   "title": "Dynamic Programming",
-  "summary": "คิดแต่ละปัญหาย่อยครั้งเดียวแล้วจดไว้: ตั้ง state, หา transition, base case และลำดับการคำนวณ จาก 1D ไปจนถึงตารางสองมิติและ knapsack",
+  "summary": "คิดแต่ละปัญหาย่อยครั้งเดียวแล้วจดไว้: ตั้ง state, หา transition, base case และลำดับการคำนวณ จาก 1D ไปจนถึงตารางสองมิติและ knapsack รวมถึง state เป็น bitmask หรือเป็นช่วง และ digit DP ที่นับจำนวนทีละหลัก",
   "lessons": [
     {
       "slug": "dp-basics",
@@ -104,6 +104,23 @@
         },
         {
           "id": "lp_idp03_last_lantern",
+          "role": "challenge"
+        }
+      ]
+    },
+    {
+      "slug": "digit-dp",
+      "title": "Digit DP",
+      "summary": "นับจำนวนในช่วงยาวถึง 10^18 หรือร้อยหลักด้วย f(R) − f(L − 1) เดินทีละหลักพร้อม tight flag กับ started flag, memo เฉพาะ state ที่ไม่ tight และพกผลรวมไปพร้อมจำนวน",
+      "minutes": 25,
+      "file": "digit-dp.md",
+      "problems": [
+        {
+          "id": "lp_ddp01_ticket_totals",
+          "role": "example"
+        },
+        {
+          "id": "lp_ddp02_gentle_numbers",
           "role": "challenge"
         }
       ]

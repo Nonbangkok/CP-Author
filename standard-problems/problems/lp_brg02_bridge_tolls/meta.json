@@ -1,0 +1,18 @@
+{
+  "id": "lp_brg02_bridge_tolls",
+  "title": "Bridge Tolls",
+  "author": "Nonbangkok",
+  "categories": ["Graph", "Tree"],
+  "difficulty": 2100,
+  "collection": "Learn — Advanced",
+  "lesson": "bridges",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, M, Q \\leq 300$" },
+    { "cases": 3, "percent": 30, "note": "$N, M, Q \\leq 3{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่หาเส้นทางใหม่ทุกงานไม่ทัน)" }
+  ],
+  "pdf_probe": "สะพานที่เลี่ยงไม่ได้"
+}

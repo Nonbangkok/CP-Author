@@ -1,7 +1,7 @@
 {
   "slug": "strings",
   "title": "Strings",
-  "summary": "หาคำในข้อความยาว ๆ ในเวลาเชิงเส้น หาคาบของสตริง และเทียบ substring ใน O(1) ด้วย hashing",
+  "summary": "หาคำในข้อความยาว ๆ ในเวลาเชิงเส้น หาคาบของสตริง เทียบ substring ใน O(1) ด้วย hashing และเก็บคำจำนวนมากไว้ใน trie เพื่อนับคำตาม prefix",
   "lessons": [
     {
       "slug": "string-algorithms",
@@ -20,6 +20,27 @@
         },
         {
           "id": "lp_str03_common_prefix",
+          "role": "challenge"
+        }
+      ]
+    },
+    {
+      "slug": "trie",
+      "title": "Trie",
+      "summary": "trie แบบอาเรย์กับตัวนับบนทาง นับคำที่ขึ้นต้นด้วย p ลบคำด้วยการลดตัวนับ และ binary trie หา XOR ที่มากที่สุด",
+      "minutes": 24,
+      "file": "trie.md",
+      "problems": [
+        {
+          "id": "lp_trie01_phone_book",
+          "role": "example"
+        },
+        {
+          "id": "lp_trie02_best_match",
+          "role": "practice"
+        },
+        {
+          "id": "lp_trie03_long_shift_xor",
           "role": "challenge"
         }
       ]

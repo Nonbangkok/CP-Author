@@ -1,0 +1,18 @@
+{
+  "id": "lp_spt02_fading_signal",
+  "title": "Fading Signal",
+  "author": "Nonbangkok",
+  "categories": ["Data Structures", "Math", "Binary Search"],
+  "difficulty": 1800,
+  "collection": "Learn — Advanced",
+  "lesson": "sparse-table",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ต่อสถานีทีละสถานีไม่ทัน)" }
+  ],
+  "pdf_probe": "สถานีถ่ายทอดสัญญาณ"
+}

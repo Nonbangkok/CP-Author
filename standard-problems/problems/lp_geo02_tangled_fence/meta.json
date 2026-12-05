@@ -1,0 +1,18 @@
+{
+  "id": "lp_geo02_tangled_fence",
+  "title": "Tangled Fence",
+  "author": "Nonbangkok",
+  "categories": ["Geometry", "Implementation"],
+  "difficulty": 1700,
+  "collection": "Learn — Advanced",
+  "lesson": "geometry",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 100$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 400$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
+  ],
+  "pdf_probe": "ลวดสองท่อนพันกัน"
+}

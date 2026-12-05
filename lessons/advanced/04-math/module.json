@@ -1,7 +1,7 @@
 {
   "slug": "math",
   "title": "Math Tools",
-  "summary": "คณิตสายแข่งขัน: นับจำนวนวิธีแบบ mod ด้วยตาราง factorial, stars and bars และ inclusion–exclusion แล้วแปลง recurrence เชิงเส้นเป็นเมทริกซ์ ยกกำลังแบบเร็ว",
+  "summary": "คณิตสายแข่งขัน: นับจำนวนวิธีแบบ mod ด้วยตาราง factorial, stars and bars และ inclusion–exclusion, แปลง recurrence เชิงเส้นเป็นเมทริกซ์แล้วยกกำลังแบบเร็ว, ตัดสินเกมสองคนด้วย Nim กับค่า Grundy และหาค่าคาดหมายด้วย linearity กับ DP",
   "lessons": [
     {
       "slug": "modular-combinatorics",
@@ -24,6 +24,29 @@
       "problems": [
         { "id": "lp_mat01_magic_beanstalk", "role": "example" },
         { "id": "lp_mat02_patrol_routes", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "game-theory",
+      "title": "Game Theory",
+      "summary": "แยกตาชนะกับตาแพ้ด้วย DP, Nim กับเหตุผลที่ XOR เป็น 0 แปลว่าแพ้, ค่า mex กับ Sprague–Grundy และการ XOR ค่า Grundy เมื่อเล่นหลายเกมพร้อมกัน",
+      "minutes": 26,
+      "file": "game-theory.md",
+      "problems": [
+        { "id": "lp_game01_last_stick_loses", "role": "example" },
+        { "id": "lp_game02_nim_openings", "role": "practice" },
+        { "id": "lp_game03_divisor_duel", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "expected-value",
+      "title": "Expected Value & Probability DP",
+      "summary": "ค่าคาดหมายเป็นค่าเฉลี่ยแบบถ่วงน้ำหนัก, linearity กับตัวแปรชี้ที่ไม่ต้องไล่ทุกผล, DP ค่าคาดหมายที่ไล่ย้อนจากเส้นชัย, การย้ายข้างเมื่อสมการวนกลับหาตัวเอง และการตอบเศษส่วนแบบ mod p",
+      "minutes": 24,
+      "file": "expected-value.md",
+      "problems": [
+        { "id": "lp_ev01_face_up_runs", "role": "example" },
+        { "id": "lp_ev02_board_race", "role": "challenge" }
       ]
     }
   ]
