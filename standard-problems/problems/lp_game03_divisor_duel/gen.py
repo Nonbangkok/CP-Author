@@ -9,11 +9,12 @@ total piles per file <= 2 * 10^5.
 The generator computes the Grundy values itself. Most even pile sizes have
 g(s) = v2(s) (the power of two in s), which is the known answer of the game
 where taking 1 stone is also allowed; the exceptions are sizes whose odd part
-is small (8, 12, 16, 24, 32, ...). Every case mixes
+is small (8, 12, 16, 24, 32, ...). Cases 2 to 9 mix
   * "balanced" tests, whose last pile is picked so the XOR is 0 (Second wins),
   * random tests (mostly First),
   * piles drawn from the exceptions, so g = v2(s) gives wrong answers.
-Case 1 is every single pile from 1 to 100. Case 7 is the first full-size case
+Case 1 is every single pile from 1 to 100; case 10 is 60,000 one-pile rounds,
+half of them exceptions. Case 7 is the first full-size case
 and holds a pile of 2 * 10^5 stones: trying every d for every s up to it
 needs about 2 * 10^10 steps and must time out.
 """
