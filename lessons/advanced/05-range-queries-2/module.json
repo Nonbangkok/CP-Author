@@ -13,6 +13,18 @@
         { "id": "lp_spt01_peak_finder", "role": "example" },
         { "id": "lp_spt02_fading_signal", "role": "challenge" }
       ]
+    },
+    {
+      "slug": "sqrt-mo",
+      "title": "Sqrt Decomposition & Mo's Algorithm",
+      "summary": "แบ่งอาเรย์เป็นก้อนละ √N ให้แต่ละก้อนจดผลรวมหรือสำเนาที่เรียงไว้, เลือก B จากงาน O(B + N/B), Mo's algorithm ที่เรียงคำถามตามก้อนของ l แล้วเลื่อนหน้าต่างทีละช่องรวม O(N√Q), ทำไม add/remove ต้องเป็น O(1) และเมื่อไร Mo ใช้ไม่ได้",
+      "minutes": 30,
+      "file": "sqrt-mo.md",
+      "problems": [
+        { "id": "lp_mo01_shelf_check", "role": "example" },
+        { "id": "lp_mo02_regular_visitors", "role": "practice" },
+        { "id": "lp_mo03_twin_sums", "role": "challenge" }
+      ]
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "lp_mo03_twin_sums",
+  "title": "Twin Sums",
+  "author": "Nonbangkok",
+  "categories": ["Data Structures", "Sorting"],
+  "difficulty": 2100,
+  "collection": "Learn — Advanced",
+  "lesson": "sqrt-mo",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 10^4$" },
+    { "cases": 4, "percent": 40, "note": "$N, Q \\leq 10^5$ (นับใหม่ทีละคำถามไม่ทัน)" }
+  ],
+  "pdf_probe": "จับคู่เป็นชุดของขวัญ"
+}
