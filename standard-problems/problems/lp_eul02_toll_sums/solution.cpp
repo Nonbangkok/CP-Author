@@ -1,9 +1,14 @@
-// Reference for lp_eul02_toll_sums: root the tree at 1 and let S(v) be the sum
-// of the tolls on the path from the root to v. Changing the toll of u by d adds
-// d to S of every town in the subtree of u, a contiguous range [tin, tout] of
-// the DFS order: a Fenwick tree does the range add and the point query. Then
-// path(u, v) = S(u) + S(v) - 2 S(l) + w(l) with l = lca(u, v) by binary
-// lifting. O((N + Q) log N), no recursion.
+// Reference for lp_eul02_toll_sums: root the tree at town 1 and let S(v) be the
+// sum of the tolls on the path from town 1 to v. The district of u is its
+// subtree, a contiguous range [tin, tout] of the DFS order.
+//   - Changing the toll of u by d adds d to S on [tin[u], tout[u]].
+//   - Raising every toll in the district of u by x adds
+//     x * (depth[v] - depth[u] + 1) to S(v) for every v there: a range add of
+//     a line in depth[v]. Two range-add / point-query Fenwick trees hold the
+//     coefficient of depth[v] (kd) and the constant (kc).
+// The current toll of u is S(u) - S(parent(u)), and
+// path(u, v) = S(u) + S(v) - S(l) - S(parent(l)) with l = lca(u, v) by binary
+// lifting (S(parent(1)) = 0). O((N + Q) log N), no recursion.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -11,18 +16,23 @@ const int LOG = 17;  // 2^17 > 10^5
 const int MAXN = 100001;
 int up[LOG][MAXN];
 int depth_[MAXN], tin[MAXN], tout[MAXN];
-long long w[MAXN], base[MAXN], fw[MAXN];
+long long w[MAXN], base[MAXN], kd[MAXN], kc[MAXN];
 int n;
 
-void add(int i, long long d) {
-  for (; i <= n; i += i & -i) fw[i] += d;
+void add(long long* f, int i, long long d) {
+  for (; i <= n; i += i & -i) f[i] += d;
 }
-long long prefix(int i) {
+long long prefix(const long long* f, int i) {
   long long s = 0;
-  for (; i > 0; i -= i & -i) s += fw[i];
+  for (; i > 0; i -= i & -i) s += f[i];
   return s;
 }
-long long S(int v) { return base[v] + prefix(tin[v]); }
+void rangeAdd(long long* f, int l, int r, long long d) {  // + d on [l, r]
+  add(f, l, d);
+  add(f, r + 1, -d);
+}
+long long S(int v) { return base[v] + prefix(kd, tin[v]) * depth_[v] + prefix(kc, tin[v]); }
+long long Sparent(int v) { return v == 1 ? 0 : S(up[0][v]); }
 
 int lca(int u, int v) {
   if (depth_[u] < depth_[v]) swap(u, v);
@@ -76,14 +86,15 @@ int main() {
   while (q--) {
     int type, u, v;
     cin >> type >> u >> v;
-    if (type == 1) {
-      long long d = v - w[u];
-      w[u] = v;
-      add(tin[u], d);           // S += d on [tin[u], tout[u]]
-      add(tout[u] + 1, -d);
+    if (type == 1) {             // set the toll of u to v: S += d on the district of u
+      long long d = v - (S(u) - Sparent(u));
+      rangeAdd(kc, tin[u], tout[u], d);
+    } else if (type == 3) {      // raise the district of u by v: S += v * (depth - depth[u] + 1)
+      rangeAdd(kd, tin[u], tout[u], v);
+      rangeAdd(kc, tin[u], tout[u], (long long)v * (1 - depth_[u]));
     } else {
       int l = lca(u, v);
-      cout << S(u) + S(v) - 2 * S(l) + w[l] << '\n';
+      cout << S(u) + S(v) - S(l) - Sparent(l) << '\n';
     }
   }
 }

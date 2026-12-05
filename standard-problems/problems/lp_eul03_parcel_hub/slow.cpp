@@ -1,4 +1,4 @@
-// Naive for lp_eul03_any_root: for every question walk the whole tree from u
+// Naive for lp_eul03_parcel_hub: for every question walk the whole tree from u
 // with an explicit stack, noting for every village which neighbour of u its
 // branch starts at and adding its parcels to that branch. The answer is every
 // parcel when r = u, and otherwise every parcel minus r's branch.

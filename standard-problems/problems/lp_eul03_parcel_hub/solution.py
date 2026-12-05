@@ -1,4 +1,4 @@
-# Python reference for lp_eul03_any_root (must pass under the judge's x4 time).
+# Python reference for lp_eul03_parcel_hub (must pass under the judge's x4 time).
 # Independent route: BFS from village 1 gives parents and depths; sizes come
 # from walking the BFS order backwards; tin is a pre-order built from the BFS
 # order (each child block right after its parent). The child of u towards r is

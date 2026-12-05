@@ -1,11 +1,16 @@
 # Python reference for lp_eul02_toll_sums (must pass under the judge's x4 time).
 # Independent route: the entry/exit Euler tour. Every town v gets an entry slot
-# and an exit slot in a sequence of length 2N; a Fenwick tree holds +w(v) at
-# entry and -w(v) at exit, so the prefix up to entry(v) is the toll sum from
-# the root to v (towns already left cancel out). The LCA comes from the same
+# and an exit slot in a sequence of length 2N; a value put +c at entry(a) and
+# -c at exit(a) shows up in the prefix up to entry(v) exactly when a is an
+# ancestor of v (or v itself). Three such Fenwick trees:
+#   f0: the set part of each toll (pv), so P0(v) = sum of pv over ancestors;
+#   f1: the raises x of each district, so P1(v) = all raises that hit v;
+#   f2: x * depth(u) of each raise of district u.
+# The toll of v is pv(v) + P1(v), and the sum from town 1 to v is
+# S(v) = P0(v) + (depth(v) + 1) * P1(v) - P2(v). The LCA comes from the same
 # tour: among the towns entered between entry(u) and entry(v), the shallowest
 # one's parent (or u itself when u is an ancestor of v), with a sparse table
-# over (depth, town) pairs. No recursion.
+# over (depth, town) pairs. path = S(u) + S(v) - 2 S(l) + toll(l). No recursion.
 import sys
 
 
@@ -23,7 +28,6 @@ def main() -> None:
     ent = [0] * (n + 1)
     ext = [0] * (n + 1)
     pre = []                                   # towns in entry order
-    t = 0
     st = [1]
     par[1] = 0
     it = [0] * (n + 1)
@@ -51,14 +55,17 @@ def main() -> None:
             ext[u] = t
             st.pop()
     m = 2 * n
-    fw = [0] * (m + 1)
+    f0 = [0] * (m + 1)
+    f1 = [0] * (m + 1)
+    f2 = [0] * (m + 1)
+    pv = w
     for v in range(1, n + 1):
-        fw[ent[v]] += w[v]
-        fw[ext[v]] -= w[v]
+        f0[ent[v]] += w[v]
+        f0[ext[v]] -= w[v]
     for i in range(1, m + 1):
         j = i + (i & -i)
         if j <= m:
-            fw[j] += fw[i]
+            f0[j] += f0[i]
     # sparse table over pre (0-based by entry rank) of keys depth * BIG + town
     big = n + 1
     rank = [0] * (n + 1)
@@ -86,12 +93,25 @@ def main() -> None:
         best = (x if x < y else y) % big
         return par[best]
 
-    def root_sum(v: int) -> int:
-        i, s = ent[v], 0
+    def sums(v: int):
+        i = ent[v]
+        a = b = c = 0
         while i:
-            s += fw[i]
+            a += f0[i]
+            b += f1[i]
+            c += f2[i]
             i &= i - 1
-        return s
+        return a + (depth[v] + 1) * b - c, b
+
+    def put(f, u: int, d: int) -> None:
+        i = ent[u]
+        while i <= m:
+            f[i] += d
+            i += i & -i
+        i = ext[u]
+        while i <= m:
+            f[i] -= d
+            i += i & -i
 
     out = []
     pos = 1 + 2 * n
@@ -99,19 +119,19 @@ def main() -> None:
         typ, u, v = data[pos], int(data[pos + 1]), int(data[pos + 2])
         pos += 3
         if typ == b"1":
-            d = v - w[u]
-            w[u] = v
-            i = ent[u]
-            while i <= m:
-                fw[i] += d
-                i += i & -i
-            i = ext[u]
-            while i <= m:
-                fw[i] -= d
-                i += i & -i
+            _, raised = sums(u)
+            d = v - pv[u] - raised
+            pv[u] += d
+            put(f0, u, d)
+        elif typ == b"3":
+            put(f1, u, v)
+            put(f2, u, v * depth[u])
         else:
             l = lca(u, v)
-            out.append(root_sum(u) + root_sum(v) - 2 * root_sum(l) + w[l])
+            su, _ = sums(u)
+            sv, _ = sums(v)
+            sl, raised = sums(l)
+            out.append(su + sv - 2 * sl + pv[l] + raised)
     sys.stdout.write("\n".join(map(str, out)) + "\n")
 
 

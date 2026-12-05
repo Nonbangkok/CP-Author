@@ -11,11 +11,13 @@ so p_i may be larger than i and town 1 need not be the centre of a star.
 Shapes: path (bamboo), star, random, binary, caterpillar and broom. Questions
 mix far-apart towns, u = v, one end an ancestor of the other (seen from town
 1) and random pairs; toll changes hit towns that the next questions use, and
-sometimes keep the same toll. Every case has at least one question.
+sometimes set a town to the toll it has right now. District raises hit
+districts near town 1, districts of towns just asked about, and random ones.
+Every case has at least one question.
 Case 7 is the largest path (N = Q = 10^5, recursion 10^5 deep) with questions
 between far-apart towns: climbing one road at a time needs about 5 * 10^9 steps
-and must time out. Case 8 is the largest star. Tolls are up to 10^6, so path
-sums need 64 bits. Testcases must fit the harness's 6 MiB budget, so only
+and must time out. Case 8 is the largest star. Tolls are set up to 10^6 and
+raised by up to 1000 at a time, so path sums need 64 bits. Testcases must fit the harness's 6 MiB budget, so only
 cases 7 and 8 have N = 10^5.
 """
 
@@ -27,6 +29,7 @@ from pathlib import Path
 MAX_N = 100_000
 MAX_Q = 100_000
 MAX_W = 10**6
+MAX_RAISE = 1000
 
 
 def shape_parents(rng: random.Random, n: int, shape: str) -> list[int]:
@@ -86,19 +89,66 @@ def make_case(rng: random.Random, n: int, q: int, shape: str, far: float, root_l
     by_depth = sorted(range(1, n + 1), key=lambda v: depth[v])
     top = by_depth[:max(1, n // 10)]
     bottom = by_depth[-max(1, n // 10):]
+    kids = [[] for _ in range(n + 1)]
+    for v in range(2, n + 1):
+        kids[p[v]].append(v)
+    tin = [0] * (n + 1)                        # DFS order from town 1, so a district is [tin, tout]
+    tout = [0] * (n + 1)
+    order = []
+    stack = [1]
+    while stack:
+        y = stack.pop()
+        order.append(y)
+        tin[y] = len(order)
+        stack.extend(kids[y])
+    size = [1] * (n + 1)
+    for y in reversed(order[1:]):
+        size[p[y]] += size[y]
+    for y in range(1, n + 1):
+        tout[y] = tin[y] + size[y] - 1
+    fen = [0] * (n + 1)                        # raises that hit each town, range add / point query
+
+    def raised(y: int) -> int:
+        i, s = tin[y], 0
+        while i:
+            s += fen[i]
+            i &= i - 1
+        return s
+
     w = [0] + [rng.randint(1, MAX_W) for _ in range(n)]
-    cur = w[:]
+    cur = w[:]                                 # toll at the last set (or the start)
+    snap = [0] * (n + 1)                       # raised(u) at that moment
     events = []
     recent = []
     for j in range(q):
         t = rng.random()
         if j == q - 1 and not any(e[0] == 2 for e in events):
             t = 1.0
-        if t < 0.15:
+        if t < 0.1:                            # set a toll (sometimes to its current value)
             u = rng.choice(recent) if recent and rng.random() < 0.5 else rng.randint(1, n)
-            x = cur[u] if rng.random() < 0.1 else rng.randint(1, MAX_W)
-            cur[u] = x
+            now = cur[u] + raised(u) - snap[u]  # the toll u has right now
+            x = now if rng.random() < 0.1 and now <= MAX_W else rng.randint(1, MAX_W)
+            cur[u], snap[u] = x, raised(u)
             events.append((1, u, x))
+            continue
+        if t < 0.2:                            # raise a district: often near town 1, often one just asked about
+            r = rng.random()
+            if r < 0.3:
+                u = rng.choice(top)
+            elif r < 0.6 and recent:
+                u = rng.choice(recent)
+            else:
+                u = rng.randint(1, n)
+            x = rng.randint(1, MAX_RAISE)
+            i = tin[u]                         # R += x on the district [tin[u], tout[u]]
+            while i <= n:
+                fen[i] += x
+                i += i & -i
+            i = tout[u] + 1
+            while i <= n:
+                fen[i] -= x
+                i += i & -i
+            events.append((3, u, x))
             continue
         r = rng.random()
         if r < far:                            # far apart: deep end and shallow / other deep end
@@ -140,7 +190,12 @@ def check(n: int, q: int, w, p, events) -> None:
     assert any(e[0] == 2 for e in events)
     for e in events:
         assert 1 <= e[1] <= n
-        assert (1 <= e[2] <= MAX_W) if e[0] == 1 else (1 <= e[2] <= n)
+        if e[0] == 1:
+            assert 1 <= e[2] <= MAX_W
+        elif e[0] == 3:
+            assert 1 <= e[2] <= MAX_RAISE
+        else:
+            assert e[0] == 2 and 1 <= e[2] <= n
 
 
 def main() -> None:

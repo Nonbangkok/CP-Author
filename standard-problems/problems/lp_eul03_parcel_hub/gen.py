@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testcase generator for lp_eul03_any_root (Any Root).
+"""Testcase generator for lp_eul03_parcel_hub (Parcel Hub).
 
     python3 gen.py <output-directory>
 
@@ -17,7 +17,9 @@ Case 7 is the largest path (N = Q = 10^5, recursion 10^5 deep): walking the
 tree on every question needs about 10^10 steps and must time out. Case 8 is
 the largest star with village 1 at the centre and many questions about the
 centre seen from a leaf (the child towards r is found among 10^5 - 1
-children); in case 6 village 1 is a leaf of the star. Parcels
+children, so scanning the children one by one must time out); its parcel
+counts are 1..9 to keep the file small and leave room for 4 * 10^4 events.
+In case 6 village 1 is a leaf of the star. Parcels
 are up to 10^6, so totals need 64 bits. Testcases must fit the harness's 6 MiB
 budget, so only cases 7 and 8 have N = 10^5.
 """
@@ -84,10 +86,10 @@ def make_tree(rng: random.Random, n: int, shape: str, centre_label):
     return p, depth, label[0]
 
 
-def make_case(rng: random.Random, n: int, q: int, shape: str, mix, centre_label):
+def make_case(rng: random.Random, n: int, q: int, shape: str, mix, centre_label, max_a: int = MAX_A):
     p, depth, centre = make_tree(rng, n, shape, centre_label)
     shallow = sorted(range(1, n + 1), key=lambda v: depth[v])[:max(1, min(n, 100))]
-    a = [0] + [rng.randint(1, MAX_A) for _ in range(n)]
+    a = [0] + [rng.randint(1, max_a) for _ in range(n)]
     cur = a[:]
     events = []
     p_update, p_same, p_below, p_centre = mix
@@ -97,7 +99,7 @@ def make_case(rng: random.Random, n: int, q: int, shape: str, mix, centre_label)
             t = 1.0
         if t < p_update:
             u = rng.randint(1, n)
-            x = cur[u] if rng.random() < 0.1 else rng.randint(1, MAX_A)
+            x = cur[u] if rng.random() < 0.1 else rng.randint(1, max_a)
             cur[u] = x
             events.append((1, u, x))
             continue
@@ -154,7 +156,7 @@ def check(n: int, q: int, a, p, events) -> None:
 def main() -> None:
     out = Path(sys.argv[1])
     # mix = (share of parcel changes; of the questions: r = u, r below u, u = shape's centre)
-    plans = [  # (n, q, shape, mix, label at the shape's centre)
+    plans = [  # (n, q, shape, mix, label at the shape's centre[, largest parcel count])
         (1, 4, "path", (0.2, 0.5, 0.0, 0.0), None),
         (9, 30, "random", (0.2, 0.1, 0.4, 0.1), None),
         (1000, 1000, "path", (0.15, 0.05, 0.45, 0.0), None),
@@ -162,13 +164,13 @@ def main() -> None:
         (5000, 5000, "random", (0.15, 0.05, 0.45, 0.05), None),
         (5000, 5000, "star", (0.15, 0.05, 0.3, 0.4), None),
         (100_000, 100_000, "path", (0.1, 0.05, 0.45, 0.0), None),
-        (100_000, 12_000, "star", (0.1, 0.02, 0.1, 0.8), 1),
+        (100_000, 40_000, "star", (0.05, 0.01, 0.04, 0.9), 1, 9),
         (12_000, 12_000, "broom", (0.15, 0.05, 0.45, 0.1), None),
         (12_000, 12_000, "caterpillar", (0.15, 0.05, 0.45, 0.1), None),
     ]
-    for index, (n, q, shape, mix, centre_label) in enumerate(plans, start=1):
+    for index, (n, q, shape, mix, centre_label, *rest) in enumerate(plans, start=1):
         rng = random.Random(20261226 + index)
-        a, p, events = make_case(rng, n, q, shape, mix, centre_label)
+        a, p, events = make_case(rng, n, q, shape, mix, centre_label, *rest)
         check(n, q, a, p, events)
         lines = [f"{n} {q}", " ".join(map(str, a[1:])), " ".join(map(str, p[2:]))]
         lines += [" ".join(map(str, e)) for e in events]

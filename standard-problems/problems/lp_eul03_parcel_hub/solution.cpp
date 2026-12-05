@@ -1,4 +1,4 @@
-// Reference for lp_eul03_any_root: root the tree at 1 once, flatten it with an
+// Reference for lp_eul03_parcel_hub: root the tree at 1 once, flatten it with an
 // iterative DFS (tin = position in the DFS order, subtree of v = [tin[v],
 // tout[v]]) and keep the parcels in a Fenwick tree over tin. For "2 r u":
 //   r == u                    -> every parcel;
