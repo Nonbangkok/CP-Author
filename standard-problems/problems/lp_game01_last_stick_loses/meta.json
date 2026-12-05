@@ -1,0 +1,18 @@
+{
+  "id": "lp_game01_last_stick_loses",
+  "title": "Last Stick Loses",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1400,
+  "collection": "Learn — Advanced",
+  "lesson": "game-theory",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$n \\leq 10$ และ $Q \\leq 10$" },
+    { "cases": 3, "percent": 30, "note": "$n \\leq 20$ และ $Q \\leq 20$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกทางแบบไม่จดคำตอบไม่ทัน)" }
+  ],
+  "pdf_probe": "คนที่หยิบเป็นคนสุดท้ายแพ้"
+}

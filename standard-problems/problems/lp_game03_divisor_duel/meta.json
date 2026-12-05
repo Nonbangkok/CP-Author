@@ -1,0 +1,18 @@
+{
+  "id": "lp_game03_divisor_duel",
+  "title": "Divisor Duel",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1900,
+  "collection": "Learn — Advanced",
+  "lesson": "game-theory",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$a_i \\leq 100$" },
+    { "cases": 3, "percent": 30, "note": "$a_i \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุก $d$ ของทุกขนาดกองไม่ทัน)" }
+  ],
+  "pdf_probe": "ห้ามหยิบทีละเม็ด"
+}
