@@ -36,6 +36,17 @@
         { "id": "lp_mgt01_sealed_queries", "role": "example" },
         { "id": "lp_mgt02_budget_sums", "role": "challenge" }
       ]
+    },
+    {
+      "slug": "persistent-segment-tree",
+      "title": "Persistent Segment Tree",
+      "summary": "เก็บอาเรย์ไว้ทุกเวอร์ชันด้วย path copying ที่สร้างโหนดใหม่แค่ O(log N) ต่อการแก้, คลังโหนด 4N + Q(log N + 1) กับการคิดหน่วยความจำ, ทำไม recursion ลึกแค่ log N และเวอร์ชันของ prefix ที่หาตัวที่ k ในช่วงด้วยการเดินลงต้นไม้รอบเดียว",
+      "minutes": 30,
+      "file": "persistent-segment-tree.md",
+      "problems": [
+        { "id": "lp_pst01_save_slots", "role": "example" },
+        { "id": "lp_pst02_kth_lantern", "role": "challenge" }
+      ]
     }
   ]
 }
