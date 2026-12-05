@@ -25,6 +25,18 @@
         { "id": "lp_sml01_repeat_colours", "role": "example" },
         { "id": "lp_sml02_matching_keys", "role": "challenge" }
       ]
+    },
+    {
+      "slug": "hld",
+      "title": "Heavy-Light Decomposition",
+      "summary": "ลูกหนักกับ chain ที่ทำให้ทุกเส้นทางข้ามเส้นเบาไม่เกิน log N เส้น, head กับ pos จาก DFS ด้วย stack สองรอบ, ไต่ตาม head เพื่อถามหรือแก้ทั้งเส้นทางด้วย segment tree, ซับทรีเป็นช่วง [pos, pos + sz - 1] และการเรียงช่วงตามลำดับบนเส้นทาง",
+      "minutes": 30,
+      "file": "hld.md",
+      "problems": [
+        { "id": "lp_hld01_watchtowers", "role": "example" },
+        { "id": "lp_hld02_irrigation", "role": "practice" },
+        { "id": "lp_hld03_lamp_paths", "role": "challenge" }
+      ]
     }
   ]
 }

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Testcase generator for lp_hld03_lamp_paths (Lamp Paths).
+
+    python3 gen.py <output-directory>
+
+Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
+cases 1-3 N, Q <= 1,000; cases 4-6 N, Q <= 5,000; cases 7-10 N up to 10^5.
+The tree is built in a shape, every label (lamp 1 included) is shuffled, and
+the input lists for each lamp i >= 2 the neighbour p_i on its way to lamp 1,
+so p_i may be larger than i. Shapes: path (bamboo), star, random, binary,
+caterpillar and broom. Path operations mix far-apart lamps, u = v, one end on
+the other's way to lamp 1 and random pairs; a path is often flipped twice in
+a row or asked right after a flip. Subtree flips hit lamp 1 (every lamp),
+subtrees near lamp 1, subtrees of lamps just used, and random ones. Every case
+has at least one question.
+Case 7 is the largest path (N = Q = 10^5, a DFS 10^5 deep) with operations
+between far-apart lamps, so walking the wires one at a time needs billions of
+steps and must time out. Case 8 is the largest random tree, case 9 the largest
+star (centre = lamp 1) and case 10 a binary tree, whose paths cross the most
+light edges. Testcases must fit the harness's 6 MiB budget, so only case 7
+has many operations.
+"""
+
+import random
+import sys
+from collections import deque
+from pathlib import Path
+
+MAX_N = 100_000
+MAX_Q = 100_000
+
+
+def shape_parents(rng: random.Random, n: int, shape: str) -> list[int]:
+    """parent[i] for vertices 0..n-1 before relabelling; vertex 0 is the shape's root."""
+    parent = [-1] * n
+    for i in range(1, n):
+        if shape == "random":
+            parent[i] = rng.randrange(max(0, i - 50), i) if rng.random() < 0.5 else rng.randrange(i)
+        elif shape == "path":
+            parent[i] = i - 1
+        elif shape == "star":
+            parent[i] = 0
+        elif shape == "binary":
+            parent[i] = (i - 1) // 2
+        elif shape == "caterpillar":
+            spine = max(1, n // 3)
+            parent[i] = i - 1 if i < spine else rng.randrange(spine)
+        elif shape == "broom":
+            handle = max(1, n // 2)
+            parent[i] = i - 1 if i < handle else handle - 1
+        else:
+            raise ValueError(shape)
+    return parent
+
+
+def make_tree(rng: random.Random, n: int, shape: str, root_label: int | None):
+    """Returns p (p[i] = neighbour of i towards lamp 1) and the depth from lamp 1."""
+    parent = shape_parents(rng, n, shape)
+    label = list(range(1, n + 1))
+    rng.shuffle(label)
+    if root_label is not None:                 # put lamp `root_label` at the shape's root
+        k = label.index(root_label)
+        label[0], label[k] = label[k], label[0]
+    adj = [[] for _ in range(n + 1)]
+    for i in range(1, n):
+        a, b = label[i], label[parent[i]]
+        adj[a].append(b)
+        adj[b].append(a)
+    p = [0] * (n + 1)
+    depth = [0] * (n + 1)
+    seen = [False] * (n + 1)
+    seen[1] = True
+    dq = deque([1])
+    while dq:
+        u = dq.popleft()
+        for v in adj[u]:
+            if not seen[v]:
+                seen[v] = True
+                p[v] = u
+                depth[v] = depth[u] + 1
+                dq.append(v)
+    return p, depth
+
+
+def pick_pair(rng: random.Random, n: int, p, top, bottom, far: float):
+    r = rng.random()
+    if r < far:                                # far apart: deep end and shallow / other deep end
+        u = rng.choice(bottom)
+        v = rng.choice(top) if rng.random() < 0.5 else rng.choice(bottom)
+    elif r < far + 0.05:
+        u = v = rng.randint(1, n)
+    elif r < far + 0.2:                        # v on the way from u to lamp 1
+        u = v = rng.randint(1, n)
+        for _ in range(rng.randint(1, 30)):
+            if v == 1:
+                break
+            v = p[v]
+    else:
+        u, v = rng.randint(1, n), rng.randint(1, n)
+    if rng.random() < 0.5:
+        u, v = v, u
+    return u, v
+
+
+def make_case(rng: random.Random, n: int, q: int, shape: str, far: float, root_label):
+    p, depth = make_tree(rng, n, shape, root_label)
+    by_depth = sorted(range(1, n + 1), key=lambda v: depth[v])
+    top = by_depth[:max(1, n // 10)]
+    bottom = by_depth[-max(1, n // 10):]
+    events = []
+    recent = []
+    for j in range(q):
+        t = rng.random()
+        if j == q - 1 and not any(e[0] == 3 for e in events):
+            t = 1.0
+        if t < 0.4:                            # flip a path
+            if recent and rng.random() < 0.3:
+                u, v = recent if rng.random() < 0.5 else recent[::-1]
+            else:
+                u, v = pick_pair(rng, n, p, top, bottom, far)
+            recent = [u, v]
+            events.append((1, u, v))
+            continue
+        if t < 0.55:                           # flip a subtree
+            r = rng.random()
+            if r < 0.1:
+                u = 1
+            elif r < 0.35:
+                u = rng.choice(top)
+            elif r < 0.6 and recent:
+                u = rng.choice(recent)
+            else:
+                u = rng.randint(1, n)
+            events.append((2, u))
+            continue
+        if recent and rng.random() < 0.3:
+            u, v = recent if rng.random() < 0.5 else recent[::-1]
+        else:
+            u, v = pick_pair(rng, n, p, top, bottom, far)
+        recent = [u, v]
+        events.append((3, u, v))
+    return p, events
+
+
+def check(n: int, q: int, p, events) -> None:
+    assert 1 <= n <= MAX_N and 1 <= q <= MAX_Q and len(events) == q
+    root = list(range(n + 1))
+
+    def find(x: int) -> int:
+        while root[x] != x:
+            root[x] = root[root[x]]
+            x = root[x]
+        return x
+
+    for i in range(2, n + 1):
+        assert 1 <= p[i] <= n and p[i] != i
+        a, b = find(i), find(p[i])
+        assert a != b, "cycle"
+        root[a] = b
+    assert any(e[0] == 3 for e in events)
+    for e in events:
+        assert 1 <= e[1] <= n
+        if e[0] == 2:
+            assert len(e) == 2
+        else:
+            assert e[0] in (1, 3) and len(e) == 3 and 1 <= e[2] <= n
+
+
+def main() -> None:
+    out = Path(sys.argv[1])
+    plans = [  # (n, q, shape, share of far-apart pairs, label at the shape's root)
+        (1, 5, "path", 0.0, None), (9, 25, "random", 0.3, None), (1000, 1000, "path", 0.6, None),
+        (5000, 5000, "path", 0.6, None), (5000, 5000, "broom", 0.4, None), (5000, 5000, "binary", 0.5, 1),
+        (100_000, 100_000, "path", 0.8, None), (100_000, 30_000, "random", 0.4, None),
+        (100_000, 30_000, "star", 0.3, 1), (50_000, 30_000, "binary", 0.5, 1),
+    ]
+    for index, (n, q, shape, far, root_label) in enumerate(plans, start=1):
+        rng = random.Random(20261251 + index)
+        p, events = make_case(rng, n, q, shape, far, root_label)
+        check(n, q, p, events)
+        lines = [f"{n} {q}", " ".join(map(str, p[2:]))]
+        lines += [" ".join(map(str, e)) for e in events]
+        (out / f"input{index:02d}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
