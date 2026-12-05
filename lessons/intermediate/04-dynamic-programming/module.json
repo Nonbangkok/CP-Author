@@ -44,6 +44,69 @@
           "role": "challenge"
         }
       ]
+    },
+    {
+      "slug": "dp-patterns",
+      "title": "DP Patterns",
+      "summary": "LIS แบบ O(N log N) ด้วย lower_bound และการย้อนหาตัวลำดับ, transition ที่บวกเป็นช่วงด้วย prefix sum, rolling array เก็บสองแถว (และเมื่อไรแถวเดียวพอ)",
+      "minutes": 24,
+      "file": "dp-patterns.md",
+      "problems": [
+        {
+          "id": "lp_dpp01_rising_skyline",
+          "role": "example"
+        },
+        {
+          "id": "lp_dpp02_stepping_stones",
+          "role": "practice"
+        },
+        {
+          "id": "lp_dpp03_dice_totals",
+          "role": "challenge"
+        }
+      ]
+    },
+    {
+      "slug": "bitmask-dp",
+      "title": "Bitmask DP",
+      "summary": "ใช้ mask เป็น state: dp[mask][last] สำหรับเดินให้ครบทุกจุด (Hamiltonian path, TSP), dp[mask] ที่คนถัดไปคือ popcount สำหรับจับคู่ และไล่ submask แบ่งของเป็นกลุ่มใน O(3^N)",
+      "minutes": 24,
+      "file": "bitmask-dp.md",
+      "problems": [
+        {
+          "id": "lp_bmdp01_delivery_loop",
+          "role": "example"
+        },
+        {
+          "id": "lp_bmdp02_shift_roster",
+          "role": "practice"
+        },
+        {
+          "id": "lp_bmdp03_study_groups",
+          "role": "challenge"
+        }
+      ]
+    },
+    {
+      "slug": "interval-dp",
+      "title": "Interval DP",
+      "summary": "state เป็นช่วง dp[l][r] วนตามความยาว: แบ่งช่วงที่ตำแหน่ง k แบบ matrix chain ใน O(N^3), ตาราง palindrome ช่องละ O(1) และคิดจากตัวที่โดนหยิบเป็นตัวสุดท้าย",
+      "minutes": 23,
+      "file": "interval-dp.md",
+      "problems": [
+        {
+          "id": "lp_idp01_rice_sacks",
+          "role": "example"
+        },
+        {
+          "id": "lp_idp02_palindrome_cuts",
+          "role": "practice"
+        },
+        {
+          "id": "lp_idp03_last_lantern",
+          "role": "challenge"
+        }
+      ]
     }
   ]
 }

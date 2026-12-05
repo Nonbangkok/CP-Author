@@ -1,7 +1,7 @@
 {
   "slug": "mst",
   "title": "Minimum Spanning Tree",
-  "summary": "เลือกเส้นเชื่อมให้ทุกจุดถึงกันด้วยราคารวมน้อยที่สุด: cut property, Kruskal กับ DSU และ Prim กับ priority_queue",
+  "summary": "เลือกเส้นเชื่อมให้ทุกจุดถึงกันด้วยราคารวมน้อยที่สุด: cut property, Kruskal กับ DSU และ Prim กับ priority_queue แล้วต่อด้วย DSU เต็มตัว ทั้งข้อมูลของกลุ่ม, weighted DSU และย้อนเวลาเมื่อต้องลบเส้น",
   "lessons": [
     {
       "slug": "mst",
@@ -13,6 +13,18 @@
         { "id": "lp_mst01_fiber_network", "role": "example" },
         { "id": "lp_mst02_village_wells", "role": "practice" },
         { "id": "lp_mst03_candidate_roads", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "dsu-techniques",
+      "title": "DSU Techniques",
+      "summary": "DSU เป็นโครงสร้างข้อมูลเต็มตัว: เก็บขนาดและผลรวมของกลุ่มไว้ที่หัวหน้า, weighted DSU กับ parity ที่เช็ก bipartite ได้ทีละเส้น และย้อนเวลาให้การลบเส้นกลายเป็นการรวม",
+      "minutes": 30,
+      "file": "dsu-techniques.md",
+      "problems": [
+        { "id": "lp_dsu01_island_census", "role": "example" },
+        { "id": "lp_dsu02_height_notes", "role": "practice" },
+        { "id": "lp_dsu03_closing_bridges", "role": "challenge" }
       ]
     }
   ]

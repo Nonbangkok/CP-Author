@@ -1,0 +1,18 @@
+{
+  "id": "lp_topo03_endless_walks",
+  "title": "Endless Walks",
+  "author": "Nonbangkok",
+  "categories": ["Graph"],
+  "difficulty": 1700,
+  "collection": "Learn — Intermediate",
+  "lesson": "topological-sort",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 300$" },
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่เช็กจากทุกลานใหม่ทีละลานไม่ทัน)" }
+  ],
+  "pdf_probe": "ทางเลื่อนได้ไม่รู้จบ"
+}

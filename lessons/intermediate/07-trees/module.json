@@ -25,6 +25,27 @@
       ]
     },
     {
+      "slug": "tree-dp",
+      "title": "Tree DP & Rerooting",
+      "summary": "rerooting สองรอบเพื่อตอบทุกราก, knapsack บนต้นไม้กับเหตุผลที่รวมแล้วแค่ O(N²) และเก็บค่าดีที่สุดสองอันดับสำหรับค่าที่ส่งจากพ่อลงไปหาลูก",
+      "minutes": 29,
+      "file": "tree-dp.md",
+      "problems": [
+        {
+          "id": "lp_tdp01_market_day",
+          "role": "example"
+        },
+        {
+          "id": "lp_tdp02_scout_camp",
+          "role": "practice"
+        },
+        {
+          "id": "lp_tdp03_through_the_town",
+          "role": "challenge"
+        }
+      ]
+    },
+    {
       "slug": "lca",
       "title": "Lowest Common Ancestor",
       "summary": "LCA คืออะไร, ไล่ขึ้นทีละชั้นแบบตรง ๆ, binary lifting เต็ม template, ระยะทางระหว่างสองจุด และเกริ่น Euler tour",

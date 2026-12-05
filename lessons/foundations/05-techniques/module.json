@@ -1,8 +1,20 @@
 {
   "slug": "techniques",
-  "title": "Two Pointers & Sliding Window",
-  "summary": "ลดลูปซ้อน O(N^2) ให้เหลือ O(N) ด้วยตัวชี้สองตัวที่เดินไปทางเดียวไม่ถอยหลัง",
+  "title": "Prefix Sums, Two Pointers & Sliding Window",
+  "summary": "เตรียมผลรวมสะสมกับ difference array ไว้ตอบคำถามช่วงได้ทันที และลดลูปซ้อน O(N^2) ให้เหลือ O(N) ด้วยตัวชี้สองตัวที่เดินไปทางเดียวไม่ถอยหลัง",
   "lessons": [
+    {
+      "slug": "prefix-sums",
+      "title": "Prefix Sums & Difference Arrays",
+      "summary": "prefix sum สองมิติ, difference array แบบหนึ่งและสองมิติ และการนับช่วงที่ผลรวมเท่ากับค่าที่ต้องการด้วย prefix sum คู่กับ hash map",
+      "minutes": 24,
+      "file": "prefix-sums.md",
+      "problems": [
+        { "id": "lp_pfx01_orchard_plots", "role": "example" },
+        { "id": "lp_pfx02_layered_stamps", "role": "practice" },
+        { "id": "lp_pfx03_zero_balance", "role": "challenge" }
+      ]
+    },
     {
       "slug": "two-pointers",
       "title": "Two Pointers",

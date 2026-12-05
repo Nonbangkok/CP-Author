@@ -1,8 +1,20 @@
 {
   "slug": "math",
   "title": "Math Tools",
-  "summary": "คณิตสายแข่งขัน: แปลง recurrence เชิงเส้นเป็นเมทริกซ์ แล้วยกกำลังแบบเร็ว",
+  "summary": "คณิตสายแข่งขัน: นับจำนวนวิธีแบบ mod ด้วยตาราง factorial, stars and bars และ inclusion–exclusion แล้วแปลง recurrence เชิงเส้นเป็นเมทริกซ์ ยกกำลังแบบเร็ว",
   "lessons": [
+    {
+      "slug": "modular-combinatorics",
+      "title": "Modular Inverse & Combinatorics",
+      "summary": "ทำไม mod ต้องเป็นจำนวนเฉพาะ, ตาราง factorial กับ inverse factorial ที่ตอบ nCr mod p ได้ใน O(1), stars and bars สำหรับแจกของที่เหมือนกัน และ inclusion–exclusion เมื่อทุกตัวต้องผ่านเงื่อนไข",
+      "minutes": 23,
+      "file": "modular-combinatorics.md",
+      "problems": [
+        { "id": "lp_comb01_team_picks", "role": "example" },
+        { "id": "lp_comb02_candy_shares", "role": "practice" },
+        { "id": "lp_comb03_full_palette", "role": "challenge" }
+      ]
+    },
     {
       "slug": "matrix-exponentiation",
       "title": "Matrix Exponentiation",

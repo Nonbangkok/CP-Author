@@ -44,6 +44,27 @@
           "role": "challenge"
         }
       ]
+    },
+    {
+      "slug": "topological-sort",
+      "title": "Topological Sort & DP on DAGs",
+      "summary": "เรียงงานที่มีเงื่อนไขก่อนหลังด้วย Kahn และ DFS post-order, หาวงในกราฟมีทิศทางด้วยสามสี, ลำดับที่น้อยที่สุดด้วย heap และ DP บน DAG",
+      "minutes": 28,
+      "file": "topological-sort.md",
+      "problems": [
+        {
+          "id": "lp_topo01_course_order",
+          "role": "example"
+        },
+        {
+          "id": "lp_topo02_quest_routes",
+          "role": "practice"
+        },
+        {
+          "id": "lp_topo03_endless_walks",
+          "role": "challenge"
+        }
+      ]
     }
   ]
 }

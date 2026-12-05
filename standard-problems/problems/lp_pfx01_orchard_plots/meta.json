@@ -1,0 +1,18 @@
+{
+  "id": "lp_pfx01_orchard_plots",
+  "title": "Orchard Plots",
+  "author": "Nonbangkok",
+  "categories": ["Implementation", "Math"],
+  "difficulty": 1000,
+  "collection": "Learn — Foundations",
+  "lesson": "prefix-sums",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 50$ และ $Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 200$ และ $Q \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "$N, M \\leq 300$ และ $Q \\leq 10^5$ (ไล่บวกทีละแปลงทุกคำถามไม่ทัน)" }
+  ],
+  "pdf_probe": "กำไรรวมของแปลงทุกแปลงในบล็อก"
+}

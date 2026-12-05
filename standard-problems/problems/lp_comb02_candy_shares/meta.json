@@ -1,0 +1,18 @@
+{
+  "id": "lp_comb02_candy_shares",
+  "title": "Candy Shares",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1600,
+  "collection": "Learn — Advanced",
+  "lesson": "modular-combinatorics",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, K \\leq 50$ และ $Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, K \\leq 2{,}000$ และ $Q \\leq 5$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ DP ทีละเด็กทีละจำนวนลูกอมไม่ทัน)" }
+  ],
+  "pdf_probe": "แจกลูกอมได้กี่แบบ"
+}
