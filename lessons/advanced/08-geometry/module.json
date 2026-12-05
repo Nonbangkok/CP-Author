@@ -1,0 +1,19 @@
+{
+  "slug": "geometry",
+  "title": "Geometry",
+  "summary": "เรขาคณิตบนพิกัดจำนวนเต็มแบบไม่ใช้ double: cross product บอกทิศการเลี้ยว หาพื้นที่ด้วย shoelace เช็กว่าเส้นสองเส้นแตะกันไหม และล้อมจุดทั้งหมดด้วย convex hull",
+  "lessons": [
+    {
+      "slug": "geometry",
+      "title": "Geometry Basics",
+      "summary": "เก็บจุดเป็นคู่จำนวนเต็ม ใช้เครื่องหมายของ cross product บอกซ้าย ขวา หรือตรง หาสองเท่าของพื้นที่และทิศการเดินด้วย shoelace เช็กส่วนของเส้นตรงตัดหรือแตะกันรวมกรณีอยู่บนเส้นเดียวกัน และสร้าง convex hull ด้วย Andrew's monotone chain",
+      "minutes": 29,
+      "file": "geometry.md",
+      "problems": [
+        { "id": "lp_geo01_plot_survey", "role": "example" },
+        { "id": "lp_geo02_tangled_fence", "role": "practice" },
+        { "id": "lp_geo03_fence_posts", "role": "challenge" }
+      ]
+    }
+  ]
+}
