@@ -1,0 +1,19 @@
+{
+  "slug": "tree-techniques",
+  "title": "Tree Techniques",
+  "summary": "ท่าที่ใช้กับต้นไม้ใหญ่ที่โดนถามเยอะ: Euler tour ที่แบนต้นไม้ให้ซับทรีเป็นช่วงเดียวในอาเรย์, small-to-large ที่เทข้อมูลของก้อนเล็กใส่ก้อนใหญ่, heavy-light decomposition ที่หั่นเส้นทางเป็นช่วงไม่กี่ช่วง และ centroid decomposition ที่แบ่งต้นไม้ทีละครึ่ง",
+  "lessons": [
+    {
+      "slug": "euler-tour",
+      "title": "Euler Tour on Trees",
+      "summary": "DFS ด้วย stack ให้ซับทรีเป็นช่วง [tin, tout], แก้ค่าจุดและถามผลรวมซับทรีด้วย Fenwick, ผลรวมจากรากด้วยการบวกทั้งช่วง [tin, tout] แล้วถามช่องเดียว และหาลูกของ u ที่อยู่ทาง r ด้วย binary search บน tin ของลูก",
+      "minutes": 24,
+      "file": "euler-tour.md",
+      "problems": [
+        { "id": "lp_eul01_lit_rooms", "role": "example" },
+        { "id": "lp_eul02_toll_sums", "role": "practice" },
+        { "id": "lp_eul03_any_root", "role": "challenge" }
+      ]
+    }
+  ]
+}
