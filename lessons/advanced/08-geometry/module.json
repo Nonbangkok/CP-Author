@@ -7,7 +7,7 @@
       "slug": "geometry",
       "title": "Geometry Basics",
       "summary": "เก็บจุดเป็นคู่จำนวนเต็ม ใช้เครื่องหมายของ cross product บอกซ้าย ขวา หรือตรง หาสองเท่าของพื้นที่และทิศการเดินด้วย shoelace เช็กส่วนของเส้นตรงตัดหรือแตะกันรวมกรณีอยู่บนเส้นเดียวกัน และสร้าง convex hull ด้วย Andrew's monotone chain",
-      "minutes": 29,
+      "minutes": 30,
       "file": "geometry.md",
       "problems": [
         { "id": "lp_geo01_plot_survey", "role": "example" },

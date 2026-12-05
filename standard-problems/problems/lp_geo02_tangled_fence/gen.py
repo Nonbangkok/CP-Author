@@ -14,6 +14,9 @@ Shapes:
 * spiral + planted touches: a spiral whose posts are later revisited (a post
   repeated, a post landing inside an earlier piece, a post near the middle of
   an earlier piece), so the answer is a long stretch but not the whole fence.
+  Cases 6 and 9 walk these fences backwards, so the touches come first and
+  the longest stretch starts late (not at post 1): a solution that only
+  looks at stretches starting at post 1 is wrong there.
 * collinear: every post on one line. "line_forward" keeps going one way (no
   two non-consecutive pieces meet, the whole fence is untangled, which a
   solution that calls every all-zero orientation a hit gets wrong);
@@ -148,14 +151,14 @@ def main() -> None:
     rng = random.Random(20261205 + 2005)
     cases.append((fan(rng, 399, 50), 400))                                         # repeated hub post
     rng = random.Random(20261205 + 2006)
-    cases.append((spiral_with_touches(rng, 400, 1000, 30), 400))
+    cases.append((spiral_with_touches(rng, 400, 1000, 30)[::-1], 400))             # touches first
 
     # --- subtask 3: N <= 2,000
     cases.append((spiral(MAX_N, 1_000_000, 0, 0, True), MAX_N))                    # slow.cpp must time out here
     rng = random.Random(20261205 + 2008)
     cases.append((line_forward(rng, MAX_N, 7, 3, -C, -C // 2 + 1), MAX_N))
     rng = random.Random(20261205 + 2009)
-    cases.append((spiral_with_touches(rng, MAX_N, 990_000, 12), MAX_N))
+    cases.append((spiral_with_touches(rng, MAX_N, 990_000, 12)[::-1], MAX_N))     # touches first
     rng = random.Random(20261205 + 2010)
     pts = walk(rng, 150, C) + near_miss(200) + walk(rng, 150, C)
     cases.append((pts, MAX_N))

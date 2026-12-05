@@ -12,9 +12,15 @@ zigzag plots with long thin teeth (about half the corners turn the "wrong"
 way, so the turn at one corner says nothing about the direction of the walk), comb
 plots with extra corners in the middle of straight edges (three consecutive
 corners on one line), and one zigzag plot of 200,000 corners (case 7, the
-only full-size case, to stay inside the harness's 6 MiB testcase budget).
+only full-size case, to stay inside the harness's 6 MiB testcase budget; about
+100,000 of its corners are reflex). In cases 8 and 10 some stars and zigzags
+also get extra corners in the middle of random edges, so 180-degree corners
+sit right next to reflex ones and must not be counted.
 Every plot is checked: corners distinct, coordinates in range, area > 0, and
 plots of up to 400 corners are checked for self-intersection exactly.
+Triangles and convex plots (subtasks 1-2) have no reflex corner, checked. Every
+case of the last subtask has reflex corners, in plots walked both ways when it
+has more than one plot, and cases 8-10 also have 180-degree corners, checked.
 """
 
 import random
@@ -175,6 +181,28 @@ def comb(rng: random.Random, teeth: int, w: int, base: int, x0: int, y0: int) ->
     return poly
 
 
+def split_edges(rng: random.Random, poly: list[Pt], k: int) -> list[Pt]:
+    """Insert a corner in the middle of up to k random edges whose midpoint is a lattice point
+    (a 180-degree corner: three consecutive corners on one line)."""
+    n = len(poly)
+    picks = set(rng.sample(range(n), min(k, n)))
+    out: list[Pt] = []
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        out.append(a)
+        if i in picks and (a[0] + b[0]) % 2 == 0 and (a[1] + b[1]) % 2 == 0:
+            out.append(((a[0] + b[0]) // 2, (a[1] + b[1]) // 2))
+    return out
+
+
+def turn_stats(p: list[Pt]) -> tuple[int, int]:
+    """(reflex corners, 180-degree corners) of a simple polygon."""
+    n = len(p)
+    s = twice_area(p)
+    turns = [cross(p[i - 1], p[i], p[(i + 1) % n]) for i in range(n)]
+    return sum(1 for t in turns if t * s < 0), sum(1 for t in turns if t == 0)
+
+
 def validate(plots: list[list[Pt]], kind: str) -> None:
     total = sum(len(p) for p in plots)
     assert 1 <= len(plots) and total <= MAX_TOTAL, total
@@ -192,6 +220,13 @@ def validate(plots: list[list[Pt]], kind: str) -> None:
             assert all(v > 0 for v in s) or all(v < 0 for v in s), "not strictly convex"
         elif len(p) <= 400:
             assert is_simple(p), "not simple"
+    if kind in ("tri", "convex"):
+        assert all(turn_stats(p) == (0, 0) for p in plots)
+    elif kind == "any":                       # a testcase of the last subtask (not a random check)
+        assert any(turn_stats(p)[0] > 0 for p in plots), "no reflex corner"
+        if len(plots) > 1:
+            assert any(turn_stats(p)[0] > 0 and twice_area(p) > 0 for p in plots), "no CCW plot with a reflex corner"
+            assert any(turn_stats(p)[0] > 0 and twice_area(p) < 0 for p in plots), "no CW plot with a reflex corner"
 
 
 def main() -> None:
@@ -226,6 +261,7 @@ def main() -> None:
     plots = [orient(rng, star(rng, rng.randint(3, 60), rng.choice([50, 5000, 10**5]))) for _ in range(150)]
     plots += [orient(rng, zigzag(rng, rng.randint(4, 60), rng.randint(200, 10**5), rng.randint(10, 10**5),
                                  rng.randint(-C, 0), rng.randint(-C // 2, C // 2))) for _ in range(150)]
+    plots = [orient(rng, split_edges(rng, p, len(p) // 3)) if i % 2 else p for i, p in enumerate(plots)]
     cases.append(("any", plots))
     rng = random.Random(20261205 + 1009)
     plots = [orient(rng, comb(rng, rng.randint(1, 30), rng.randint(1, 50), rng.randint(1, 50),
@@ -233,7 +269,7 @@ def main() -> None:
     plots += [orient(rng, star(rng, 3000, C - 1000)), orient(rng, comb(rng, 2000, 200, 300, -C, -C))]
     cases.append(("any", plots))
     rng = random.Random(20261205 + 1010)
-    plots = [orient(rng, zigzag(rng, 20000, 2 * C, C, -C, 0))]
+    plots = [orient(rng, split_edges(rng, zigzag(rng, 20000, 2 * C, C, -C, 0), 8000))]
     plots += [orient(rng, star(rng, rng.randint(3, 300), rng.choice([1000, 10**5, C - 1]))) for _ in range(30)]
     plots += [orient(rng, comb(rng, rng.randint(1, 200), rng.randint(1, 100), rng.randint(1, 100),
                                rng.randint(-C, 0), rng.randint(-C, 0))) for _ in range(30)]
@@ -243,6 +279,8 @@ def main() -> None:
     assert len(cases) == 10
     for index, (kind, plots) in enumerate(cases, start=1):
         validate(plots, kind)
+        if index >= 8:
+            assert any(turn_stats(p)[1] > 0 for p in plots), "no 180-degree corner"
         lines = [str(len(plots))]
         for p in plots:
             lines.append(str(len(p)))

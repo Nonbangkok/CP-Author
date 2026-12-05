@@ -10,7 +10,11 @@ not corners), repeated posts, and sheep standing exactly on the rope, on its
 corners and on the straight lines of its sides just past a corner (outside).
 Special shapes:
 * all posts in one place (case 1: one corner, area 0) and all posts on one
-  line (cases 2 and 9: two corners, area 0, nobody inside);
+  line (cases 2, 4 and 9: two corners, area 0, nobody inside). Case 2's line
+  is vertical (x = 4), so a check that only compares x with the ends of the
+  segment calls every sheep on x = 4 "on the rope"; case 4's line is
+  horizontal (y = -7), which catches the same mistake with y; case 9's line
+  is slanted;
 * a grid block (case 5): every post on the border of a rectangle is on the
   rope but only the four corners count;
 * a parabola y = x^2 (case 7: every post is a corner, the top side is one
@@ -122,9 +126,9 @@ def main() -> None:
     posts = [(4, -2)] * 7
     cases.append((posts, [(4, -2), (4, -1), (0, 0), (4, -2), (-4, 2)], 300, 300))   # one corner, area 0
     rng = random.Random(20261205 + 3002)
-    posts = [(3 * t - 5, -2 * t + 1) for t in (rng.randint(-40, 40) for _ in range(200))]
-    sheep = [(3 * t - 5, -2 * t + 1) for t in range(-45, 46)] + box(rng, 150, -130, 130, -90, 90)
-    cases.append((posts, sheep, 300, 300))                                           # all on one line
+    posts = [(4, 3 * t - 5) for t in (rng.randint(-40, 40) for _ in range(200))]
+    sheep = [(4, 3 * t - 5) for t in range(-45, 46)] + box(rng, 150, -10, 18, -140, 130)
+    cases.append((posts, sheep, 300, 300))                                           # all on one vertical line
     rng = random.Random(20261205 + 3003)
     posts = box(rng, 300, -6, 6, -6, 6) + [(0, 0)] * 5
     posts = posts[:300]
@@ -132,8 +136,12 @@ def main() -> None:
 
     # --- subtask 2: N, M <= 5,000
     rng = random.Random(20261205 + 3004)
-    posts = disk(rng, 5000, 10**6)
-    cases.append((posts, sheep_for(rng, posts, 5000, 10**5), 5000, 5000))
+    posts = [(rng.randint(-10**6, 10**6), -7) for _ in range(5000)]
+    sheep = [(rng.randint(-10**6 - 50, 10**6 + 50), -7) for _ in range(2500)]
+    sheep += [(rng.randint(-10**6, 10**6), -7 + rng.choice([-1, 1])) for _ in range(1500)]
+    sheep += [(x, -7) for x in (min(p[0] for p in posts), max(p[0] for p in posts))]
+    sheep += [(rng.randint(-10**6, 10**6), -7) for _ in range(998)]
+    cases.append((posts, sheep, 5000, 5000))                                         # all on one horizontal line
     rng = random.Random(20261205 + 3005)
     grid = [(x, y) for x in range(-30, 31, 3) for y in range(-20, 21, 2)]            # a block of posts
     posts = grid + [rng.choice(grid) for _ in range(5000 - len(grid))]                # every post repeated

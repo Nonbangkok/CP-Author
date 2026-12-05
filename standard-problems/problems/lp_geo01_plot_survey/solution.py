@@ -1,7 +1,10 @@
 # Python reference for lp_geo01_plot_survey (must pass under the judge's x4 time).
-# Independent route from solution.cpp: a fan of triangles from the first corner,
-# sum of cross(p[i] - p[0], p[i+1] - p[0]) for i = 1 .. n-2, which is the same
-# twice-signed-area without the origin.
+# Independent route from solution.cpp:
+# * area: a fan of triangles from the first corner, sum of
+#   cross(p[i] - p[0], p[i+1] - p[0]) for i = 1 .. n-2 (no origin);
+# * direction: the turn at the lowest (then leftmost) corner, which is always a
+#   strictly convex corner of a simple polygon, so its turn has the walk's sign;
+# * reflex corners: turns with the opposite sign, turns of 0 not counted.
 import sys
 
 
@@ -23,7 +26,12 @@ def main() -> None:
             qx, qy = xs[i] - x0, ys[i] - y0
             s += px * qy - py * qx
             px, py = qx, qy
-        out.append(f"{abs(s)} {'CCW' if s > 0 else 'CW'}")
+        turns = [(xs[i] - xs[i - 1]) * (ys[(i + 1) % n] - ys[i]) - (ys[i] - ys[i - 1]) * (xs[(i + 1) % n] - xs[i])
+                 for i in range(n)]
+        low = min(range(n), key=lambda i: (ys[i], xs[i]))
+        ccw = turns[low] > 0
+        reflex = sum(1 for t in turns if (t < 0 if ccw else t > 0))
+        out.append(f"{abs(s)} {'CCW' if ccw else 'CW'} {reflex}")
     sys.stdout.write("\n".join(out) + "\n")
 
 
