@@ -42,7 +42,7 @@
       "slug": "expected-value",
       "title": "Expected Value & Probability DP",
       "summary": "ค่าคาดหมายเป็นค่าเฉลี่ยแบบถ่วงน้ำหนัก, linearity กับตัวแปรชี้ที่ไม่ต้องไล่ทุกผล, DP ค่าคาดหมายที่ไล่ย้อนจากเส้นชัย, การย้ายข้างเมื่อสมการวนกลับหาตัวเอง และการตอบเศษส่วนแบบ mod p",
-      "minutes": 23,
+      "minutes": 24,
       "file": "expected-value.md",
       "problems": [
         { "id": "lp_ev01_face_up_runs", "role": "example" },

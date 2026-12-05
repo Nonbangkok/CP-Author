@@ -1,10 +1,15 @@
 // Reference for lp_ev02_board_race: expectation DP backwards from the goal, with
-// one unknown. Let x = E[0]. A roll from square i lands on i + j (j <= m_i =
-// min(K, N - i)) or goes back to square 0, so
-//   E[i] = 1 + (1/K) * (E[i+1] + ... + E[i+m_i]) + ((K - m_i)/K) * x.
+// a self-loop on every square and one unknown. Let x = E[0]. From square i,
+// m_i = min(K, N - i) faces land on i + 1 .. i + m_i, s_i = min(D, K - m_i)
+// faces overshoot by at most D (stay on i) and t_i = K - m_i - s_i faces go
+// back to square 0. So
+//   E[i] = 1 + (1/K) * (E[i+1] + ... + E[i+m_i] + s_i * E[i] + t_i * x),
+// and moving s_i * E[i] across gives
+//   E[i] = (K + E[i+1] + ... + E[i+m_i] + t_i * x) / (K - s_i).
 // Keep every E[i] as a[i] + b[i] * x; the window sums of a and b slide as i goes
-// down, so all of it is O(N). At square 0, x = a[0] + b[0] * x gives
-// x = a[0] / (1 - b[0]). Every product keeps both factors < MOD.
+// down, and the inverses of 1..K come from one linear table, so all of it is
+// O(N + K). At square 0, x = a[0] + b[0] * x gives x = a[0] / (1 - b[0]).
+// Every product keeps both factors < MOD.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -22,9 +27,10 @@ long long power(long long b, long long e) {
 }
 
 int main() {
-  int n, k;
-  scanf("%d %d", &n, &k);
-  long long invK = power(k, MOD - 2);
+  int n, k, d;
+  scanf("%d %d %d", &n, &k, &d);
+  vector<long long> inv(k + 1, 1);  // inv[v] = v^{-1} mod p
+  for (int v = 2; v <= k; v++) inv[v] = (MOD - MOD / v) * inv[MOD % v] % MOD;
   vector<long long> a(n + 1, 0), b(n + 1, 0);  // a[n] = b[n] = 0
   long long sa = 0, sb = 0;  // sums of a, b over squares i+1 .. min(i+k, n)
   for (int i = n - 1; i >= 0; i--) {
@@ -35,8 +41,10 @@ int main() {
       sb = (sb - b[i + k + 1] + MOD) % MOD;
     }
     int m = min(k, n - i);
-    a[i] = (1 + sa * invK) % MOD;
-    b[i] = (sb + (k - m)) % MOD * invK % MOD;
+    int s = min(d, k - m);
+    int t = k - m - s;
+    a[i] = (k + sa) % MOD * inv[k - s] % MOD;
+    b[i] = (sb + t) % MOD * inv[k - s] % MOD;
   }
   long long x = a[0] * power((1 - b[0] + MOD) % MOD, MOD - 2) % MOD;
   printf("%lld\n", x);
