@@ -19,7 +19,7 @@
       "slug": "dp-optimizations",
       "title": "Divide & Conquer DP and Knuth",
       "summary": "เมื่อจุดแบ่งที่ดีที่สุดไม่ถอยหลัง: คิดแถวกลางแล้วแบ่งช่วงของจุดแบ่งให้สองซีก ได้ O(KN log N) และกรอบของ Knuth ที่ทำ interval DP เหลือ O(N²) เช็กด้วย quadrangle inequality และ brute force ก่อนเชื่อ",
-      "minutes": 27,
+      "minutes": 28,
       "file": "dp-optimizations.md",
       "problems": [
         { "id": "lp_dcdp01_truck_loading", "role": "example" },
