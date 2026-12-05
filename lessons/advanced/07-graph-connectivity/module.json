@@ -19,7 +19,7 @@
       "slug": "bridges",
       "title": "Bridges & Articulation Points",
       "summary": "หาสะพานกับจุดตัดในกราฟไม่มีทิศด้วย tin กับ low ใน DFS รอบเดียวแบบ iterative ข้ามเส้นที่เดินเข้ามาด้วยเลขเส้นให้รอดเส้นซ้ำ แล้วยุบก้อนที่ไม่มีสะพานเป็น bridge tree",
-      "minutes": 26,
+      "minutes": 27,
       "file": "bridges.md",
       "problems": [
         { "id": "lp_brg01_weak_links", "role": "example" },

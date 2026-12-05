@@ -13,7 +13,7 @@
 
 ## map: ผูกค่ากับ key
 
-`map<K, V>` เก็บคู่ `(key, value)` โดย key ไม่ซ้ำและเรียงอยู่เสมอ ข้างในเป็น balanced binary search tree (red-black tree) งานหลักเลยเป็น $O(\log N)$ ส่วนที่น้องจะได้ใช้บ่อยที่สุดคือ **นับความถี่** ดูโค้ดนี้เลย
+`map<K, V>` เก็บคู่ `(key, value)` ที่ key ไม่ซ้ำกันและเรียงอยู่เสมอ ข้างในเป็น balanced binary search tree (red-black tree) งานหลักเลยเป็น $O(\log N)$ ส่วนที่น้องจะได้ใช้บ่อยที่สุดคือ **นับความถี่** ดูโค้ดนี้เลย
 
 ```cpp
 #include <bits/stdc++.h>
@@ -136,11 +136,11 @@ auto it = ms.find(5);
 if (it != ms.end()) ms.erase(it);   // ลบ 5 ออกตัวเดียว
 ```
 
-ถ้าเรียก `ms.erase(ms.find(5))` ตอนที่ไม่มี 5 อยู่เลย ก็เท่ากับไปลบ `end()` ซึ่งเป็น undefined behaviour ถ้าโจทย์ไม่รับประกันว่ามีแน่ ๆ ก็เช็กก่อนทุกครั้งนะ
+ถ้าเรียก `ms.erase(ms.find(5))` ตอนที่ไม่มี 5 อยู่เลย ก็เท่ากับไปลบ `end()` แบบนี้คือ undefined behaviour ถ้าโจทย์ไม่รับประกันว่ามีแน่ ๆ ก็เช็กก่อนทุกครั้งนะ
 :::
 
 :::warning ใช้ s.lower_bound(x) ไม่ใช่ lower_bound(s.begin(), s.end(), x)
-แบบหลังเป็นฟังก์ชันทั่วไปจาก `<algorithm>` ซึ่งกระโดดไปกลางช่วงไม่ได้ เพราะ iterator ของ set ต้องเดินทีละก้าว ผลคือ $O(N)$ ต่อครั้ง compile ผ่าน ได้คำตอบถูก แต่ TLE เงียบ ๆ ให้น้องงงเล่นว่าทำไม ส่วน `s.lower_bound(x)` เป็นเมธอดของ set เองที่เดินลงต้นไม้ใน $O(\log N)$
+แบบหลังเป็นฟังก์ชันทั่วไปจาก `<algorithm>` มันกระโดดไปกลางช่วงไม่ได้ เพราะ iterator ของ set ต้องเดินทีละก้าว ผลคือ $O(N)$ ต่อครั้ง compile ผ่าน ได้คำตอบถูก แต่ TLE เงียบ ๆ ให้น้องงงเล่นว่าทำไม ส่วน `s.lower_bound(x)` เป็นเมธอดของ set เองที่เดินลงต้นไม้ใน $O(\log N)$
 :::
 
 :::problem lp_stl05_nearest_van
@@ -155,7 +155,7 @@ if (it != ms.end()) ms.erase(it);   // ลบ 5 ออกตัวเดีย�
 
 ## priority_queue: หยิบตัวที่สำคัญที่สุดเสมอ
 
-`priority_queue<T>` คือฮีป `top()` ดูตัวที่ **มากที่สุด** ใน $O(1)$ ส่วน `push` และ `pop` ใช้ $O(\log N)$ วนดูสมาชิกทั้งหมดไม่ได้ และลบตัวกลางไม่ได้ (ข้างในทำงานยังไง ไปดูต่อได้ในบท Binary Heap Basics ของแทร็ก Data Structures)
+`priority_queue<T>` คือฮีป `top()` ดูตัวที่ **มากที่สุด** ใน $O(1)$ ส่วน `push` และ `pop` ใช้ $O(\log N)$ วนดูสมาชิกทั้งหมดไม่ได้ และลบตัวกลางไม่ได้ด้วยนะ (ถ้าน้องอยากรู้ว่าข้างในทำงานยังไง ไปดูต่อได้ในบท Binary Heap Basics ของแทร็ก Data Structures)
 
 ```cpp
 priority_queue<int> mx;                                  // max-heap: top() คือค่ามากสุด
@@ -222,7 +222,7 @@ dq.pop_front();      // [3, 7]
 dq.front(); dq.back(); dq[1];   // 3, 7, 7
 ```
 
-ถ้าน้องใช้ `vector` แล้ว `erase(v.begin())` เพื่อเอาตัวหน้าออก จะเป็น $O(N)$ ทุกครั้ง TLE แบบนี้พี่เห็นบ่อยมากในโจทย์จำลองคิว `deque` (หรือ `queue` ซึ่งข้างในก็คือ deque) แก้ตรงนี้ได้ทันที แล้วเราจะได้เจอ deque อีกในบท Monotonic Stack & Monotonic Queue และในหัวข้อ 0-1 BFS ของบท Shortest Paths
+ถ้าน้องใช้ `vector` แล้ว `erase(v.begin())` เพื่อเอาตัวหน้าออก จะเป็น $O(N)$ ทุกครั้ง TLE แบบนี้พี่เห็นบ่อยมากในโจทย์จำลองคิว `deque` (หรือ `queue` ที่ข้างในก็คือ deque) แก้ตรงนี้ได้ทันที แล้วเราจะได้เจอ deque อีกในบท Monotonic Stack & Monotonic Queue และในหัวข้อ 0-1 BFS ของบท Shortest Paths
 
 ## เลือก container ยังไง
 
