@@ -13,7 +13,9 @@ the other's way to field 1 (in both directions, so the meeting point is
 sometimes u and sometimes v) and random pairs; d is 0 in some of them and x is
 0 in some. Zone waterings hit zones near field 1, zones of fields just used,
 and random ones. Every case has at least one question.
-Case 7 is the largest path (N = 10^5, a DFS 10^5 deep, 70,000 operations)
+Case 7 is the largest path with field 1 at one end (N = 10^5, so a DFS from
+field 1 is 99,999 deep and a recursive one overflows the 8 MB stack; 70,000
+operations)
 with operations between far-apart fields, so walking the canals one at a time
 needs billions of steps and must time out; its x and d are near their maxima,
 so its answers reach about 10^17. Case 8 is the largest random tree, case 9
@@ -187,7 +189,7 @@ def main() -> None:
         (1000, 1000, "path", 0.6, MAX_X, MAX_D, None),
         (5000, 5000, "path", 0.6, MAX_X, MAX_D, None), (5000, 5000, "caterpillar", 0.4, 1000, 100, None),
         (5000, 5000, "binary", 0.5, MAX_X, MAX_D, 1),
-        (100_000, 70_000, "path", 0.8, MAX_X, MAX_D, None), (100_000, 20_000, "random", 0.4, MAX_X, MAX_D, None),
+        (100_000, 70_000, "path", 0.8, MAX_X, MAX_D, 1), (100_000, 20_000, "random", 0.4, MAX_X, MAX_D, None),
         (100_000, 20_000, "star", 0.3, MAX_X, MAX_D, 1), (40_000, 20_000, "binary", 0.5, 1000, 100, 1),
     ]
     for index, (n, q, shape, far, xmax, dmax, root_label) in enumerate(plans, start=1):

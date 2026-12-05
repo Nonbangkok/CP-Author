@@ -34,8 +34,8 @@
       "file": "hld.md",
       "problems": [
         { "id": "lp_hld01_watchtowers", "role": "example" },
-        { "id": "lp_hld02_irrigation", "role": "practice" },
-        { "id": "lp_hld03_lamp_paths", "role": "challenge" }
+        { "id": "lp_hld03_lamp_paths", "role": "practice" },
+        { "id": "lp_hld02_irrigation", "role": "challenge" }
       ]
     },
     {

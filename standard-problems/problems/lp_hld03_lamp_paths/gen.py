@@ -13,9 +13,10 @@ the other's way to lamp 1 and random pairs; a path is often flipped twice in
 a row or asked right after a flip. Subtree flips hit lamp 1 (every lamp),
 subtrees near lamp 1, subtrees of lamps just used, and random ones. Every case
 has at least one question.
-Case 7 is the largest path (N = Q = 10^5, a DFS 10^5 deep) with operations
-between far-apart lamps, so walking the wires one at a time needs billions of
-steps and must time out. Case 8 is the largest random tree, case 9 the largest
+Case 7 is the largest path with lamp 1 at one end (N = Q = 10^5, so a DFS
+from lamp 1 is 99,999 deep and a recursive one overflows the 8 MB stack) with
+operations between far-apart lamps, so walking the wires one at a time
+needs billions of steps and must time out. Case 8 is the largest random tree, case 9 the largest
 star (centre = lamp 1) and case 10 a binary tree, whose paths cross the most
 light edges. Testcases must fit the harness's 6 MiB budget, so only case 7
 has many operations.
@@ -171,7 +172,7 @@ def main() -> None:
     plans = [  # (n, q, shape, share of far-apart pairs, label at the shape's root)
         (1, 5, "path", 0.0, None), (9, 25, "random", 0.3, None), (1000, 1000, "path", 0.6, None),
         (5000, 5000, "path", 0.6, None), (5000, 5000, "broom", 0.4, None), (5000, 5000, "binary", 0.5, 1),
-        (100_000, 100_000, "path", 0.8, None), (100_000, 30_000, "random", 0.4, None),
+        (100_000, 100_000, "path", 0.8, 1), (100_000, 30_000, "random", 0.4, None),
         (100_000, 30_000, "star", 0.3, 1), (50_000, 30_000, "binary", 0.5, 1),
     ]
     for index, (n, q, shape, far, root_label) in enumerate(plans, start=1):

@@ -12,7 +12,9 @@ caterpillar and broom. Questions mix far-apart towers, u = v, one end on the
 other's way to tower 1, and random pairs. Height changes hit towers the next
 questions use; many of them copy the tallest height seen recently, so ties
 (count > 1) are common, and some set a tower to the height it already has.
-Case 7 is the largest path (N = 10^5, a DFS 10^5 deep, 60,000 operations)
+Case 7 is the largest path with tower 1 at one end (N = 10^5, so a DFS from
+tower 1 is 99,999 deep and a recursive one overflows the 8 MB stack; 60,000
+operations)
 with questions between far-apart towers: climbing one trail at a time needs
 about 3 * 10^9 steps and must time out. Case 8 is the largest random tree,
 case 9 the largest star (centre = tower 1) and case 10 a binary tree, whose
@@ -160,7 +162,7 @@ def main() -> None:
         (1, 4, "path", 0.0, 10, None), (9, 25, "random", 0.3, 4, None), (1000, 1000, "path", 0.6, 1000, None),
         (5000, 5000, "path", 0.6, 50, None), (5000, 5000, "random", 0.4, MAX_H, None),
         (5000, 5000, "binary", 0.5, 20, 1),
-        (100_000, 60_000, "path", 0.8, 300, None), (100_000, 20_000, "random", 0.4, MAX_H, None),
+        (100_000, 60_000, "path", 0.8, 300, 1), (100_000, 20_000, "random", 0.4, MAX_H, None),
         (100_000, 15_000, "star", 0.3, 30, 1), (40_000, 20_000, "binary", 0.5, 100, 1),
     ]
     for index, (n, q, shape, far, hmax, root_label) in enumerate(plans, start=1):
