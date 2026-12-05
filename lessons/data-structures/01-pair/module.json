@@ -7,7 +7,7 @@
       "slug": "operator-overloading",
       "title": "Pair & Operator Overloading",
       "summary": "เขียน ==, < และเพื่อน ๆ ให้ CP::pair โดยไม่ขัดกันเอง",
-      "minutes": 11,
+      "minutes": 12,
       "file": "operator-overloading.md",
       "problems": [
         { "id": "hp_pair01_equal", "role": "example" },

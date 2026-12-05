@@ -7,7 +7,7 @@
       "slug": "suffix-array",
       "title": "Suffix Array",
       "summary": "เรียง suffix ด้วย prefix doubling (sort ก่อน แล้วเร่งด้วย counting sort), LCP array ด้วย Kasai และทำไม h ลดได้ทีละ 1, นับ substring ที่ไม่ซ้ำด้วย Σ(len − lcp) และ LCP ของสอง suffix ใด ๆ ด้วย sparse table",
-      "minutes": 29,
+      "minutes": 30,
       "file": "suffix-array.md",
       "problems": [
         { "id": "lp_sa01_banner_pieces", "role": "example" },

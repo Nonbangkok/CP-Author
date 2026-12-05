@@ -7,7 +7,7 @@
       "slug": "number-theory",
       "title": "Number Theory Basics",
       "summary": "gcd/lcm ด้วย Euclid, หารถึง √n เพื่อเช็กจำนวนเฉพาะและแยกตัวประกอบ, นับตัวหาร, ตะแกรงของ Eratosthenes และ smallest prime factor sieve",
-      "minutes": 26,
+      "minutes": 27,
       "file": "number-theory.md",
       "problems": [
         { "id": "lp_nt01_tile_the_floor", "role": "example" },
