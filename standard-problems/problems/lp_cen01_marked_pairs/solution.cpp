@@ -10,12 +10,12 @@
 // everything seen so far (c itself is depth 0), then merged in. Histograms
 // are sized by the piece's depth, never by K, so a level costs O(piece) and
 // a whole run O(N log N). c is then removed and its neighbours start the
-// next pieces. No recursion anywhere, so a 2*10^5 path is fine. Plain arrays
+// next pieces. No recursion anywhere, so a 10^5 path is fine. Plain arrays
 // because the judge compiles without -O2.
 #include <bits/stdc++.h>
 using namespace std;
 
-const int MAXN = 200005;
+const int MAXN = 100005;
 int n, k;
 int adjStart[MAXN + 1], adjList[2 * MAXN], par_[MAXN], order_[MAXN], sz_[MAXN],
     dep_[MAXN], stk[MAXN];

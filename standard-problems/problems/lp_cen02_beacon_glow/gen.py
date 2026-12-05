@@ -9,17 +9,22 @@ The tree is built in a shape, every label (post 1 included) is shuffled, and
 the input lists for each post i >= 2 the neighbour p_i on its way to post 1,
 so p_i may be larger than i. Shapes: path (bamboo), star, random, binary,
 caterpillar and broom.
-Operations: about 40% light a beacon (half of them on a post that is already
-lit, which replaces its power), 15% switch one off (some on a post that is
-already off, a no-op), 45% questions. Powers are mostly on the scale of the
+Operations: about 40% light a beacon (in cases 1-7 half of them on a post
+that is already lit, which replaces its power, and 15% switch one off, some on
+a post that is already off, a no-op; in cases 8-10 a fifth replace and only 2%
+switch off, so about 10^4 beacons are lit at once), the rest are questions. Powers are mostly on the scale of the
 tree's distances, with some power-1 beacons (they reach only their own post)
 and a few of 10^9 (they reach everything, so the keys must be clamped and the
 brightness passes int). Questions often hit posts next to recent beacons.
-Case 7 is the largest path (N = 10^5, a DFS 10^5 deep, 60,000 operations):
-a BFS per question needs about 2.7 * 10^9 steps and must time out. Case 8 is
-the largest random tree, case 9 the largest star (centre = post 1) and case
-10 a broom. Testcases must fit the harness's 6 MiB budget, so only case 7
-has many operations and cases 8-10 have 35,000.
+Case 7 is the largest path with post 1 at one end (N = 10^5, 99,999 deep from
+post 1, so a recursive DFS from post 1 overflows the 8 MB stack; 60,000
+operations): a BFS per question needs about 2.7 * 10^9 steps and must time
+out. Case 8 is the largest random tree, case 9 the largest star (centre =
+post 1) and case 10 a broom with post 1 at the end of its handle (50,000 deep).
+In cases 7-10 the questions add up to about 10^8 lit beacons, so looping over
+the lit beacons with an O(1) distance per beacon times out too. Testcases must
+fit the harness's 6 MiB budget, so only case 7 has 60,000 operations and cases
+8-10 have 35,000.
 """
 
 import random
@@ -82,7 +87,7 @@ def make_tree(rng: random.Random, n: int, shape: str, root_label):
     return p, adj
 
 
-def make_ops(rng: random.Random, n: int, q: int, adj, scale: int, huge: float):
+def make_ops(rng: random.Random, n: int, q: int, adj, scale: int, huge: float, off: float, again: float):
     power = [0] * (n + 1)
     lit = []                                   # posts that were lit at some point
     recent = 1
@@ -92,7 +97,7 @@ def make_ops(rng: random.Random, n: int, q: int, adj, scale: int, huge: float):
         if j == q - 1 and not any(o[0] == 3 for o in ops):
             t = 1.0
         if t < 0.40:                           # light, or replace a lit beacon's power
-            if lit and rng.random() < 0.5:
+            if lit and rng.random() < again:
                 u = rng.choice(lit)
             else:
                 u = rng.randint(1, n)
@@ -107,7 +112,7 @@ def make_ops(rng: random.Random, n: int, q: int, adj, scale: int, huge: float):
             power[u] = p
             recent = u
             ops.append((1, u, p))
-        elif t < 0.55:                         # switch off (no-op if it is off)
+        elif t < 0.40 + off:                   # switch off (no-op if it is off)
             u = rng.choice(lit) if lit and rng.random() < 0.8 else rng.randint(1, n)
             power[u] = 0
             ops.append((2, u))
@@ -148,22 +153,23 @@ def check(n: int, q: int, p, ops) -> None:
 
 def main() -> None:
     out = Path(sys.argv[1])
-    plans = [  # (n, q, shape, power scale, share of 10^9 powers, label at the shape's root)
-        (8, 14, "random", 4, 0.0, None),
-        (1000, 1000, "path", 300, 0.01, None),
-        (1000, 1000, "random", 12, 0.01, None),
-        (5000, 5000, "binary", 14, 0.005, 1),
-        (5000, 5000, "caterpillar", 60, 0.005, None),
-        (5000, 5000, "star", 3, 0.002, 1),
-        (100_000, 60_000, "path", 30_000, 0.001, None),
-        (100_000, 35_000, "random", 25, 0.001, None),
-        (100_000, 35_000, "star", 3, 0.001, 1),
-        (100_000, 35_000, "broom", 20_000, 0.001, None),
+    plans = [  # (n, q, shape, power scale, share of 10^9 powers, share of offs,
+               #  share of lights on an already lit post, label at the shape's root)
+        (8, 14, "random", 4, 0.0, 0.15, 0.5, None),
+        (1000, 1000, "path", 300, 0.01, 0.15, 0.5, None),
+        (1000, 1000, "random", 12, 0.01, 0.15, 0.5, None),
+        (5000, 5000, "binary", 14, 0.005, 0.15, 0.5, 1),
+        (5000, 5000, "caterpillar", 60, 0.005, 0.15, 0.5, None),
+        (5000, 5000, "star", 3, 0.002, 0.15, 0.5, 1),
+        (100_000, 60_000, "path", 30_000, 0.001, 0.15, 0.5, 1),
+        (100_000, 35_000, "random", 25, 0.001, 0.02, 0.2, None),
+        (100_000, 35_000, "star", 3, 0.001, 0.02, 0.2, 1),
+        (100_000, 35_000, "broom", 20_000, 0.001, 0.02, 0.2, 1),
     ]
-    for index, (n, q, shape, scale, huge, root_label) in enumerate(plans, start=1):
+    for index, (n, q, shape, scale, huge, off, again, root_label) in enumerate(plans, start=1):
         rng = random.Random(20261206 + index)
         p, adj = make_tree(rng, n, shape, root_label)
-        ops = make_ops(rng, n, q, adj, scale, huge)
+        ops = make_ops(rng, n, q, adj, scale, huge, off, again)
         check(n, q, p, ops)
         lines = [f"{n} {q}", " ".join(map(str, p[2:]))]
         lines += [" ".join(map(str, o)) for o in ops]

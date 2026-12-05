@@ -11,9 +11,10 @@ so p_i may be larger than i. Shapes: path (bamboo), star, random, binary,
 caterpillar and broom. Marks are a share of random posts, plus in some cases
 a few posts on the first third of the longest path, so the forest left after
 deleting the marked posts has a long clean piece too.
-Case 3 has no marked post (answer 0). Case 7 is the largest path
-(N = 10^5, K = 40,000, five marks in its first third, so some pairs at
-distance K are clean and some are not): a DFS 10^5 deep, a BFS from
+Case 3 has no marked post (answer 0). Case 7 is the largest path with post
+1 at one end, so it is 99,999 deep from post 1 (N = 10^5, K = 40,000, five
+marks in its first third, so some pairs at distance K are clean and some are
+not): a recursive DFS from post 1 overflows the 8 MB stack, a BFS from
 every post needs about 10^10 steps and must time out, and a counter array
 cleared up to K at every centroid costs about 4 * 10^9. Case 8 is the
 largest random tree with a small K, case 9 the largest star (centre = post
@@ -141,7 +142,7 @@ def main() -> None:
         (5000, 9, "binary", 0.05, 0, 1),
         (5000, 40, "caterpillar", 0.1, 2, None),
         (5000, 2500, "broom", 0.002, 2, None),
-        (100_000, 40_000, "path", 0.0, 5, None),
+        (100_000, 40_000, "path", 0.0, 5, 1),
         (100_000, 15, "random", 0.02, 3, None),
         (100_000, 2, "star", 0.5, 0, 1),
         (100_000, 120, "caterpillar", 1.0, 0, None),
