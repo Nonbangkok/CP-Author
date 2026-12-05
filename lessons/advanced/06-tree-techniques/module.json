@@ -14,6 +14,17 @@
         { "id": "lp_eul02_toll_sums", "role": "practice" },
         { "id": "lp_eul03_parcel_hub", "role": "challenge" }
       ]
+    },
+    {
+      "slug": "small-to-large",
+      "title": "Small-to-Large Merging",
+      "summary": "รวม set/map จากลูกขึ้นไปหาพ่อโดยเทก้อนที่มีจุดน้อยกว่าใส่ก้อนที่ใหญ่กว่า สลับด้วย swap แทนการลอก ทุกจุดโดนเทไม่เกิน log N ครั้ง ได้ O(N log² N) และเดิน order จากท้ายแทน recursion",
+      "minutes": 20,
+      "file": "small-to-large.md",
+      "problems": [
+        { "id": "lp_sml01_repeat_colours", "role": "example" },
+        { "id": "lp_sml02_matching_keys", "role": "challenge" }
+      ]
     }
   ]
 }
