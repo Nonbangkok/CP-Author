@@ -112,7 +112,7 @@
       "slug": "digit-dp",
       "title": "Digit DP",
       "summary": "นับจำนวนในช่วงยาวถึง 10^18 หรือร้อยหลักด้วย f(R) − f(L − 1) เดินทีละหลักพร้อม tight flag กับ started flag, memo เฉพาะ state ที่ไม่ tight และพกผลรวมไปพร้อมจำนวน",
-      "minutes": 24,
+      "minutes": 25,
       "file": "digit-dp.md",
       "problems": [
         {
