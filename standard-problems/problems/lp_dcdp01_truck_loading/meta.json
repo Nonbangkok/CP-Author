@@ -1,0 +1,18 @@
+{
+  "id": "lp_dcdp01_truck_loading",
+  "title": "Truck Loading",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming", "Divide and Conquer"],
+  "difficulty": 2200,
+  "collection": "Learn — Advanced",
+  "lesson": "dp-optimizations",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 200$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 2{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกจุดเริ่มของรถคันสุดท้ายไม่ทัน)" }
+  ],
+  "pdf_probe": "รถบรรทุก"
+}

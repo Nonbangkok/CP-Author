@@ -1,0 +1,18 @@
+{
+  "id": "lp_flow03_festival_booths",
+  "title": "Festival Booths",
+  "author": "Nonbangkok",
+  "categories": ["Graph"],
+  "difficulty": 2300,
+  "collection": "Learn — Advanced",
+  "lesson": "max-flow",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$B, T \\leq 15$" },
+    { "cases": 3, "percent": 30, "note": "$B \\leq 20$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกชุดของบูธไม่ทัน)" }
+  ],
+  "pdf_probe": "บูธบังคับ"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "dp-optimization",
+  "title": "DP Optimization",
+  "summary": "เร่ง DP ที่ state ถูกแล้วแต่ transition ช้า: convex hull trick กับ Li Chao tree เมื่อ transition เป็นการหาค่าต่ำสุดของเส้นตรง, divide and conquer DP เมื่อจุดแบ่งที่ดีที่สุดไม่ถอยหลัง และ Knuth ที่ทำ interval DP จาก O(N³) เหลือ O(N²)",
+  "lessons": [
+    {
+      "slug": "convex-hull-trick",
+      "title": "Convex Hull Trick",
+      "summary": "จัด transition ให้เป็นการหาค่าต่ำสุดของเส้นตรงที่จุดเดียว เก็บแค่ซองล่าง: monotone deque เมื่อความชันและจุดถามเรียง (ทิ้งเส้นด้วยการคูณไขว้ใน __int128 ไม่หาร) และ Li Chao tree เมื่อไม่มีอะไรเรียงหรือเส้นใช้ได้แค่บางช่วง",
+      "minutes": 28,
+      "file": "convex-hull-trick.md",
+      "problems": [
+        { "id": "lp_cht01_even_batches", "role": "example" },
+        { "id": "lp_cht02_taxi_fares", "role": "practice" },
+        { "id": "lp_cht03_monster_gauntlet", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "dp-optimizations",
+      "title": "Divide & Conquer DP and Knuth",
+      "summary": "เมื่อจุดแบ่งที่ดีที่สุดไม่ถอยหลัง: คิดแถวกลางแล้วแบ่งช่วงของจุดแบ่งให้สองซีก ได้ O(KN log N) และกรอบของ Knuth ที่ทำ interval DP เหลือ O(N²) เช็กด้วย quadrangle inequality และ brute force ก่อนเชื่อ",
+      "minutes": 28,
+      "file": "dp-optimizations.md",
+      "problems": [
+        { "id": "lp_dcdp01_truck_loading", "role": "example" },
+        { "id": "lp_dcdp02_sewing_strips", "role": "challenge" }
+      ]
+    }
+  ]
+}

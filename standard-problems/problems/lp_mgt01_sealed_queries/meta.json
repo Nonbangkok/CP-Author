@@ -1,0 +1,18 @@
+{
+  "id": "lp_mgt01_sealed_queries",
+  "title": "Sealed Queries",
+  "author": "Nonbangkok",
+  "categories": ["Data Structures"],
+  "difficulty": 2000,
+  "collection": "Learn — Advanced",
+  "lesson": "merge-sort-tree",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ดูทุกชิ้นในช่วงไม่ทัน)" }
+  ],
+  "pdf_probe": "ซองปิดผนึก"
+}
