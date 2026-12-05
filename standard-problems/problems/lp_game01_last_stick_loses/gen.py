@@ -13,7 +13,7 @@ Cases 4 and 5 use the sets that make plain recursion slowest at n = 20
 (every amount from 1 to 18, or most of 1 to 14). Case 7 is the first full-size case: plain
 recursion is exponential in n and must time out there.
 Only cases 7 and 8 carry 10^5 queries; cases 9 and 10 still need the table up
-to 5 * 10^5 but ask fewer queries, to stay inside the 6 MiB budget.
+to 10^6 but ask fewer queries, to stay inside the 6 MiB budget.
 """
 
 import random

@@ -8,8 +8,8 @@ cases 1-3 N, M <= 300; cases 4-6 N, M <= 3,000; cases 7-10 N, M <= 2 * 10^5.
 "Clustered" graphs plant the districts: the intersections are cut into groups
 in a hidden order, every group of two or more gets a cycle through all its
 members plus extra roads inside it, and roads between groups only point
-forward in that order, so the groups are exactly the districts. Every graph
-also has repeated roads and roads from an intersection to itself, which must
+forward in that order, so the groups are exactly the districts. Every subtask
+has repeated roads and roads from an intersection to itself, which must
 not make a district look like it has a way out. Case 7 (the first of the last
 subtask) is one cycle through all 200,000 intersections: the O(N (N + M))
 slow.cpp must time out there and a recursive DFS would be 200,000 calls deep.

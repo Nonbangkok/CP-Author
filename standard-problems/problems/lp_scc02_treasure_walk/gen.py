@@ -9,7 +9,7 @@ cases 1-3 N, M <= 300; cases 4-6 N, M <= 3,000; cases 7-10 N, M <= 10^5.
 members, roads between groups only point forward in a hidden order, about 30%
 of the groups have no way out) and put exits on few spots, so many starts can
 reach a rich group with no exit behind it and a poorer one with an exit: the
-answer must follow the exit, not the treasure. Every graph has repeated trails
+answer must follow the exit, not the treasure. Every subtask has repeated trails
 and trails from a spot to itself. Case 7 (the first of the last subtask) is
 one cycle through all 10^5 spots with one exit and a total above 2^31, so the
 O(N (N + M)) slow.cpp must time out there, a recursive DFS would be 10^5 calls

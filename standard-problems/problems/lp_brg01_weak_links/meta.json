@@ -11,7 +11,7 @@
   "has_tle_subtask": true,
   "subtasks": [
     { "cases": 3, "percent": 30, "note": "$N, M \\leq 300$" },
-    { "cases": 3, "percent": 30, "note": "$N, M \\leq 3{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 2{,}000$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองตัดสายทีละเส้นและปิดเครื่องทีละเครื่องไม่ทัน)" }
   ],
   "pdf_probe": "สายเปราะ"

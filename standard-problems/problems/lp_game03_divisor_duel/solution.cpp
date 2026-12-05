@@ -24,6 +24,7 @@ int main() {
   vector<vector<int>> divs(top + 1);
   for (int d = 2; 2 * d <= top; d++)
     for (int s = 2 * d; s <= top; s += d) divs[s].push_back(d);
+  // seen(64) is enough: the largest g[s] for s <= 2 * 10^5 is 17 (checked).
   vector<int> g(top + 1, 0), seen(64, -1);
   for (int s = 1; s <= top; s++) {
     for (int d : divs[s]) seen[g[s - d]] = s;

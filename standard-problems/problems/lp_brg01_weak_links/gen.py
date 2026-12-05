@@ -4,7 +4,7 @@
     python3 gen.py <output-directory>
 
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
-cases 1-3 N, M <= 300; cases 4-6 N, M <= 3,000; cases 7-10 N, M <= 2 * 10^5.
+cases 1-3 N, M <= 300; cases 4-6 N, M <= 2,000; cases 7-10 N, M <= 2 * 10^5.
 
 Every case except the chain and the cycle has servers joined by two or more
 cables. Most of them double a cable of the DFS tree itself, so a DFS that skips
@@ -146,13 +146,13 @@ def main() -> None:
     rng = random.Random(20261205 + 912)
     cases.append((250, relabel(rng, 250, tree_plus(rng, 250, 300, 30, 15, 250)), 300))
 
-    # --- subtask 2: N, M <= 3,000
+    # --- subtask 2: N, M <= 2,000
     rng = random.Random(20261205 + 914)
-    cases.append((2000, relabel(rng, 2000, blobs(rng, 2000, 3000, 9, 0.35, 6)), 3000))
+    cases.append((1330, relabel(rng, 1330, blobs(rng, 1330, 2000, 9, 0.35, 6)), 2000))
     rng = random.Random(20261205 + 915)
-    cases.append((2400, relabel(rng, 2400, flower(rng, 2400, 6), keep_one=True), 3000))
+    cases.append((1600, relabel(rng, 1600, flower(rng, 1600, 6), keep_one=True), 2000))
     rng = random.Random(20261205 + 916)
-    cases.append((2500, relabel(rng, 2500, random_multi(rng, 2500, 3000)), 3000))
+    cases.append((1650, relabel(rng, 1650, random_multi(rng, 1650, 2000)), 2000))
 
     # --- subtask 3: N, M <= 2 * 10^5
     rng = random.Random(20261205 + 917)

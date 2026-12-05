@@ -4,7 +4,7 @@
 // For every server, rebuild the DSU over the other servers without any of its
 // cables; it is critical when the other servers form more parts than before
 // (the server's own part is one of them unless it was alone).
-// O((N + M) * (N + M)): fine for N, M <= 3,000, times out at 2 * 10^5.
+// O((N + M) * (N + M)): fine for N, M <= 2,000, times out at 2 * 10^5.
 #include <bits/stdc++.h>
 using namespace std;
 
