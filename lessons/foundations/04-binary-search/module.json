@@ -26,6 +26,17 @@
         { "id": "lp_bsx02_split_work", "role": "practice" },
         { "id": "lp_bsx03_kth_root", "role": "challenge" }
       ]
+    },
+    {
+      "slug": "ternary-search",
+      "title": "Ternary Search & Real-Valued Binary Search",
+      "summary": "หาจุดต่ำสุดของฟังก์ชัน convex ด้วย ternary search หรือ binary search บนความชัน ค้นบนจำนวนจริงแบบวนรอบตายตัว และพิมพ์ทศนิยมให้ถูก",
+      "minutes": 27,
+      "file": "ternary-search.md",
+      "problems": [
+        { "id": "lp_ter01_convoy_spread", "role": "example" },
+        { "id": "lp_ter02_rain_level", "role": "practice" }
+      ]
     }
   ]
 }
