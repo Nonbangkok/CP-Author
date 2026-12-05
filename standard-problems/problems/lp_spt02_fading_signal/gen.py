@@ -13,7 +13,9 @@ start l, the distinct values of gcd(a_l .. a_r) with the first r reaching each
 gap, below the last value (answer -1), or at least a_l (answer l). Arrays:
 "dips" (products of 2^8 3^4 5^2 7 11 13 where each prime's exponent drops at
 its own rare rate, so the gcd fades in many small steps over long stretches;
-in "dips-slow" 7 and 11 never drop, so every k < 77 runs to the end, -1),
+in "dips-slow" 7 and 11 never drop before the last station, which is a multiple
+of 7 but not of 11, so k < 7 runs to the end (-1) and 7 <= k < 77 answers
+exactly N, often from far away),
 blocks sharing a big factor, plain random values (the gcd falls to 1 fast),
 all equal values, sprinkled 1s, N = 1, values and k at 10^9.
 Case 7 (the largest) is "dips" with N = Q = 10^5 and most answers far away
@@ -105,6 +107,7 @@ def make(seed: int, kind: str, n: int, q: int, mix: dict[str, float]) -> tuple[l
     rng = random.Random(seed)
     if kind == "dips-slow":
         a = dips(rng, n, [0.0004, 0.0007, 0.0002, 0.0, 0.0, 0.0001])     # 7 * 11 divides every value
+        a[-1] = 7 * 2 ** rng.randint(0, 8)                               # ... but the last: 7 <= k < 77 answers N
     elif kind == "dips":
         a = dips(rng, n, [0.01, 0.03, 0.005, 0.002, 0.008, 0.004])
     elif kind == "blocks":
