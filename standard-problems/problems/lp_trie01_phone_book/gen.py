@@ -12,8 +12,11 @@ second number still counts the names met before falling off), chains where
 every name is a prefix of the next (second number large), and a path 60,000
 letters deep. Case 7 (the largest) has 10^5 short names and 10^5 queries over
 four letters: the compare-with-everyone slow.cpp needs about 5 * 10^9
-comparisons there and must time out. Testcases must fit the harness's 6 MiB
-budget, so only case 7 is full size.
+comparisons there and must time out. Case 10 is the wide one: 85,000
+random 9-10 letter names build about 5.6 * 10^5 trie nodes, so a node pool
+sized by the number of operations (2 * 10^5) instead of the total length
+overflows there. Testcases must fit the harness's 6 MiB budget, so only
+cases 7 and 10 are large.
 """
 
 import random
@@ -22,6 +25,7 @@ from pathlib import Path
 
 MAX_Q = 200_000
 MAX_TOTAL = 1_000_000
+AZ = "abcdefghijklmnopqrstuvwxyz"
 
 Op = tuple[str, str]
 
@@ -209,6 +213,27 @@ def churn(seed: int) -> Book:
     return b
 
 
+def wide(seed: int) -> Book:
+    """Case 10: 85,000 random a-z names of 9-10 letters (about 5.6 * 10^5
+    trie nodes), then deletions, short queries and queries that fall off. A
+    node pool sized by the number of operations (2 * 10^5) overflows here."""
+    rng = random.Random(seed)
+    b = Book(rng)
+    for _ in range(85_000):
+        b.add(word(rng, AZ, 9, 10))
+    names = list(b.stored)
+    for _ in range(20_000):
+        r = rng.random()
+        if r < 0.1:
+            b.remove_random()
+        elif r < 0.7:
+            s = rng.choice(names)
+            b.ask(s[: rng.randint(1, 3)])
+        else:
+            b.ask(rng.choice(names) + word(rng, AZ, 1, 2))  # falls off or meets the name
+    return b
+
+
 def validate(b: Book, max_q: int, max_total: int) -> None:
     assert 1 <= len(b.ops) <= max_q <= MAX_Q
     assert b.total <= max_total <= MAX_TOTAL
@@ -241,7 +266,7 @@ def main() -> None:
     cases.append((big_short(20261205 + 7), MAX_Q, MAX_TOTAL))     # slow.cpp must TLE here
     cases.append((deep(20261205 + 8), MAX_Q, MAX_TOTAL))
     cases.append((churn(20261205 + 9), MAX_Q, MAX_TOTAL))
-    cases.append((mixed(20261205 + 10, 30_000, "abcdefghijklmnopqrstuvwxyz", 10, 30, 0.5, 0.1), MAX_Q, MAX_TOTAL))
+    cases.append((wide(20261205 + 10), MAX_Q, MAX_TOTAL))                  # pool sized by Q overflows
 
     assert len(cases) == 10
     for index, (b, max_q, max_total) in enumerate(cases, start=1):

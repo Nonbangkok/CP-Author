@@ -12,8 +12,11 @@ stored word (stop at the word's end even if a longer word continues another
 way), queries that are prefixes of many words, a single stored word, and a
 path 40,000 letters deep. Case 7 (the largest) has 10^5 short words and 10^5
 queries over four letters: the compare-with-every-word slow.cpp needs about
-10^10 comparisons there and must time out. Testcases must fit the harness's
-6 MiB budget, so only case 7 is full size.
+10^10 comparisons there and must time out. Case 10 is the wide one: 85,000
+random 9-10 letter words build about 5.6 * 10^5 trie nodes, so a node pool
+sized by the number of words or queries instead of the total length
+overflows there. Testcases must fit the harness's 6 MiB budget, so only
+cases 7 and 10 are large.
 """
 
 import random
@@ -107,6 +110,25 @@ def deep(seed: int) -> tuple[list[str], list[str]]:
     return words, queries
 
 
+def wide(seed: int) -> tuple[list[str], list[str]]:
+    """Case 10: 85,000 random a-z words of 9-10 letters (about 5.6 * 10^5 trie
+    nodes) and 25,000 short or overlong queries. A node pool sized by N + Q
+    or by 2 * 10^5 overflows here."""
+    rng = random.Random(seed)
+    words = [word(rng, AZ, 9, 10) for _ in range(85_000)]
+    queries = []
+    for _ in range(25_000):
+        r = rng.random()
+        w = rng.choice(words)
+        if r < 0.5:
+            queries.append(w[: rng.randint(1, 4)])
+        elif r < 0.8:
+            queries.append(w + word(rng, AZ, 1, 2))
+        else:
+            queries.append(word(rng, AZ, 1, 6))
+    return words, queries
+
+
 def validate(words: list[str], queries: list[str], cap_nq: int, cap_total: int) -> None:
     assert 1 <= len(words) <= cap_nq and 1 <= len(queries) <= cap_nq
     total = sum(map(len, words)) + sum(map(len, queries))
@@ -133,7 +155,7 @@ def main() -> None:
     cases.append((big_short(20261205 + 27), 1_000_000, MAX_TOTAL))   # slow.cpp must TLE here
     cases.append((deep(20261205 + 28), 1_000_000, MAX_TOTAL))
     cases.append((rand_case(20261205 + 29, 30_000, 30_000, "abcdefgh", 2, 8, dup=0.3), 1_000_000, MAX_TOTAL))
-    cases.append((rand_case(20261205 + 30, 10_000, 20_000, AZ, 15, 40), 1_000_000, MAX_TOTAL))
+    cases.append((wide(20261205 + 30), 1_000_000, MAX_TOTAL))                 # pool sized by count overflows
 
     assert len(cases) == 10
     for index, ((words, queries), cap_nq, cap_total) in enumerate(cases, start=1):
