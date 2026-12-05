@@ -25,6 +25,18 @@
         { "id": "lp_brg01_weak_links", "role": "example" },
         { "id": "lp_brg02_bridge_tolls", "role": "challenge" }
       ]
+    },
+    {
+      "slug": "max-flow",
+      "title": "Max Flow & Bipartite Matching",
+      "summary": "ส่งของจาก s ไป t ให้ได้มากสุด: residual graph กับเส้นย้อน, ทำไมหาทางจนหมดแล้วได้คำตอบ (max-flow = min-cut), Dinic ด้วย BFS แบ่งชั้นกับ DFS ที่มีตัวชี้, min cut เป็นการเลือกฝั่ง และ matching เป็น flow ที่ทุกเส้นจุ 1",
+      "minutes": 30,
+      "file": "max-flow.md",
+      "problems": [
+        { "id": "lp_flow01_water_network", "role": "example" },
+        { "id": "lp_flow02_mentor_match", "role": "practice" },
+        { "id": "lp_flow03_festival_booths", "role": "challenge" }
+      ]
     }
   ]
 }

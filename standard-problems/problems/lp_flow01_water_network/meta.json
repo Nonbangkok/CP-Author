@@ -1,0 +1,18 @@
+{
+  "id": "lp_flow01_water_network",
+  "title": "Water Network",
+  "author": "Nonbangkok",
+  "categories": ["Graph"],
+  "difficulty": 2000,
+  "collection": "Learn — Advanced",
+  "lesson": "max-flow",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": false,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 50$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 200$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
+  ],
+  "pdf_probe": "จุดเชื่อมท่อ"
+}
