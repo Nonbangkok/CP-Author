@@ -1,0 +1,19 @@
+{
+  "slug": "dp-optimization",
+  "title": "DP Optimization",
+  "summary": "เร่ง DP ที่ state ถูกแล้วแต่ transition ช้า ด้วยการมองหาโครงสร้างใน transition เช่นเส้นตรง",
+  "lessons": [
+    {
+      "slug": "convex-hull-trick",
+      "title": "Convex Hull Trick",
+      "summary": "จัด transition ให้เป็นการหาค่าต่ำสุดของเส้นตรงที่จุดเดียว เก็บแค่ซองล่าง: monotone deque เมื่อความชันและจุดถามเรียง (ทิ้งเส้นด้วยการคูณไขว้ใน __int128 ไม่หาร) และ Li Chao tree เมื่อไม่มีอะไรเรียงหรือเส้นใช้ได้แค่บางช่วง",
+      "minutes": 28,
+      "file": "convex-hull-trick.md",
+      "problems": [
+        { "id": "lp_cht01_even_batches", "role": "example" },
+        { "id": "lp_cht02_taxi_fares", "role": "practice" },
+        { "id": "lp_cht03_monster_gauntlet", "role": "challenge" }
+      ]
+    }
+  ]
+}
