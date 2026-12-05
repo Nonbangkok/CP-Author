@@ -7,14 +7,19 @@ Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 L, R <= 50 and P <= 500; cases 4-6 L, R <= 200 and P <= 10^4;
 cases 7-10 L, R <= 500 and P <= 10^5.
 
-Every case lists some allowed pairs more than once and has students no mentor
-may take. Cases 3 and 9 have very few departments, so the one-per-department
-rule binds hard and a plain b-matching (capacities only) overcounts; case 3
-puts every student in one department, which turns it into a plain matching.
-Cases 5 and 8 give every student a department of their own, so only the
-capacities matter. Cases 6 and 10 are "ladders": student j may go to mentor j
-or j + 1 (plus a little noise), so an augmenting path has to shift a long run
-of students along the ladder.
+Every case lists some allowed pairs more than once; the block cases also
+have students no mentor may take. Mentors and students fall into unbalanced
+blocks, so the answer stays below R. Distinct pairs: case 7 has 44,690
+of its 10^5 (big blocks); cases 8 and 9 are mostly repeats (about 6,800 and
+6,400 distinct). Cases 3, 7 and 9 have very few departments, so the
+one-per-department rule binds hard and a plain b-matching (capacities only)
+overcounts (also case 4); case 3 puts every student in one department, which
+turns it into a plain matching. Cases 5 and 8 give every student a
+department of their own, so only the capacities matter. Cases 6 and 10 are
+paths built so that a DFS taking mentors and departments in order pairs
+mentor j with student j + 1 in the first phase, leaving mentor n and student
+1 free; the one augmenting path left runs back along the whole path (measured: about 800 and 2,000
+levels deep in the flow network).
 """
 
 import random
@@ -59,32 +64,30 @@ def blocks(rng: random.Random, L: int, R: int, G: int, P: int, nb: int, cmax: in
     return (L, R, G, c, dept, pairs)
 
 
-def ladder(rng: random.Random, L: int, R: int, G: int, P: int) -> Case:
-    """Student j may go to mentor j or j + 1 (labels shuffled), mentors take one or
-    two students; the rest of P is short-range noise and repeats."""
-    mperm = list(range(1, L + 1))
-    rng.shuffle(mperm)
+def ladder(rng: random.Random, n: int, repeats: int) -> Case:
+    """A path: mentor j may take student j or student j + 1 (mentor numbers follow
+    the path, student numbers are shuffled), every mentor takes one student and
+    every student has a department of its own, numbered DOWN the path. A DFS that
+    tries mentors in order and a mentor's departments in order pairs mentor j
+    with student j + 1 first, so mentor n and student 1 are left over and the
+    only augmenting path runs back along the whole path (about 3n points in the
+    flow network). One extra student nobody may take; `repeats` repeated pairs."""
+    R = n + 1
     sperm = list(range(1, R + 1))
     rng.shuffle(sperm)
-    c = [1] * L
-    for i in rng.sample(range(L), L // 10):
-        c[i] = 2
-    dept = [rng.randint(1, G) for _ in range(R)]
+    dept = [0] * R
+    for j in range(1, n + 1):
+        dept[sperm[j - 1] - 1] = n - j + 1                   # student j of the path
+    dept[sperm[n] - 1] = R                                   # the lonely student
     pairs: list[tuple[int, int]] = []
-    for j in range(R - 1):                                      # last student: nobody
-        a = j % L
-        pairs.append((mperm[a], sperm[j]))
-        if a + 1 < L:
-            pairs.append((mperm[a + 1], sperm[j]))
-    while len(pairs) < P:
-        if rng.random() < 0.3:
-            pairs.append(rng.choice(pairs))
-            continue
-        j = rng.randrange(R - 1)
-        a = min(L - 1, max(0, j % L + rng.randint(-3, 3)))
-        pairs.append((mperm[a], sperm[j]))
+    for j in range(1, n + 1):
+        pairs.append((j, sperm[j - 1]))
+        if j < n:
+            pairs.append((j, sperm[j]))
+    for _ in range(repeats):
+        pairs.append(rng.choice(pairs[: 2 * n - 1]))
     rng.shuffle(pairs)
-    return (L, R, G, c, dept, pairs)
+    return (n, R, R, [1] * n, dept, pairs)
 
 
 def validate(case: Case, cap_lr: int, cap_p: int) -> None:
@@ -117,11 +120,11 @@ def main() -> None:
     case = (case[0], case[1], case[2], case[3], list(range(1, 201)), case[5])
     cases.append((case, 200, 10_000))
     rng = random.Random(20261205 + 606)
-    cases.append((ladder(rng, 180, 200, 40, 2000), 200, 10_000))
+    cases.append((ladder(rng, 199, 300), 200, 10_000))
 
     # --- subtask 3: L, R <= 500, P <= 10^5
-    rng = random.Random(20261205 + 607)
-    cases.append((blocks(rng, 150, 500, 5, MAX_P, 12, 6, 0.005), MAX_LR, MAX_P))
+    rng = random.Random(20261213)
+    cases.append((blocks(rng, 220, 500, 2, MAX_P, 2, 4, 0.003, 0.0), MAX_LR, MAX_P))
     rng = random.Random(20261205 + 608)
     case = blocks(rng, 160, 500, 500, MAX_P, 12, 5, 0.005)
     perm = list(range(1, 501))
@@ -131,7 +134,7 @@ def main() -> None:
     rng = random.Random(20261205 + 609)
     cases.append((blocks(rng, 140, 500, 3, MAX_P, 10, 10, 0.005), MAX_LR, MAX_P))
     rng = random.Random(20261205 + 610)
-    cases.append((ladder(rng, 480, 500, 60, 60_000), MAX_LR, MAX_P))
+    cases.append((ladder(rng, 499, 3000), MAX_LR, MAX_P))
 
     assert len(cases) == 10
     for index, (case, cap_lr, cap_p) in enumerate(cases, start=1):

@@ -6,14 +6,15 @@
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 N <= 50; cases 4-6 N <= 200; cases 7-10 N <= 500, M <= 5,000.
 
-Every case except the chain (case 8) has parallel pipes (the same u -> v
-twice or more) and pipes that run INTO a pump's junction or OUT of a house's
-junction, so water may pass through them like any other junction. Junction
-limits w are drawn so that in most cases some junction, some pump and some
-house are each the bottleneck somewhere. Cases 3, 5, 7 and 9 use capacities
+Every case has parallel pipes (the same u -> v twice or more), and cases 1-5,
+7 and 9 have pipes that run INTO a pump's junction or OUT of a house's
+junction, so water may pass through them like any other junction. In case 2
+every house's junction limit is a quarter of its demand, so the water ending
+at a house is squeezed by that junction's own w (a house wired to the "in"
+half of a split junction gets too much there). Cases 3, 5, 7 and 9 use capacities
 near 10^9 so the answer passes 2^31 and needs 64-bit. Case 1 has a house no
 pump can reach. Case 8 is a chain through all 500 junctions with a few short
-detours, so Dinic's level graph is about 1,000 points deep. Case 10 plants
+detours, so Dinic's level graph gets over 600 levels deep. Case 10 plants
 many unit-capacity cross pipes between two fat parallel routes, the shape on
 which Ford-Fulkerson with an unlucky DFS order augments by one unit at a time.
 """
@@ -136,8 +137,11 @@ def main() -> None:
     houses = houses + [(lonely, 7)]
     cases.append(((n, w, pumps, houses, pipes), 50))
     rng = random.Random(20261205 + 502)
-    cases.append((layered(rng, 50, 400, 6, 5, 6, lambda: rng.randint(1, 100),
-                          lambda: rng.randint(40, 300), 0.1), 50))
+    n, w, pumps, houses, pipes = layered(rng, 50, 400, 6, 5, 6, lambda: rng.randint(1, 100),
+                                         lambda: rng.randint(40, 300), 0.1)
+    for y, d in houses:                        # a tight junction right at each house:
+        w[y - 1] = max(1, d // 4)               # its own water must squeeze through w
+    cases.append(((n, w, pumps, houses, pipes), 50))
     rng = random.Random(20261205 + 503)
     cases.append((layered(rng, 50, 600, 5, 6, 6, lambda: rng.randint(MAX_C // 3, MAX_C),
                           lambda: rng.randint(MAX_C // 2, MAX_C), 0.1), 50))

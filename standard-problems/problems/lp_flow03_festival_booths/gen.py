@@ -11,7 +11,8 @@ Each booth needs tools from a window of nearby tool numbers, so neighbouring
 booths share tools; tool costs are heavy-tailed (a few tools cost far more)
 and profits are drawn near the share of tool costs a booth would carry. The
 seeds are picked so that in every case except case 9 neither "run every
-booth" nor "run only the mandatory ones" is optimal (in case 9 it is close).
+booth" nor "run only the mandatory ones" is optimal (in case 9 running every
+booth is exactly optimal).
 Tools come in small families whose rules point both ways (cycles: tools that
 must be bought together), plus a few rules from a tool to a tool with a
 higher number; some rules are listed twice and some booths need no tool.
@@ -20,7 +21,7 @@ negative answer because of their mandatory booths; cases 5, 7 and 9 use
 values near 10^9 and their answers go below -2^31. Case 8 chains the rules through all
 200 tools (tool j only together with tool j + 1), so taking a low-numbered
 tool drags in every tool after it. Case 7 (first of the last subtask) has
-B = 200, sum of k_i close to 10^4 and Q = 10^4: trying every set of booths
+B = 200, sum of k_i about 8,600 and Q = 10^4: trying every set of booths
 is hopeless there.
 """
 
