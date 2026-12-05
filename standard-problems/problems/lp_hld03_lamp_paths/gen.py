@@ -13,13 +13,13 @@ the other's way to lamp 1 and random pairs; a path is often flipped twice in
 a row or asked right after a flip. Subtree flips hit lamp 1 (every lamp),
 subtrees near lamp 1, subtrees of lamps just used, and random ones. Every case
 has at least one question.
-Case 7 is the largest path with lamp 1 at one end (N = Q = 10^5, so a DFS
-from lamp 1 is 99,999 deep and a recursive one overflows the 8 MB stack) with
-operations between far-apart lamps, so walking the wires one at a time
-needs billions of steps and must time out. Case 8 is the largest random tree, case 9 the largest
-star (centre = lamp 1) and case 10 a binary tree, whose paths cross the most
-light edges. Testcases must fit the harness's 6 MiB budget, so only case 7
-has many operations.
+Case 7 is the largest path with lamp 1 at one end (N = Q = 10^5, so a DFS from
+lamp 1 is 99,999 deep and a recursive one overflows the 8 MB stack) with
+operations between far-apart lamps, so walking the wires one at a time needs
+billions of steps and must time out. Case 8 is the largest random tree, case 9
+the largest star (centre = lamp 1) and case 10 a binary tree, whose paths
+cross the most light edges. Testcases must fit the harness's 6 MiB budget, so
+only case 7 has many operations.
 """
 
 import random

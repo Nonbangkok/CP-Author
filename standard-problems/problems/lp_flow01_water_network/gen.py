@@ -9,14 +9,15 @@ cases 1-3 N <= 50; cases 4-6 N <= 200; cases 7-10 N <= 500, M <= 5,000.
 Every case has parallel pipes (the same u -> v twice or more), and cases 1-5,
 7 and 9 have pipes that run INTO a pump's junction or OUT of a house's
 junction, so water may pass through them like any other junction. In case 2
-every house's junction limit is a quarter of its demand, so the water ending
-at a house is squeezed by that junction's own w (a house wired to the "in"
-half of a split junction gets too much there). Cases 3, 5, 7 and 9 use capacities
-near 10^9 so the answer passes 2^31 and needs 64-bit. Case 1 has a house no
-pump can reach. Case 8 is a chain through all 500 junctions with a few short
-detours, so Dinic's level graph gets over 600 levels deep. Case 10 plants
-many unit-capacity cross pipes between two fat parallel routes, the shape on
-which Ford-Fulkerson with an unlucky DFS order augments by one unit at a time.
+every house's junction limit is its demand // 4 (at least 1), so the water
+ending at a house is squeezed by that junction's own w (a house wired to the
+"in" half of a split junction gets too much there). Cases 3, 5, 7 and 9 use
+capacities near 10^9 so the answer passes 2^31 and needs 64-bit. Case 1 has a
+house no pump can reach. Case 8 is a chain through all 500 junctions with a
+few short detours, so Dinic's level graph gets over 600 levels deep. Case 10
+plants many unit-capacity cross pipes between two fat parallel routes, the
+shape on which Ford-Fulkerson with an unlucky DFS order augments by one unit
+at a time.
 """
 
 import random

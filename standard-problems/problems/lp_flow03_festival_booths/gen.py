@@ -14,15 +14,15 @@ seeds are picked so that in every case except case 9 neither "run every
 booth" nor "run only the mandatory ones" is optimal (in case 9 running every
 booth is exactly optimal).
 Tools come in small families whose rules point both ways (cycles: tools that
-must be bought together), plus a few rules from a tool to a tool with a
-higher number; some rules are listed twice and some booths need no tool.
-Mandatory booths need at most 3 tools. Cases 2, 4, 5, 6, 7 and 9 have a
-negative answer because of their mandatory booths; cases 5, 7 and 9 use
-values near 10^9 and their answers go below -2^31. Case 8 chains the rules through all
-200 tools (tool j only together with tool j + 1), so taking a low-numbered
-tool drags in every tool after it. Case 7 (first of the last subtask) has
-B = 200, sum of k_i about 8,600 and Q = 10^4: trying every set of booths
-is hopeless there.
+must be bought together), plus a few rules from a tool to a tool with a higher
+number; some rules are listed twice and some booths need no tool. Mandatory
+booths need at most 3 tools. Cases 2, 4, 5, 6, 7 and 9 have a negative answer
+because of their mandatory booths; cases 5, 7 and 9 use values near 10^9 and
+their answers go below -2^31. Case 8 chains the rules through all 200 tools
+(tool j only together with tool j + 1), so taking a low-numbered tool drags in
+every tool after it. Case 7 (first of the last subtask) has B = 200, sum of
+k_i = 8,583 (measured) and Q = 10^4: trying every set of booths is hopeless
+there.
 """
 
 import random

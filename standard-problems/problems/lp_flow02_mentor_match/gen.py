@@ -18,8 +18,8 @@ turns it into a plain matching. Cases 5 and 8 give every student a
 department of their own, so only the capacities matter. Cases 6 and 10 are
 paths built so that a DFS taking mentors and departments in order pairs
 mentor j with student j + 1 in the first phase, leaving mentor n and student
-1 free; the one augmenting path left runs back along the whole path (measured: about 800 and 2,000
-levels deep in the flow network).
+1 free; the one augmenting path left runs back along the whole path
+(measured: about 800 and 2,000 levels deep in the flow network).
 """
 
 import random

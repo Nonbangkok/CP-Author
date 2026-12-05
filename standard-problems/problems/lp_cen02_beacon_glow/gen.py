@@ -9,13 +9,14 @@ The tree is built in a shape, every label (post 1 included) is shuffled, and
 the input lists for each post i >= 2 the neighbour p_i on its way to post 1,
 so p_i may be larger than i. Shapes: path (bamboo), star, random, binary,
 caterpillar and broom.
-Operations: about 40% light a beacon (in cases 1-7 half of them on a post
-that is already lit, which replaces its power, and 15% switch one off, some on
-a post that is already off, a no-op; in cases 8-10 a fifth replace and only 2%
-switch off, so about 10^4 beacons are lit at once), the rest are questions. Powers are mostly on the scale of the
-tree's distances, with some power-1 beacons (they reach only their own post)
-and a few of 10^9 (they reach everything, so the keys must be clamped and the
-brightness passes int). Questions often hit posts next to recent beacons.
+Operations: about 40% light a beacon (in cases 1-7 half of them on a post that
+is already lit, which replaces its power, and 15% switch one off, some on a
+post that is already off, a no-op; in cases 8-10 a fifth replace and only 2%
+switch off, so about 10^4 beacons are lit at once), the rest are questions.
+Powers are mostly on the scale of the tree's distances, with some power-1
+beacons (they reach only their own post) and a few of 10^9 (they reach
+everything, so the keys must be clamped and the brightness passes int).
+Questions often hit posts next to recent beacons.
 Case 7 is the largest path with post 1 at one end (N = 10^5, 99,999 deep from
 post 1, so a recursive DFS from post 1 overflows the 8 MB stack; 60,000
 operations): a BFS per question needs about 2.7 * 10^9 steps and must time
