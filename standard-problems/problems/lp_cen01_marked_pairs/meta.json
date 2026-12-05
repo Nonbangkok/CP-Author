@@ -1,0 +1,18 @@
+{
+  "id": "lp_cen01_marked_pairs",
+  "title": "Marked Pairs",
+  "author": "Nonbangkok",
+  "categories": ["Tree", "Divide and Conquer"],
+  "difficulty": 2200,
+  "collection": "Learn — Advanced",
+  "lesson": "centroid",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (BFS จากทุกจุดพักไม่ทัน)" }
+  ],
+  "pdf_probe": "เจ้าหน้าที่ประจำ"
+}
