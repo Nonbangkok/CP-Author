@@ -1,7 +1,8 @@
 # Python reference for lp_sa02_echo_phrase: suffix array by prefix doubling
 # (pairs of ranks packed into one integer key), Kasai's LCP array, then the
-# monotone stack over the LCP array as in solution.cpp: a run of c - 1
-# adjacent LCP values >= v gives best[c] >= v, followed by suffix maxima.
+# monotone stack over the LCP array as in solution.cpp: a maximal run of
+# c - 1 adjacent LCP values with minimum v and parent depth p adds v - p
+# substrings occurring exactly c times; suffix sums over c give the answers.
 import sys
 
 
@@ -49,24 +50,26 @@ def main():
         h[r] = k
         if k:
             k -= 1
-    best = [0] * (n + 2)
-    best[1] = n
-    hs, fs = [], []                     # stack of (height, first index of its run)
+    exact = [0] * (n + 2)
+    once = 0
+    for r in range(n):                  # substrings occurring once
+        once += (n - sa[r]) - max(h[r], h[r + 1])
+    exact[1] = once
+    hs, fs = [], []                     # stack of (height, first index of its run), heights increasing
     for i in range(1, n + 1):
         hi = h[i]
         start = i
-        while hs and hs[-1] >= hi:
+        while hs and hs[-1] > hi:
             height = hs.pop()
             start = fs.pop()
-            c = i - start + 1
-            if best[c] < height:
-                best[c] = height
-        hs.append(hi)
-        fs.append(start)
+            parent = hs[-1] if hs and hs[-1] > hi else hi
+            exact[i - start + 1] += height - parent
+        if not hs or hs[-1] < hi:
+            hs.append(hi)
+            fs.append(start)
     for K in range(n - 1, 0, -1):
-        if best[K] < best[K + 1]:
-            best[K] = best[K + 1]
-    sys.stdout.write(' '.join(map(str, best[1:n + 1])) + '\n')
+        exact[K] += exact[K + 1]
+    sys.stdout.write(' '.join(map(str, exact[1:n + 1])) + '\n')
 
 
 main()

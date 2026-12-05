@@ -1,14 +1,18 @@
 // Reference for lp_sa02_echo_phrase: suffix array (prefix doubling with
 // counting sort) + Kasai's LCP array + one monotone stack, O(N log N).
-//   h[i] = LCP(suffix sa[i-1], suffix sa[i]) for 1 <= i < n.
-// A substring of length L occurs at least K times exactly when K suffixes
-// that are adjacent in the suffix array all share their first L letters,
-// i.e. some K - 1 consecutive h values are all >= L. For every value v the
-// stack finds the maximal run of h values >= v around it (the run where v is
-// the minimum): that run covers c = run length + 1 suffixes, so a substring
-// of length v occurs c times and best[c] >= v. A string occurring c times
-// also occurs K <= c times, so ans[K] = max(best[K], ..., best[n]).
-// K = 1: the whole string, ans[1] = n.
+//   h[i] = LCP(suffix sa[i-1], suffix sa[i]) for 1 <= i < n, h[0] = h[n] = 0.
+// The suffixes starting with a substring P form one block of the suffix
+// array; its size is the number of occurrences of P. Group the substrings
+// by block. A block of c >= 2 suffixes is a maximal run of c - 1 adjacent h
+// values whose minimum is v (an LCP interval); the substrings whose block is
+// exactly this one are its common prefixes longer than the parent interval's
+// depth, i.e. lengths parent+1 .. v with parent = max(h just left of the
+// run, h just right of it). When the stack pops the run, the right
+// neighbour is h[i] and the left one is the new top (or 0), so
+//   exact[c] += v - max(top, h[i]).
+// A block of one suffix sa[r] holds the lengths max(h[r], h[r+1]) + 1 .. len.
+// ans[K] = exact[K] + exact[K+1] + ... + exact[n]; ans[1] is the number of
+// distinct substrings, up to n(n+1)/2 = 2.0e10, so everything is long long.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -50,7 +54,7 @@ int main() {
   cin >> n >> s;
   vector<int> rk;
   vector<int> sa = suffixArray(s, rk);
-  vector<int> h(n + 1, 0);                               // h[n] = 0 closes every run
+  vector<int> h(n + 1, 0);                               // h[0] = h[n] = 0
   for (int i = 0, k = 0; i < n; i++) {                   // Kasai
     if (rk[i] == 0) { k = 0; continue; }
     int j = sa[rk[i] - 1];
@@ -58,20 +62,22 @@ int main() {
     h[rk[i]] = k;
     if (k > 0) k--;
   }
-  vector<int> best(n + 2, 0);
-  best[1] = n;
-  vector<pair<int, int>> st;                             // (height, first h index of its run)
+  vector<long long> exact(n + 2, 0);
+  for (int r = 0; r < n; r++)                            // occurring once
+    exact[1] += (n - sa[r]) - max(h[r], h[r + 1]);
+  vector<pair<int, int>> st;                             // (height, first h index of its run), heights strictly increasing
   for (int i = 1; i <= n; i++) {
     int start = i;
-    while (!st.empty() && st.back().first >= h[i]) {
+    while (!st.empty() && st.back().first > h[i]) {
       auto [height, from] = st.back();
       st.pop_back();
+      int parent = max(h[i], st.empty() ? 0 : st.back().first);
       int c = i - from + 1;                              // suffixes sa[from-1 .. i-1]
-      best[c] = max(best[c], height);
+      exact[c] += height - parent;
       start = from;
     }
-    st.push_back({h[i], start});
+    if (st.empty() || st.back().first < h[i]) st.push_back({h[i], start});
   }
-  for (int K = n - 1; K >= 1; K--) best[K] = max(best[K], best[K + 1]);
-  for (int K = 1; K <= n; K++) cout << best[K] << (K < n ? ' ' : '\n');
+  for (int K = n - 1; K >= 1; K--) exact[K] += exact[K + 1];
+  for (int K = 1; K <= n; K++) cout << exact[K] << (K < n ? ' ' : '\n');
 }

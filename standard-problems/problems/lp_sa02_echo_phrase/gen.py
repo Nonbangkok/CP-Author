@@ -6,17 +6,18 @@
 Writes input01.txt .. input10.txt, deterministic (fixed seeds), smallest first:
 cases 1-3 N <= 300; cases 4-6 N <= 3,000; cases 7-10 N = 200,000.
 The string families (Review Focus 5):
-  * case 1 is N = 1 (the only answer is K = 1, the whole string);
+  * case 1 is N = 1 (one answer: 1);
   * cases 4 (N = 3,000) and 10 (N = 200,000) are one letter repeated:
     every length L occurs N - L + 1 times with overlaps, so the answer for
-    K is N - K + 1 and the largest occurrence count takes N different
-    values (a count of non-overlapping copies gets these wrong);
+    K is N - K + 1 (a count of non-overlapping copies gets these wrong),
+    and the LCP array N-1, N-2, ..., 1 nests every run inside the next;
   * cases 3 and 8 are prefixes of the Fibonacci word (abaababaabaab...);
   * cases 5 and 9 repeat a random block with a few letters changed, so
     long repeats sit next to short ones;
   * case 6 is mostly 'a' with rare 'b', long runs of different lengths.
-Case 7 is the first full case and must time out the O(N^2) all-pairs
-comparison.
+The answer for K = 1 (all distinct substrings) is about 2 * 10^10 in
+case 7 and about 10^10 in case 8, so 32-bit counters fail. Case 7 is the
+first full case and must time out the O(N^2) all-pairs comparison.
 """
 
 import random
