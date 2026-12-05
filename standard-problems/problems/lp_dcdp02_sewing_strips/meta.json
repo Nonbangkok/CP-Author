@@ -1,0 +1,18 @@
+{
+  "id": "lp_dcdp02_sewing_strips",
+  "title": "Sewing Strips",
+  "author": "Nonbangkok",
+  "categories": ["Dynamic Programming"],
+  "difficulty": 2300,
+  "collection": "Learn — Advanced",
+  "lesson": "dp-optimizations",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 100$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 500$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกตะเข็บสุดท้ายของทุกช่วงไม่ทัน)" }
+  ],
+  "pdf_probe": "ร้านตัดเสื้อ"
+}
