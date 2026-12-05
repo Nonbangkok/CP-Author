@@ -1,7 +1,7 @@
 {
   "slug": "dp-optimization",
   "title": "DP Optimization",
-  "summary": "เร่ง DP ที่ state ถูกแล้วแต่ transition ช้า ด้วยการมองหาโครงสร้างใน transition เช่นเส้นตรง",
+  "summary": "เร่ง DP ที่ state ถูกแล้วแต่ transition ช้า: convex hull trick กับ Li Chao tree เมื่อ transition เป็นการหาค่าต่ำสุดของเส้นตรง, divide and conquer DP เมื่อจุดแบ่งที่ดีที่สุดไม่ถอยหลัง และ Knuth ที่ทำ interval DP จาก O(N³) เหลือ O(N²)",
   "lessons": [
     {
       "slug": "convex-hull-trick",

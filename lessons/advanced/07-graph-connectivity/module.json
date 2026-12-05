@@ -1,7 +1,7 @@
 {
   "slug": "graph-connectivity",
   "title": "Graph Connectivity",
-  "summary": "ดูว่ากราฟต่อกันแน่นแค่ไหน: strongly connected components ที่ยุบวงในกราฟมีทิศทางให้เหลือ DAG และสะพานกับจุดตัดที่ตัดทิ้งแล้วกราฟขาด",
+  "summary": "ดูว่ากราฟต่อกันแน่นแค่ไหน: strongly connected components ที่ยุบวงในกราฟมีทิศทางให้เหลือ DAG, สะพานกับจุดตัดที่ตัดทิ้งแล้วกราฟขาด และ max flow ที่ถามว่าส่งของผ่านกราฟได้มากสุดเท่าไร ซึ่งเท่ากับ min cut พอดี แล้วใช้ตอบ bipartite matching ได้ด้วย",
   "lessons": [
     {
       "slug": "scc",

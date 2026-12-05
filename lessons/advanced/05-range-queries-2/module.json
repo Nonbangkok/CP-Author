@@ -1,7 +1,7 @@
 {
   "slug": "range-queries-2",
   "title": "Range Queries II",
-  "summary": "ถามช่วงด้วยท่าอื่นนอกจาก segment tree: sparse table ที่ตอบ min, max และ gcd ของอาเรย์ที่ไม่เปลี่ยนได้ใน O(1), sqrt decomposition ที่แบ่งอาเรย์เป็นก้อนละราว √N และ Mo's algorithm ที่สลับลำดับคำถามแล้วค่อยตอบทีหลัง",
+  "summary": "ถามช่วงด้วยท่าที่ไปไกลกว่า segment tree ธรรมดา: sparse table ที่ตอบ min, max และ gcd ของอาเรย์ที่ไม่เปลี่ยนได้ใน O(1), sqrt decomposition ที่แบ่งอาเรย์เป็นก้อนละราว √N, Mo's algorithm ที่สลับลำดับคำถามแล้วค่อยตอบทีหลัง, merge sort tree ที่ให้ทุกโหนดเก็บค่าแบบเรียงไว้เพื่อนับค่าที่มากกว่า k ในช่วง และ persistent segment tree ที่เก็บอาเรย์ไว้ทุกเวอร์ชันจนหาตัวที่ k ในช่วงได้",
   "lessons": [
     {
       "slug": "sparse-table",

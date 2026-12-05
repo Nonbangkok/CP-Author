@@ -1,7 +1,7 @@
 {
   "slug": "strings",
   "title": "Advanced Strings",
-  "summary": "เรียง suffix ทั้งหมดของสตริงแล้วตอบคำถามเรื่อง substring ทุกตัวได้ในทีเดียว",
+  "summary": "เรียง suffix ทั้งหมดของสตริงด้วย suffix array แล้วใช้ LCP array ตอบคำถามเรื่อง substring ทุกตัวได้ในทีเดียว เช่นนับ substring ที่ไม่ซ้ำ หรือหาความยาว prefix ร่วมของสอง suffix ไหนก็ได้",
   "lessons": [
     {
       "slug": "suffix-array",

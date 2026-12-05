@@ -1,7 +1,7 @@
 {
   "slug": "tree-techniques",
   "title": "Tree Techniques",
-  "summary": "ท่าที่ใช้กับต้นไม้ใหญ่ที่โดนถามเยอะ: Euler tour ที่แบนต้นไม้ให้ซับทรีเป็นช่วงเดียวในอาเรย์ กับ small-to-large ที่เทข้อมูลของก้อนเล็กใส่ก้อนใหญ่",
+  "summary": "ท่าที่ใช้กับต้นไม้ใหญ่ที่โดนถามเยอะ: Euler tour ที่แบนต้นไม้ให้ซับทรีเป็นช่วงเดียวในอาเรย์, small-to-large ที่เทข้อมูลของก้อนเล็กใส่ก้อนใหญ่, heavy-light decomposition ที่หั่นเส้นทางระหว่างสองจุดเป็นช่วงไม่กี่ช่วง และ centroid decomposition ที่ตัดต้นไม้ที่ centroid ซ้ำ ๆ ให้ทุกก้อนเหลือไม่เกินครึ่ง จนลึกแค่ log N ชั้น",
   "lessons": [
     {
       "slug": "euler-tour",
