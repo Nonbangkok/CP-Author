@@ -1,7 +1,7 @@
 {
   "slug": "range-queries-2",
   "title": "Range Queries II",
-  "summary": "ถามช่วงด้วยท่าอื่นนอกจาก segment tree: sparse table ที่ตอบ min, max และ gcd ของอาเรย์ที่ไม่เปลี่ยนได้ใน O(1), sqrt decomposition ที่แบ่งอาเรย์เป็นก้อนละราว √N และ Mo's algorithm ที่สลับลำดับคำถามแล้วค่อยตอบทีหลัง",
+  "summary": "ถามช่วงด้วยท่าที่ไปไกลกว่า segment tree ธรรมดา: sparse table ที่ตอบ min, max และ gcd ของอาเรย์ที่ไม่เปลี่ยนได้ใน O(1), sqrt decomposition ที่แบ่งอาเรย์เป็นก้อนละราว √N, Mo's algorithm ที่สลับลำดับคำถามแล้วค่อยตอบทีหลัง, merge sort tree ที่ให้ทุกโหนดเก็บค่าแบบเรียงไว้เพื่อนับค่าที่มากกว่า k ในช่วง และ persistent segment tree ที่เก็บอาเรย์ไว้ทุกเวอร์ชันจนหาตัวที่ k ในช่วงได้",
   "lessons": [
     {
       "slug": "sparse-table",
@@ -24,6 +24,28 @@
         { "id": "lp_mo01_expiry_patrol", "role": "example" },
         { "id": "lp_mo02_regular_visitors", "role": "practice" },
         { "id": "lp_mo03_twin_sums", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "merge-sort-tree",
+      "title": "Merge Sort Tree",
+      "summary": "segment tree ที่ทุกโหนดเก็บค่าในช่วงแบบเรียงแล้ว สร้างด้วย merge ใน O(N log N), ถามช่วงด้วย binary search ในโหนดที่อยู่ข้างในทั้งก้อนรวม O(log² N), หน่วยความจำ O(N log N) และเมื่อไรท่าเรียงคำถามกับ Fenwick แบบ offline เบากว่า",
+      "minutes": 19,
+      "file": "merge-sort-tree.md",
+      "problems": [
+        { "id": "lp_mgt01_sealed_queries", "role": "example" },
+        { "id": "lp_mgt02_budget_sums", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "persistent-segment-tree",
+      "title": "Persistent Segment Tree",
+      "summary": "เก็บอาเรย์ไว้ทุกเวอร์ชันด้วย path copying ที่สร้างโหนดใหม่แค่ O(log N) ต่อการแก้, คลังโหนด 4N + Q(log N + 1) กับการคิดหน่วยความจำ, ทำไม recursion ลึกแค่ log N และเวอร์ชันของ prefix ที่หาตัวที่ k ในช่วงด้วยการเดินลงต้นไม้รอบเดียว",
+      "minutes": 30,
+      "file": "persistent-segment-tree.md",
+      "problems": [
+        { "id": "lp_pst01_save_slots", "role": "example" },
+        { "id": "lp_pst02_kth_lantern", "role": "challenge" }
       ]
     }
   ]

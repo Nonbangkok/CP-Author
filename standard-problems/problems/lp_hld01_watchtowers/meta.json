@@ -1,0 +1,18 @@
+{
+  "id": "lp_hld01_watchtowers",
+  "title": "Watchtowers",
+  "author": "Nonbangkok",
+  "categories": ["Tree", "Data Structures"],
+  "difficulty": 2100,
+  "collection": "Learn — Advanced",
+  "lesson": "hld",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ทีละทางเดินทุกคำถามไม่ทัน)" }
+  ],
+  "pdf_probe": "หอสังเกตการณ์"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "lp_sa02_echo_phrase",
+  "title": "Echo Phrase",
+  "author": "Nonbangkok",
+  "categories": ["String", "Data Structures"],
+  "difficulty": 2300,
+  "collection": "Learn — Advanced",
+  "lesson": "suffix-array",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 300$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 3{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (เทียบทุกคู่ตำแหน่งเริ่มไม่ทัน)" }
+  ],
+  "pdf_probe": "อัดเสียงร้องยาว"
+}
