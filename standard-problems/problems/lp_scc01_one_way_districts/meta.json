@@ -1,0 +1,18 @@
+{
+  "id": "lp_scc01_one_way_districts",
+  "title": "One-Way Districts",
+  "author": "Nonbangkok",
+  "categories": ["Graph"],
+  "difficulty": 1600,
+  "collection": "Learn — Advanced",
+  "lesson": "scc",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 300$" },
+    { "cases": 3, "percent": 30, "note": "$N, M \\leq 3{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่หาว่าไปถึงไหนได้บ้างจากทุกทางแยกไม่ทัน)" }
+  ],
+  "pdf_probe": "ย่านทางตัน"
+}

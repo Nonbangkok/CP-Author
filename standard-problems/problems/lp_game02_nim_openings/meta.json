@@ -1,0 +1,18 @@
+{
+  "id": "lp_game02_nim_openings",
+  "title": "Nim Openings",
+  "author": "Nonbangkok",
+  "categories": ["Math", "Bitmasks"],
+  "difficulty": 1600,
+  "collection": "Learn — Advanced",
+  "lesson": "game-theory",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 1{,}000$" },
+    { "cases": 3, "percent": 30, "note": "$N, Q \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ทุกกองใหม่หลังแก้ทุกครั้งไม่ทัน)" }
+  ],
+  "pdf_probe": "ตาแรกที่ชนะแน่"
+}

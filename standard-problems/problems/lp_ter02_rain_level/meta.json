@@ -1,0 +1,18 @@
+{
+  "id": "lp_ter02_rain_level",
+  "title": "Rain Level",
+  "author": "Nonbangkok",
+  "categories": ["Binary Search", "Math"],
+  "difficulty": 1500,
+  "collection": "Learn — Foundations",
+  "lesson": "ternary-search",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": false,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 100$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 5{,}000$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
+  ],
+  "pdf_probe": "ระดับผิวน้ำ"
+}

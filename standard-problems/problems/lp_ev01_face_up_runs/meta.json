@@ -1,0 +1,18 @@
+{
+  "id": "lp_ev01_face_up_runs",
+  "title": "Face-Up Runs",
+  "author": "Nonbangkok",
+  "categories": ["Math"],
+  "difficulty": 1600,
+  "collection": "Learn — Advanced",
+  "lesson": "expected-value",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "has_tle_subtask": true,
+  "subtasks": [
+    { "cases": 3, "percent": 30, "note": "$N \\leq 10$" },
+    { "cases": 3, "percent": 30, "note": "$N \\leq 18$" },
+    { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ทุกแบบของการหงาย $2^N$ แบบไม่ทัน)" }
+  ],
+  "pdf_probe": "กลุ่มการ์ดหงาย"
+}

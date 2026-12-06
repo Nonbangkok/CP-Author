@@ -1,0 +1,30 @@
+{
+  "slug": "graph-connectivity",
+  "title": "Graph Connectivity",
+  "summary": "ดูว่ากราฟต่อกันแน่นแค่ไหน: strongly connected components ที่ยุบวงในกราฟมีทิศทางให้เหลือ DAG และสะพานกับจุดตัดที่ตัดทิ้งแล้วกราฟขาด",
+  "lessons": [
+    {
+      "slug": "scc",
+      "title": "Strongly Connected Components",
+      "summary": "แบ่งกราฟมีทิศทางเป็นก้อนที่ไปหากันได้ด้วย Kosaraju (DFS สองรอบแบบ iterative) หรือ Tarjan (รอบเดียวด้วย low), ยุบก้อนเป็นกราฟย่อซึ่งเป็น DAG แล้วทำ DP ต่อ และใช้ SCC ตอบ 2-SAT",
+      "minutes": 27,
+      "file": "scc.md",
+      "problems": [
+        { "id": "lp_scc01_one_way_districts", "role": "example" },
+        { "id": "lp_scc02_treasure_walk", "role": "practice" },
+        { "id": "lp_scc03_club_slots", "role": "challenge" }
+      ]
+    },
+    {
+      "slug": "bridges",
+      "title": "Bridges & Articulation Points",
+      "summary": "หาสะพานกับจุดตัดในกราฟไม่มีทิศด้วย tin กับ low ใน DFS รอบเดียวแบบ iterative ข้ามเส้นที่เดินเข้ามาด้วยเลขเส้นให้รอดเส้นซ้ำ แล้วยุบก้อนที่ไม่มีสะพานเป็น bridge tree",
+      "minutes": 26,
+      "file": "bridges.md",
+      "problems": [
+        { "id": "lp_brg01_weak_links", "role": "example" },
+        { "id": "lp_brg02_bridge_tolls", "role": "challenge" }
+      ]
+    }
+  ]
+}
