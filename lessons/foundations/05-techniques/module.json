@@ -7,7 +7,7 @@
       "slug": "prefix-sums",
       "title": "Prefix Sums & Difference Arrays",
       "summary": "prefix sum สองมิติ, difference array แบบหนึ่งและสองมิติ และการนับช่วงที่ผลรวมเท่ากับค่าที่ต้องการด้วย prefix sum คู่กับ hash map",
-      "minutes": 24,
+      "minutes": 25,
       "file": "prefix-sums.md",
       "problems": [
         { "id": "lp_pfx01_orchard_plots", "role": "example" },

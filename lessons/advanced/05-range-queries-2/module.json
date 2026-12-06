@@ -30,7 +30,7 @@
       "slug": "merge-sort-tree",
       "title": "Merge Sort Tree",
       "summary": "segment tree ที่ทุกโหนดเก็บค่าในช่วงแบบเรียงแล้ว สร้างด้วย merge ใน O(N log N), ถามช่วงด้วย binary search ในโหนดที่อยู่ข้างในทั้งก้อนรวม O(log² N), หน่วยความจำ O(N log N) และเมื่อไรท่าเรียงคำถามกับ Fenwick แบบ offline เบากว่า",
-      "minutes": 19,
+      "minutes": 20,
       "file": "merge-sort-tree.md",
       "problems": [
         { "id": "lp_mgt01_sealed_queries", "role": "example" },

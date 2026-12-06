@@ -7,7 +7,7 @@
       "slug": "dp-basics",
       "title": "DP Basics",
       "summary": "ปัญหาย่อยที่ซ้ำกัน, memoisation กับ tabulation, สี่คำถามก่อนเขียน DP, ขึ้นบันได, LIS, coin change แบบนับวิธีกับเหรียญน้อยสุด",
-      "minutes": 26,
+      "minutes": 27,
       "file": "dp-basics.md",
       "problems": [
         {
