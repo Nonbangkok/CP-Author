@@ -117,6 +117,8 @@ const T &CP::stack<T>::min() const;
 บล็อกหนึ่ง grader จะนำสมาชิกที่เหลือออกทั้งหมด แล้วพิมพ์สมาชิก $100$ ตัวแรก
 ตามด้วยค่า hash ของทุกค่าที่เคยถูกอ่าน
 
+<div style="page-break-after: always;"></div>
+
 ## Constraints :
 
 * แต่ละชุดทดสอบมีไม่เกิน $3$ บล็อก
