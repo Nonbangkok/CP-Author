@@ -113,6 +113,8 @@ T CP::priority_queue<T, Comp>::third() const;
 ครั้งแล้วไล่นำสมาชิกออกตามลำดับความสำคัญ จึงเป็นการตรวจทั้งฮีป ไม่ใช่แค่ค่าที่
 พิมพ์ไป
 
+<div style="page-break-after: always;"></div>
+
 ## Constraints :
 
 * แต่ละชุดทดสอบมีไม่เกิน $3$ บล็อก
