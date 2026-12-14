@@ -1,0 +1,23 @@
+{
+  "slug": "getting-started",
+  "title": "Getting Started",
+  "summary": "โปรแกรมคืออะไร ติดตั้ง Python รันโปรแกรมแรก แล้วดูว่า judge ตรวจโค้ดยังไง",
+  "lessons": [
+    {
+      "slug": "py-first-program",
+      "title": "Your First Python Program",
+      "summary": "ติดตั้ง Python, print, comment และอ่าน error ให้เป็น",
+      "minutes": 12,
+      "file": "py-first-program.md",
+      "problems": []
+    },
+    {
+      "slug": "py-how-the-judge-works",
+      "title": "How the Judge Checks Your Program",
+      "summary": "input/output, judge เทียบคำตอบยังไง และผลตรวจแต่ละแบบแปลว่าอะไร",
+      "minutes": 13,
+      "file": "py-how-the-judge-works.md",
+      "problems": []
+    }
+  ]
+}

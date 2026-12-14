@@ -1,0 +1,23 @@
+{
+  "slug": "variables-io",
+  "title": "Variables, Types & I/O",
+  "summary": "เก็บค่าในตัวแปร รู้จักชนิดข้อมูล อ่าน input หลายรูปแบบ และพิมพ์ output ให้ตรง",
+  "lessons": [
+    {
+      "slug": "py-variables-types",
+      "title": "Variables & Types",
+      "summary": "ตัวแปร, int / float / str / bool, แปลงชนิด และสลับค่า",
+      "minutes": 10,
+      "file": "py-variables-types.md",
+      "problems": []
+    },
+    {
+      "slug": "py-input-output",
+      "title": "Input & Output",
+      "summary": "input(), split(), map, print กับ sep / end และ f-string",
+      "minutes": 9,
+      "file": "py-input-output.md",
+      "problems": []
+    }
+  ]
+}
