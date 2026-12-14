@@ -7,7 +7,7 @@
       "slug": "py-variables-types",
       "title": "Variables & Types",
       "summary": "ตัวแปร, int / float / str / bool, แปลงชนิด และสลับค่า",
-      "minutes": 10,
+      "minutes": 11,
       "file": "py-variables-types.md",
       "problems": []
     },

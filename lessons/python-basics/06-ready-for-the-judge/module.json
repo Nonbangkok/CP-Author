@@ -7,7 +7,7 @@
       "slug": "py-ready-for-the-judge",
       "title": "Ready for the Judge",
       "summary": "อ่านจนจบ input, sys.stdin, เลขใหญ่กับความเร็ว, รูปแบบ output และเช็กลิสต์ก่อนส่ง",
-      "minutes": 15,
+      "minutes": 16,
       "file": "py-ready-for-the-judge.md",
       "problems": [
         {
