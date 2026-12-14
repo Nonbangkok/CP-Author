@@ -7,7 +7,7 @@
       "slug": "cpp-first-program",
       "title": "Your First C++ Program",
       "summary": "compile คืออะไร ติดตั้ง g++ เขียน Hello, World และอ่าน error ตอน compile ไม่ผ่าน",
-      "minutes": 12,
+      "minutes": 13,
       "file": "cpp-first-program.md",
       "problems": []
     },
