@@ -49,8 +49,6 @@ void CP::stack<T>::swap_top();
 * สร้างสแตกจากชนิดข้อมูลมากกว่าหนึ่งชนิด เช่น `CP::stack<int>`,
   `CP::stack<std::string>` และ `CP::stack<long long>`
 
-<div style="page-break-after: always;"></div>
-
 ## Input :
 
 ข้อมูลนำเข้าในหัวข้อนี้เป็นของ `main.cpp` ที่ให้ดาวน์โหลด<br>
@@ -106,8 +104,6 @@ void CP::stack<T>::swap_top();
 เมื่อหมดคำสั่งของบล็อกหนึ่ง grader จะนำสมาชิกที่เหลือออกจากสแตกทั้งหมด แล้ว
 พิมพ์สมาชิก $100$ ตัวแรกที่นำออก ตามด้วยค่า hash ของสมาชิกทุกตัวที่เคยถูกอ่าน
 จึงเป็นการตรวจว่าการสลับไม่ได้ทำให้สมาชิกตัวอื่นเพี้ยนไปด้วย
-
-<div style="page-break-after: always;"></div>
 
 ## Constraints :
 
