@@ -35,6 +35,8 @@ bool CP::pair<T1, T2>::less_by_second(const CP::pair<T1, T2> &other) const;
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -101,6 +103,8 @@ pear 5
 $(\text{apple}, 5)$ มี `second` เท่ากันจึงตัดสินด้วย `first` และ apple มาก่อน
 pear คู่ $(\text{fig}, 2)$ มี `second` น้อยกว่าจึงมาก่อนทันที สามบรรทัดสุดท้าย
 คือผลเรียงลำดับ ซึ่งเรียงตาม `second` เป็นหลัก
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

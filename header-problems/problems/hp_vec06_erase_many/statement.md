@@ -35,6 +35,8 @@ void CP::vector<T>::erase_many(const std::vector<size_t> &positions);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -94,6 +96,8 @@ void CP::vector<T>::erase_many(const std::vector<size_t> &positions);
 ตำแหน่ง $0$, $3$ และ $6$ ของเวกเตอร์เดิมคือ $10$, $40$ และ $70$ เมื่อลบออก
 ทั้งสามตัวจึงเหลือ $20, 30, 50, 60$ สังเกตว่าตำแหน่งทั้งสามเทียบกับเวกเตอร์เดิม
 ถ้าตีความว่าเป็นตำแหน่งหลังการลบไปแล้ว คำตอบจะผิด
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

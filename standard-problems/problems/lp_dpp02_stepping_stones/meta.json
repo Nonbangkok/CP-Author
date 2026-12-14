@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 10^4$ และ $K \\leq 10^4$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (บวก $K$ ค่าใหม่ทุกก้อนไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "จำนวนวิธีกระโดด"
 }

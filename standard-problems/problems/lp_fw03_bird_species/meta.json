@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N, Q \\leq 5{,}000$" },
     { "cases": 4, "percent": 40, "note": "$N, Q \\leq 5 \\times 10^4$ (ไล่นับทีละจุดทุกคำถามไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "มีนกกี่ชนิดที่แตกต่างกัน"
 }

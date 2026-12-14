@@ -54,6 +54,8 @@ void CP::queue<T>::merge(CP::queue<T> &other);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -119,6 +121,8 @@ void CP::queue<T>::merge(CP::queue<T> &other);
 คิว `a` เป็น $1, 2, 3$ และคิว `b` เป็น $7, 8$ หลัง `a.merge(b)` คิว `a` เป็น
 $1, 2, 3, 7, 8$ (ขนาด $5$) และคิว `b` ว่าง (ขนาด $0$) จากนั้น `b.push(99)`
 ทำให้ `b` มีสมาชิกตัวเดียวคือ $99$ ซึ่งเป็นทั้งตัวหน้าสุดและตัวหลังสุด
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

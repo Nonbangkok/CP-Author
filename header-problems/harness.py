@@ -178,6 +178,7 @@ class Meta:
     subtasks: list[Subtask]
     pdf_probe: str
     source_dir: Path
+    page_break_before_contacts: bool = False
 
     @property
     def ds_filename(self) -> str:
@@ -321,6 +322,10 @@ def load_meta(problem_dir: Path) -> Meta:
     _require(len(pdf_probe.strip()) >= 8,
              f"{problem_id}: pdf_probe must be a distinctive Thai phrase from statement.md (>= 8 characters)")
 
+    # Layout only: start ## Contacts : (inside the shared author partial) on a new page.
+    contacts_break = raw.get("page_break_before_contacts", False)
+    _require(isinstance(contacts_break, bool), f"{problem_id}: page_break_before_contacts must be true or false")
+
     for required in ("statement.md", "starter_main.cpp", "grader_main.cpp",
                      "student_template.h", "solution.h", "slow.h", "gen.py"):
         _require((problem_dir / required).is_file(), f"{problem_id}: {required} is missing")
@@ -342,6 +347,7 @@ def load_meta(problem_dir: Path) -> Meta:
         subtasks=subtasks,
         pdf_probe=pdf_probe,
         source_dir=problem_dir,
+        page_break_before_contacts=contacts_break,
     )
 
 
@@ -488,6 +494,9 @@ def _split_title(meta: Meta, text: str) -> str:
     return "\n".join(lines)
 
 
+PAGE_BREAK_MARKUP = '<div style="page-break-after: always;"></div>'
+
+
 def assemble_statement_markdown(meta: Meta) -> str:
     """statement.md + the shared partials + the generated subtasks and limits.
 
@@ -502,8 +511,12 @@ def assemble_statement_markdown(meta: Meta) -> str:
         if placeholder not in text:
             raise HarnessError(
                 f"{meta.id}: statement.md must include the shared partial with {placeholder}")
-        partial = (STATEMENT_DIR / filename).read_text(encoding="utf-8")
-        text = text.replace(placeholder, partial.strip())
+        partial = (STATEMENT_DIR / filename).read_text(encoding="utf-8").strip()
+        if filename == "author.md" and meta.page_break_before_contacts:
+            # layout only: start the partial's ## Contacts : on a new page
+            _require(partial.count("\n## Contacts :") == 1, "statement/author.md must hold one ## Contacts :")
+            partial = partial.replace("\n## Contacts :", "\n" + PAGE_BREAK_MARKUP + "\n\n## Contacts :")
+        text = text.replace(placeholder, partial)
 
     for placeholder, section in (("{{subtasks}}", subtask_section(meta)),
                                  ("{{limits}}", limits_section(meta))):

@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$r \\leq 10^5$ และ $Q \\leq 50$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่เช็กทีละเลขในทุกช่วงไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "โคมสีแดงกี่ดวง"
 }

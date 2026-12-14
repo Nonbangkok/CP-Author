@@ -37,6 +37,8 @@ const T &CP::vector<T>::at(size_t index) const;
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -100,6 +102,8 @@ out_of_range
 เวกเตอร์ที่สร้างด้วย `CP::vector<int> v(3)` มีขนาดและความจุเท่ากับ $3$ ดัชนี
 $0$ กับ $2$ จึงอยู่ในช่วง ส่วนดัชนี $3$ ซึ่งเท่ากับ `size()` พอดี และดัชนี
 $100$ อยู่นอกช่วงทั้งคู่
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

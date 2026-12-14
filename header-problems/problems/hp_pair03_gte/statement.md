@@ -35,6 +35,8 @@ bool CP::pair<T1, T2>::operator>=(const CP::pair<T1, T2> &other) const;
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -103,6 +105,8 @@ $b_i$ แทนสมาชิก `first` และ `second` ของคู่�
 `clamp_low` ไม่เปลี่ยนอะไร คู่ที่สาม $(2, 4)$ มี `first` เท่ากันแต่ `second`
 น้อยกว่า จึงน้อยกว่าค่าขั้นต่ำและถูกยกขึ้นเป็น $(2, 5)$ คู่ที่สี่ $(9, 0)$ มี
 `first` มากกว่าจึงมากกว่าทันที แม้ `second` จะน้อยกว่า
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

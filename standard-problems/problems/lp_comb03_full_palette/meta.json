@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N, K \\leq 2{,}000$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ทาสีไล่ทีละแผ่นไม่ทัน)" }
   ],
+  "page_break_before_examples": [3],
   "pdf_probe": "สีประจำคณะครบทุกสี"
 }

@@ -41,6 +41,8 @@ const T &CP::stack<T>::min() const;
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -95,6 +97,8 @@ const T &CP::stack<T>::min() const;
 ด้วย เมื่อ `pop()` ออกไป สแตกเหลือ $30, 10, 20, 50$ ตัวบนสุดเป็น $50$ และ
 `min()` ต้อง <b>กลับไปเป็น</b> $10$ ซึ่งเป็นตัวน้อยที่สุดของสมาชิกที่เหลือ
 จากนั้น `push(5)` ทำให้ `min()` เป็น $5$ อีกครั้ง
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

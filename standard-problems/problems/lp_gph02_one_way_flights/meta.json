@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$Q \\leq 10$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (BFS ใหม่ทุกคำถามไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "จำนวนเที่ยวบินที่น้อยที่สุด"
 }

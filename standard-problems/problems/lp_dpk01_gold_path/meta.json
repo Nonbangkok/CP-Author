@@ -13,5 +13,7 @@
     { "cases": 3, "percent": 30, "note": "$R, C \\leq 10$" },
     { "cases": 7, "percent": 70, "note": "$R, C \\leq 1{,}000$ (ลองทุกเส้นทางไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "เดินได้แค่ทางขวาหรือทางลง"
 }

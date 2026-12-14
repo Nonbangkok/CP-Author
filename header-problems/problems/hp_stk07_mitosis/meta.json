@@ -19,6 +19,7 @@
     "void push(const T &element);",
     "void pop();"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ทำสำเนาสมาชิก k ตัวบนสุด",
   "has_tle_subtask": false,
   "subtasks": [

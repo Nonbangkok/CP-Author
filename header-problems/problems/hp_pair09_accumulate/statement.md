@@ -42,6 +42,8 @@ CP::pair<T1, T2> sum(first + other.first, second + other.second);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -105,6 +107,8 @@ $n$ บรรทัดแรก : บรรทัดที่ $i$ $(1 \leq i \le
 สามคู่เข้าไปตามลำดับ ได้ $(2, \text{ab})$, $(7, \text{abcd})$ และ $(6, \text{abcde})$
 บรรทัดสุดท้ายคือผลของ `absorb_twice` ด้วยคู่สุดท้าย $(-1, \text{e})$ ซึ่งบวกเข้าไป
 อีกสองครั้ง ได้ $(4, \text{abcdeee})$
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

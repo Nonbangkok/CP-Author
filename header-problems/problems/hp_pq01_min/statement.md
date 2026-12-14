@@ -41,6 +41,8 @@ const T &CP::priority_queue<T, Comp>::min() const;
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ ไม่ใช่โปรแกรมที่ระบบ
@@ -88,6 +90,8 @@ const T &CP::priority_queue<T, Comp>::min() const;
 ฮีปเก็บ `{10, 40, 20, 50, 30, 20}` สมาชิกที่สำคัญที่สุดคือ `50` และที่สำคัญ
 น้อยที่สุดคือ `10` หลัง `pop()` หนึ่งครั้ง `50` ถูกนำออกไป ทำให้ `top()` คืน
 `40` ส่วน `min()` ยังคืน `10`
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

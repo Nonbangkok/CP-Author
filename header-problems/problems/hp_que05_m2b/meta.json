@@ -34,6 +34,7 @@
     "  mSize--;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ต้องเก็บค่าที่จะย้ายไว้ในตัวแปรชั่วคราวก่อน",
   "has_tle_subtask": false,
   "subtasks": [

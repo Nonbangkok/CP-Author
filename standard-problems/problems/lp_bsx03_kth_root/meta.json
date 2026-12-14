@@ -14,5 +14,7 @@
     { "cases": 2, "percent": 20, "note": "$Q \\leq 10$, $n \\leq 10^{12}$" },
     { "cases": 5, "percent": 50, "note": "$Q \\leq 10^4$, $n \\leq 10^{18}$ (ไล่ลองคำตอบทีละค่าไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "จำนวนเต็มบวกที่มากที่สุด"
 }

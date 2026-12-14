@@ -14,5 +14,6 @@
     { "cases": 2, "percent": 20, "note": "$M = 0$" },
     { "cases": 5, "percent": 50, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "งานเลี้ยงวันเกิดของน้องนนท์"
 }

@@ -13,5 +13,7 @@
     { "cases": 3, "percent": 30, "note": "ตัวอักษรใน $W$ ไม่ซ้ำกันเลย" },
     { "cases": 7, "percent": 70, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "เรียงตามลำดับพจนานุกรม"
 }

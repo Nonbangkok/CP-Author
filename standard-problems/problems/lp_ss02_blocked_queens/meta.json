@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 9$" },
     { "cases": 5, "percent": 50, "note": "$N \\leq 12$ (ไล่ทุก permutation แล้วค่อยตรวจไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "ช่องที่กระเบื้องแตก"
 }

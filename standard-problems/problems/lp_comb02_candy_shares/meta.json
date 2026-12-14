@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N, K \\leq 2{,}000$ และ $Q \\leq 5$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ไล่ DP ทีละเด็กทีละจำนวนลูกอมไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "แจกลูกอมได้กี่แบบ"
 }

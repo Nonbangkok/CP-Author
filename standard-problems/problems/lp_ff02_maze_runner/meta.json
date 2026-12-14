@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$R, C \\leq 100$" },
     { "cases": 4, "percent": 40, "note": "$R, C \\leq 1{,}000$ (ต้องเป็น $O(RC)$)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "จำนวนก้าวที่น้อยที่สุด"
 }

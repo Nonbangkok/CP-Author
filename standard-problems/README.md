@@ -113,6 +113,14 @@ Docker image, so the PDF carries real text.
   is produced by running solution.cpp**, so a sample can never be wrong.
 * Classes from the template: `input-spec`, `geometry-data`, `sample-table`,
   `forced-page-break`. No scripts, styles or event handlers.
+* Page breaks inside generated blocks go in `meta.json` (layout only, both
+  optional): `"page_break_before_examples": [2]` starts sample 2 (any N >= 2)
+  on a new page, `"page_break_before_contacts": true` starts `Contacts :`
+  inside `{{> author}}` on a new page. Everywhere else, write
+  `<div class="forced-page-break"></div>` in statement.html. Breaks go only
+  before a section (or sample) that would otherwise be cut across two pages
+  and that fits on one page, never before one that fits whole on the page
+  before.
 * KaTeX runs in strict mode: an unknown command or bad formula fails the
   build with KaTeX's message, and a stray `$` left in the PDF fails it too.
 * Never put Thai inside math; write the words outside the `$...$`.

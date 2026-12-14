@@ -19,6 +19,7 @@
     "",
     "void raw_swap(size_t i, size_t j)\n{\n  T hold = mData[i];\n  mData[i] = mData[j];\n  mData[j] = hold;\n}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "มีสมบัติของฮีปครบทุกคู่พ่อลูก",
   "has_tle_subtask": false,
   "subtasks": [

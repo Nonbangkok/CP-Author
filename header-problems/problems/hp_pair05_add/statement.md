@@ -32,6 +32,8 @@ $(a + c, b + d)$ โดยคู่อันดับทั้งสองที
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -90,6 +92,8 @@ $n - 1$ บรรทัดแรก : บรรทัดที่ $i$ $(1 \leq i
 บรรทัดแรกคือ $(2, \text{ab}) + (5, \text{cd})$ ได้ $(7, \text{abcd})$ บรรทัดที่สองคือ
 $(5, \text{cd}) + (-1, \text{e})$ ได้ $(4, \text{cde})$ และบรรทัดสุดท้ายคือ `doubled()` ของ
 คู่แรก ซึ่งเท่ากับ $(2, \text{ab}) + (2, \text{ab})$ ได้ $(4, \text{abab})$
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

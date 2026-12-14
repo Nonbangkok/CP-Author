@@ -24,6 +24,7 @@
     "  mSize++;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "เหลือไว้เพียงตัวแรกของแต่ละช่วงที่ซ้ำกัน",
   "has_tle_subtask": true,
   "subtasks": [

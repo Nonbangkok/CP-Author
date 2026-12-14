@@ -40,6 +40,8 @@ $O(\text{size()})$ ทุกครั้ง และจะได้ Time Limit 
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -100,6 +102,8 @@ $O(\text{size()})$ ทุกครั้ง และจะได้ Time Limit 
 จึงได้ `size()` เป็น $0$ หลังจากนั้นคิวต้องยังใช้งานได้ `push(77)` และ
 `push(88)` ทำให้คิวเป็น $77, 88$
 
+<div style="page-break-after: always;"></div>
+
 ## การทดสอบใน grader :
 
 ข้อมูลเข้าของ grader เป็นชุดคำสั่ง ประกอบด้วยหลายบล็อก แต่ละบล็อกเริ่มจาก
@@ -139,5 +143,7 @@ $O(\text{size()})$ ทุกครั้ง และจะได้ Time Limit 
 {{subtasks}}
 
 {{limits}}
+
+<div style="page-break-after: always;"></div>
 
 {{> author}}

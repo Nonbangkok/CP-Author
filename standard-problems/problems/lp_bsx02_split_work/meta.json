@@ -14,5 +14,7 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 1{,}000$, $a_i \\leq 100$" },
     { "cases": 5, "percent": 50, "note": "$N \\leq 10^5$, $a_i \\leq 10^9$ (ไล่ลองคำตอบทีละค่าไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "งานที่หนักที่สุดของแต่ละคน"
 }

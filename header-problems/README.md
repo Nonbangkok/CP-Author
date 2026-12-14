@@ -72,8 +72,12 @@ are already English-only, and nothing else in the directory is affected):
 5. `<b>…</b>` for emphasis (the template's own markup), `<br>` for a line
    break, `` `code` `` for identifiers. `<div style="page-break-after:
    always;"></div>` forces a page break — use it only where it actually
-   improves the split (`hp_que09_reverse` puts one before `## Constraints :`).
-   Any other raw HTML is escaped into visible text on purpose.
+   improves the split (`hp_que09_reverse` puts one before `## Input :`).
+   Any other raw HTML is escaped into visible text on purpose. A break
+   before `## Contacts :`, which sits inside `{{> author}}`, is
+   `"page_break_before_contacts": true` in meta.json. Break only before a
+   section that would otherwise be cut across two pages and that fits on one
+   page, never before one that fits whole on the page before.
 6. Keep the problem's meaning. This is a reformat, not a rewrite: the sample,
    the bounds and the grader description must still say what they said.
 

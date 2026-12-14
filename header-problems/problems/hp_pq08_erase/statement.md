@@ -43,6 +43,8 @@ void CP::priority_queue<T, Comp>::erase(const T &value);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ ไม่ใช่โปรแกรมที่ระบบ
@@ -96,6 +98,8 @@ void CP::priority_queue<T, Comp>::erase(const T &value);
 <b>หนึ่งตัว</b> เหลือสมาชิก `5` ตัว และยังมี `50` อีกตัวเป็น `top()` ส่วน
 `erase(7)` ไม่พบค่า `7` ในฮีป จึงไม่เปลี่ยนอะไรเลย สุดท้ายไล่เอาสมาชิกออก
 ทั้งหมดได้ `50 40 30 20 10`
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

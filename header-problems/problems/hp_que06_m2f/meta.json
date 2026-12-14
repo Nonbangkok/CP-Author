@@ -34,6 +34,7 @@
     "  mSize--;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ย้อนกลับมาทางหน้าคิว",
   "has_tle_subtask": false,
   "subtasks": [

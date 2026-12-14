@@ -24,6 +24,7 @@
     "  return !less_by_second(other) && !other.less_by_second(*this);",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "เรียงด้วยสมาชิกตัวที่สองก่อน ถ้าเท่ากันจึงใช้สมาชิกตัวแรกตัดสิน",
   "has_tle_subtask": false,
   "subtasks": [

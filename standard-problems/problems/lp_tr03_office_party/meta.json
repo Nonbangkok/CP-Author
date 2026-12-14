@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 30$" },
     { "cases": 5, "percent": 50, "note": "$N \\leq 10^5$ (สายบังคับบัญชาลึกได้ถึง $10^5$ ชั้น)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "ไม่มีคู่หัวหน้ากับลูกน้องโดยตรง"
 }

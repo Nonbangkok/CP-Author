@@ -13,5 +13,6 @@
     { "cases": 3, "percent": 30, "note": "$N, Q \\leq 2{,}000$" },
     { "cases": 7, "percent": 70, "note": "ไม่มีเงื่อนไขเพิ่มเติม (เทียบทีละตัวอักษรไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "อ่านออกเสียงพร้อมกัน"
 }
