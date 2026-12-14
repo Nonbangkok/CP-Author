@@ -1,0 +1,13 @@
+{
+  "slug": "python-basics",
+  "title": "Python Basics",
+  "description": "เริ่มเขียนโปรแกรมครั้งแรกด้วย Python สำหรับน้องที่ไม่เคยเขียนโค้ดมาก่อนเลย ตั้งแต่ติดตั้งและรันโปรแกรมแรก รู้ว่า judge ตรวจยังไง ตัวแปร input/output เงื่อนไข ลูป list string ฟังก์ชัน ไปจนถึงเตรียมโค้ดให้พร้อมส่ง judge",
+  "modules": [
+    "01-getting-started",
+    "02-variables-io",
+    "03-operators-conditions",
+    "04-loops",
+    "05-lists-strings-functions",
+    "06-ready-for-the-judge"
+  ]
+}

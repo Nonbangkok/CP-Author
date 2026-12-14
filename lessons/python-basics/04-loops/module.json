@@ -1,0 +1,23 @@
+{
+  "slug": "loops",
+  "title": "Loops",
+  "summary": "ทำซ้ำด้วย while และ for, break / continue, ลูปซ้อน และอ่านตัวเลข N ตัว",
+  "lessons": [
+    {
+      "slug": "py-while-loops",
+      "title": "while Loops",
+      "summary": "while, ลูปไม่รู้จบ, break และ continue",
+      "minutes": 8,
+      "file": "py-while-loops.md",
+      "problems": []
+    },
+    {
+      "slug": "py-for-loops",
+      "title": "for Loops & range",
+      "summary": "for กับ range, สะสมค่า, อ่าน N ตัว และลูปซ้อน",
+      "minutes": 9,
+      "file": "py-for-loops.md",
+      "problems": []
+    }
+  ]
+}

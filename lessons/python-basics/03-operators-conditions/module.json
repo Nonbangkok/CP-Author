@@ -1,0 +1,23 @@
+{
+  "slug": "operators-conditions",
+  "title": "Operators & Conditions",
+  "summary": "คิดเลขให้ถูก รวมถึงหารจำนวนลบ แล้วให้โปรแกรมเลือกทางด้วย if",
+  "lessons": [
+    {
+      "slug": "py-arithmetic",
+      "title": "Arithmetic Operators",
+      "summary": "+ - * / // % **, ลำดับการคำนวณ, หารจำนวนลบ และ int ที่ไม่มีเพดาน",
+      "minutes": 9,
+      "file": "py-arithmetic.md",
+      "problems": []
+    },
+    {
+      "slug": "py-conditions",
+      "title": "Conditions: if, elif, else",
+      "summary": "เปรียบเทียบ, if / elif / else, and / or / not และการย่อหน้า",
+      "minutes": 10,
+      "file": "py-conditions.md",
+      "problems": []
+    }
+  ]
+}

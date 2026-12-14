@@ -1,0 +1,41 @@
+{
+  "slug": "lists-strings-functions",
+  "title": "Lists, Strings & Functions",
+  "summary": "เก็บหลายค่าใน list, จัดการ string และแบ่งโค้ดเป็นฟังก์ชัน",
+  "lessons": [
+    {
+      "slug": "py-lists",
+      "title": "Lists",
+      "summary": "index, IndexError, append, slicing, เรียงลำดับ และพิมพ์ list ให้ตรงรูปแบบ",
+      "minutes": 9,
+      "file": "py-lists.md",
+      "problems": [
+        {
+          "id": "lp_gs02_report_card",
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "slug": "py-strings",
+      "title": "Strings",
+      "summary": "index, วนทีละตัวอักษร, string แก้ไม่ได้ และเมธอดที่ใช้บ่อย",
+      "minutes": 7,
+      "file": "py-strings.md",
+      "problems": []
+    },
+    {
+      "slug": "py-functions",
+      "title": "Functions",
+      "summary": "def, parameter, return, scope, ส่ง list เข้าฟังก์ชัน และ sort ด้วย key",
+      "minutes": 13,
+      "file": "py-functions.md",
+      "problems": [
+        {
+          "id": "lp_stl01_leaderboard",
+          "role": "challenge"
+        }
+      ]
+    }
+  ]
+}
