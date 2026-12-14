@@ -1,0 +1,17 @@
+{
+  "slug": "loops",
+  "title": "Loops",
+  "summary": "ทำซ้ำด้วย while และ for อ่านตัวเลข N ตัว และลูปซ้อน",
+  "lessons": [
+    {
+      "slug": "cpp-loops",
+      "title": "Loops: while and for",
+      "summary": "while, for, อ่าน N ตัวแล้วรวม, break กับ continue และลูปซ้อน",
+      "minutes": 11,
+      "file": "cpp-loops.md",
+      "problems": [
+        { "id": "lp_gs02_report_card", "role": "practice" }
+      ]
+    }
+  ]
+}

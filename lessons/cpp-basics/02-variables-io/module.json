@@ -1,0 +1,23 @@
+{
+  "slug": "variables-io",
+  "title": "Variables, Input & Output",
+  "summary": "เก็บค่าในตัวแปร เลือกชนิดข้อมูล รับค่าด้วย cin และพิมพ์ผลให้ตรงรูปแบบ",
+  "lessons": [
+    {
+      "slug": "cpp-variables-types",
+      "title": "Variables and Types",
+      "summary": "ตัวแปร การกำหนดค่า และชนิด int, long long, double, char, string, bool",
+      "minutes": 11,
+      "file": "cpp-variables-types.md",
+      "problems": []
+    },
+    {
+      "slug": "cpp-input-output",
+      "title": "Reading Input and Printing Output",
+      "summary": "cin, cout, ช่องว่างใน output, '\\n' กับ endl และพิมพ์ทศนิยมด้วย fixed กับ setprecision",
+      "minutes": 10,
+      "file": "cpp-input-output.md",
+      "problems": []
+    }
+  ]
+}

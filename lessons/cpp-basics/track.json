@@ -1,0 +1,13 @@
+{
+  "slug": "cpp-basics",
+  "title": "C++ Basics",
+  "description": "คอร์สแรกสำหรับน้องที่ยังไม่เคยเขียนโปรแกรมเลย เริ่มจากติดตั้งและเขียนโปรแกรมแรก รู้ว่า judge ตรวจโค้ดยังไง แล้วไล่ไปทีละเรื่อง ตัวแปร รับค่าและพิมพ์ผล เงื่อนไข ลูป อาเรย์ string ฟังก์ชัน จนพร้อมส่งโจทย์จริงบน judge ของเรา",
+  "modules": [
+    "01-getting-started",
+    "02-variables-io",
+    "03-operators-conditions",
+    "04-loops",
+    "05-arrays-strings-functions",
+    "06-ready-for-the-judge"
+  ]
+}
