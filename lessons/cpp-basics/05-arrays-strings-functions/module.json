@@ -1,0 +1,31 @@
+{
+  "slug": "arrays-strings-functions",
+  "title": "Arrays, Strings & Functions",
+  "summary": "เก็บข้อมูลหลายตัวใน vector จัดการข้อความทีละตัวอักษร และแบ่งโค้ดเป็นฟังก์ชัน",
+  "lessons": [
+    {
+      "slug": "cpp-arrays-vectors",
+      "title": "Arrays and vector",
+      "summary": "index เริ่มที่ 0, vector, size, push_back และอันตรายของการหยิบเกินขอบ",
+      "minutes": 9,
+      "file": "cpp-arrays-vectors.md",
+      "problems": []
+    },
+    {
+      "slug": "cpp-strings",
+      "title": "Strings and Characters",
+      "summary": "string เป็นอาเรย์ของ char, ASCII, ต่อและเทียบ string, getline และกับดัก cin >> ตามด้วย getline",
+      "minutes": 10,
+      "file": "cpp-strings.md",
+      "problems": []
+    },
+    {
+      "slug": "cpp-functions",
+      "title": "Functions",
+      "summary": "parameter, return, void, scope และส่งค่าแบบสำเนากับแบบ reference",
+      "minutes": 11,
+      "file": "cpp-functions.md",
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "getting-started",
+  "title": "Getting Started",
+  "summary": "โปรแกรมคืออะไร เขียนและรันโปรแกรมแรก แล้วดูว่า judge ตรวจโค้ดยังไง",
+  "lessons": [
+    {
+      "slug": "cpp-first-program",
+      "title": "Your First C++ Program",
+      "summary": "compile คืออะไร ติดตั้ง g++ เขียน Hello, World และอ่าน error ตอน compile ไม่ผ่าน",
+      "minutes": 13,
+      "file": "cpp-first-program.md",
+      "problems": []
+    },
+    {
+      "slug": "cpp-how-the-judge-works",
+      "title": "How the Judge Checks Your Program",
+      "summary": "input/output, judge เทียบคำตอบยังไง และผลตรวจแต่ละแบบแปลว่าอะไร",
+      "minutes": 12,
+      "file": "cpp-how-the-judge-works.md",
+      "problems": []
+    }
+  ]
+}

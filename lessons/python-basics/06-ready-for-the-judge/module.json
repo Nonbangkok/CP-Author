@@ -1,0 +1,24 @@
+{
+  "slug": "ready-for-the-judge",
+  "title": "Ready for the Judge",
+  "summary": "อ่าน input ทุกรูปแบบ อ่านให้เร็ว รับมือเลขใหญ่ และเช็กลิสต์ก่อนส่ง",
+  "lessons": [
+    {
+      "slug": "py-ready-for-the-judge",
+      "title": "Ready for the Judge",
+      "summary": "อ่านจนจบ input, sys.stdin, เลขใหญ่กับความเร็ว, รูปแบบ output และเช็กลิสต์ก่อนส่ง",
+      "minutes": 16,
+      "file": "py-ready-for-the-judge.md",
+      "problems": [
+        {
+          "id": "lp_gs01_piggy_bank",
+          "role": "example"
+        },
+        {
+          "id": "lp_gs03_mod_product",
+          "role": "practice"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "operators-conditions",
+  "title": "Operators & Conditions",
+  "summary": "คิดเลขให้ถูก โดยเฉพาะการหารจำนวนเต็มกับ % แล้วให้โปรแกรมตัดสินใจด้วย if",
+  "lessons": [
+    {
+      "slug": "cpp-arithmetic",
+      "title": "Arithmetic and Integer Division",
+      "summary": "ลำดับการคิด หารจำนวนเต็มตัดเศษ % กับจำนวนลบ แปลงเป็น double และ += ++",
+      "minutes": 10,
+      "file": "cpp-arithmetic.md",
+      "problems": []
+    },
+    {
+      "slug": "cpp-conditions",
+      "title": "Making Decisions with if",
+      "summary": "เครื่องหมายเปรียบเทียบ if / else if / else, &&, ||, ! และกับดักที่ compile ผ่าน",
+      "minutes": 10,
+      "file": "cpp-conditions.md",
+      "problems": []
+    }
+  ]
+}

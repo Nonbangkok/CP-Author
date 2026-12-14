@@ -1,0 +1,25 @@
+{
+  "slug": "ready-for-the-judge",
+  "title": "Ready for the Judge",
+  "summary": "อ่าน input ทุกรูปแบบ อ่านให้ไว กันตัวเลขล้น และเช็กให้ครบก่อนส่ง",
+  "lessons": [
+    {
+      "slug": "cpp-reading-input",
+      "title": "Reading Input in Every Shape",
+      "summary": "บอกจำนวนมาก่อน หลายคำถาม ตาราง อ่านจนหมด input และ fast I/O",
+      "minutes": 12,
+      "file": "cpp-reading-input.md",
+      "problems": [
+        { "id": "lp_gs01_piggy_bank", "role": "practice" }
+      ]
+    },
+    {
+      "slug": "cpp-before-you-submit",
+      "title": "Before You Submit",
+      "summary": "overflow กลายเป็น Runtime Error, ล้นก่อนเก็บ, รูปแบบ output, bits/stdc++.h และรายการเช็กก่อนส่ง",
+      "minutes": 11,
+      "file": "cpp-before-you-submit.md",
+      "problems": []
+    }
+  ]
+}
