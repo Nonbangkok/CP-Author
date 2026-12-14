@@ -15,9 +15,13 @@
       "slug": "py-conditions",
       "title": "Conditions: if, elif, else",
       "summary": "เปรียบเทียบ, if / elif / else, and / or / not และการย่อหน้า",
-      "minutes": 10,
+      "minutes": 11,
       "file": "py-conditions.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_03_odd_or_even", "role": "practice" },
+        { "id": "c1_04_park_pass", "role": "practice" },
+        { "id": "c1_08_temperature_gap", "role": "practice" }
+      ]
     }
   ]
 }

@@ -15,9 +15,11 @@
       "slug": "py-how-the-judge-works",
       "title": "How the Judge Checks Your Program",
       "summary": "input/output, judge เทียบคำตอบยังไง และผลตรวจแต่ละแบบแปลว่าอะไร",
-      "minutes": 13,
+      "minutes": 14,
       "file": "py-how-the-judge-works.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_01_nonbangkoks_greeting", "role": "practice" }
+      ]
     }
   ]
 }

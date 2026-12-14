@@ -10,14 +10,9 @@
       "minutes": 16,
       "file": "py-ready-for-the-judge.md",
       "problems": [
-        {
-          "id": "lp_gs01_piggy_bank",
-          "role": "example"
-        },
-        {
-          "id": "lp_gs03_mod_product",
-          "role": "practice"
-        }
+        { "id": "lp_gs01_piggy_bank", "role": "example" },
+        { "id": "lp_gs03_mod_product", "role": "practice" },
+        { "id": "c1_22_nonbangkoks_practice_review", "role": "practice" }
       ]
     }
   ]

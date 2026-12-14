@@ -15,9 +15,11 @@
       "slug": "py-input-output",
       "title": "Input & Output",
       "summary": "input(), split(), map, print กับ sep / end และ f-string",
-      "minutes": 9,
+      "minutes": 10,
       "file": "py-input-output.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_02_coffee_shop_total", "role": "practice" }
+      ]
     }
   ]
 }

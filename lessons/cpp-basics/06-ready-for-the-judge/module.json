@@ -17,9 +17,11 @@
       "slug": "cpp-before-you-submit",
       "title": "Before You Submit",
       "summary": "overflow กลายเป็น Runtime Error, ล้นก่อนเก็บ, รูปแบบ output, bits/stdc++.h และรายการเช็กก่อนส่ง",
-      "minutes": 11,
+      "minutes": 12,
       "file": "cpp-before-you-submit.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_22_nonbangkoks_practice_review", "role": "practice" }
+      ]
     }
   ]
 }
