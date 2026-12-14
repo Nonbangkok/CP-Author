@@ -1,2 +1,18 @@
 # Problems that exist in the grader but are not header problems, one id per line.
 # Lessons may list them in "problems"; build.py accepts them without a source folder.
+# Camp 1 · Basics (c1_*): authored in the grader's Author workspace, linked from cpp-basics and python-basics.
+c1_01_nonbangkoks_greeting
+c1_02_coffee_shop_total
+c1_03_odd_or_even
+c1_04_park_pass
+c1_05_parcel_numbers
+c1_06_total_steps
+c1_07_count_the_digits
+c1_08_temperature_gap
+c1_09_garden_area
+c1_10_divisibility_check
+c1_11_apple_basket
+c1_12_best_quiz_score
+c1_17_message_length
+c1_18_find_a_word
+c1_22_nonbangkoks_practice_review

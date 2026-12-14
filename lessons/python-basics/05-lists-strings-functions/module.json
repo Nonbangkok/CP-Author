@@ -7,34 +7,35 @@
       "slug": "py-lists",
       "title": "Lists",
       "summary": "index, IndexError, append, slicing, เรียงลำดับ และพิมพ์ list ให้ตรงรูปแบบ",
-      "minutes": 9,
+      "minutes": 10,
       "file": "py-lists.md",
       "problems": [
-        {
-          "id": "lp_gs02_report_card",
-          "role": "practice"
-        }
+        { "id": "c1_11_apple_basket", "role": "practice" },
+        { "id": "c1_12_best_quiz_score", "role": "practice" },
+        { "id": "lp_gs02_report_card", "role": "practice" }
       ]
     },
     {
       "slug": "py-strings",
       "title": "Strings",
       "summary": "index, วนทีละตัวอักษร, string แก้ไม่ได้ และเมธอดที่ใช้บ่อย",
-      "minutes": 7,
+      "minutes": 8,
       "file": "py-strings.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_17_message_length", "role": "practice" },
+        { "id": "c1_18_find_a_word", "role": "practice" }
+      ]
     },
     {
       "slug": "py-functions",
       "title": "Functions",
       "summary": "def, parameter, return, scope, ส่ง list เข้าฟังก์ชัน และ sort ด้วย key",
-      "minutes": 13,
+      "minutes": 14,
       "file": "py-functions.md",
       "problems": [
-        {
-          "id": "lp_stl01_leaderboard",
-          "role": "challenge"
-        }
+        { "id": "c1_09_garden_area", "role": "practice" },
+        { "id": "c1_10_divisibility_check", "role": "practice" },
+        { "id": "lp_stl01_leaderboard", "role": "challenge" }
       ]
     }
   ]

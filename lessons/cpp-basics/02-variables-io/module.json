@@ -17,7 +17,9 @@
       "summary": "cin, cout, ช่องว่างใน output, '\\n' กับ endl และพิมพ์ทศนิยมด้วย fixed กับ setprecision",
       "minutes": 10,
       "file": "cpp-input-output.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_02_coffee_shop_total", "role": "practice" }
+      ]
     }
   ]
 }

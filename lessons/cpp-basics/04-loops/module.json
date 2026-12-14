@@ -7,9 +7,12 @@
       "slug": "cpp-loops",
       "title": "Loops: while and for",
       "summary": "while, for, อ่าน N ตัวแล้วรวม, break กับ continue และลูปซ้อน",
-      "minutes": 11,
+      "minutes": 12,
       "file": "cpp-loops.md",
       "problems": [
+        { "id": "c1_05_parcel_numbers", "role": "practice" },
+        { "id": "c1_06_total_steps", "role": "practice" },
+        { "id": "c1_07_count_the_digits", "role": "practice" },
         { "id": "lp_gs02_report_card", "role": "practice" }
       ]
     }

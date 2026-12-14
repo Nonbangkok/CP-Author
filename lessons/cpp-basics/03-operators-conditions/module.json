@@ -15,9 +15,13 @@
       "slug": "cpp-conditions",
       "title": "Making Decisions with if",
       "summary": "เครื่องหมายเปรียบเทียบ if / else if / else, &&, ||, ! และกับดักที่ compile ผ่าน",
-      "minutes": 10,
+      "minutes": 11,
       "file": "cpp-conditions.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_03_odd_or_even", "role": "practice" },
+        { "id": "c1_04_park_pass", "role": "practice" },
+        { "id": "c1_08_temperature_gap", "role": "practice" }
+      ]
     }
   ]
 }

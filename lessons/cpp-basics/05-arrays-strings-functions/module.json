@@ -7,25 +7,34 @@
       "slug": "cpp-arrays-vectors",
       "title": "Arrays and vector",
       "summary": "index เริ่มที่ 0, vector, size, push_back และอันตรายของการหยิบเกินขอบ",
-      "minutes": 9,
+      "minutes": 11,
       "file": "cpp-arrays-vectors.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_11_apple_basket", "role": "practice" },
+        { "id": "c1_12_best_quiz_score", "role": "practice" }
+      ]
     },
     {
       "slug": "cpp-strings",
       "title": "Strings and Characters",
       "summary": "string เป็นอาเรย์ของ char, ASCII, ต่อและเทียบ string, getline และกับดัก cin >> ตามด้วย getline",
-      "minutes": 10,
+      "minutes": 12,
       "file": "cpp-strings.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_17_message_length", "role": "practice" },
+        { "id": "c1_18_find_a_word", "role": "practice" }
+      ]
     },
     {
       "slug": "cpp-functions",
       "title": "Functions",
       "summary": "parameter, return, void, scope และส่งค่าแบบสำเนากับแบบ reference",
-      "minutes": 11,
+      "minutes": 12,
       "file": "cpp-functions.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_09_garden_area", "role": "practice" },
+        { "id": "c1_10_divisibility_check", "role": "practice" }
+      ]
     }
   ]
 }

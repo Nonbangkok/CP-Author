@@ -7,17 +7,22 @@
       "slug": "py-while-loops",
       "title": "while Loops",
       "summary": "while, ลูปไม่รู้จบ, break และ continue",
-      "minutes": 8,
+      "minutes": 9,
       "file": "py-while-loops.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_07_count_the_digits", "role": "practice" }
+      ]
     },
     {
       "slug": "py-for-loops",
       "title": "for Loops & range",
       "summary": "for กับ range, สะสมค่า, อ่าน N ตัว และลูปซ้อน",
-      "minutes": 9,
+      "minutes": 10,
       "file": "py-for-loops.md",
-      "problems": []
+      "problems": [
+        { "id": "c1_05_parcel_numbers", "role": "practice" },
+        { "id": "c1_06_total_steps", "role": "practice" }
+      ]
     }
   ]
 }
