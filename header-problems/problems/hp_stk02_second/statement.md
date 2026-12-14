@@ -47,8 +47,6 @@ const T &CP::stack<T>::second() const;
 * คัดลอกสแตกด้วย copy constructor และ copy assignment แล้วตรวจว่าสแตกต้นฉบับ
   ไม่เปลี่ยน
 
-<div style="page-break-after: always;"></div>
-
 ## Input :
 
 ข้อมูลนำเข้าในหัวข้อนี้เป็นของ `main.cpp` ที่ให้ดาวน์โหลด<br>

@@ -106,8 +106,6 @@ const T &CP::stack<T>::top() const;
 * สมาชิกชนิดจำนวนเต็มมีค่าสัมบูรณ์ไม่เกิน $4 \times 10^9$
 * สมาชิกชนิดข้อความเป็นตัวอักษรภาษาอังกฤษตัวเล็กยาวไม่เกิน $6$ ตัว
 
-<div style="page-break-after: always;"></div>
-
 {{subtasks}}
 
 {{limits}}
