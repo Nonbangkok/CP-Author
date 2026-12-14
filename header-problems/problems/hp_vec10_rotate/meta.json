@@ -15,6 +15,7 @@
   "declarations": [
     "void rotate(size_t k);"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "หมุนสมาชิกทั้งเวกเตอร์ไปทางซ้าย",
   "has_tle_subtask": true,
   "subtasks": [

@@ -37,6 +37,8 @@ void CP::stack<T>::deep_push(size_t k, const T &element);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -95,6 +97,8 @@ void CP::stack<T>::deep_push(size_t k, const T &element);
 
 เมื่อพิมพ์จากบนลงล่างจึงได้ $100, 50, 200, 40, 30, 20, 10, 300$ และมีสมาชิก
 $8$ ตัว
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

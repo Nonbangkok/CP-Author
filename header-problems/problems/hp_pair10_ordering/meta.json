@@ -34,6 +34,7 @@
     "  return 0;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ตัวดำเนินการทั้งหกตัวต้องให้คำตอบที่สอดคล้องกัน",
   "has_tle_subtask": false,
   "subtasks": [

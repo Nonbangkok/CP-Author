@@ -41,6 +41,8 @@ void CP::queue<T>::move_to_back(size_t i);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -100,6 +102,8 @@ void CP::queue<T>::move_to_back(size_t i);
 เริ่มจากคิว $10, 20, 30, 40, 50$ คำสั่ง `move_to_back(0)` ย้าย $10$ ไปท้ายคิว
 ได้ $20, 30, 40, 50, 10$ จากนั้น `move_to_back(2)` ย้าย $40$ ซึ่งเป็นสมาชิก
 ลำดับที่ $2$ ไปท้ายคิว ได้ $20, 30, 50, 10, 40$
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

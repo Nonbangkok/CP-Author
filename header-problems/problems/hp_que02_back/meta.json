@@ -32,6 +32,7 @@
     "  mSize--;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ช่องที่อยู่ก่อนช่องว่างช่องแรก",
   "has_tle_subtask": true,
   "subtasks": [

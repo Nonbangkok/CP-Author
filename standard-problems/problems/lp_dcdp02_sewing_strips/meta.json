@@ -14,5 +14,7 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 500$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกตะเข็บสุดท้ายของทุกช่วงไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "ร้านตัดเสื้อ"
 }

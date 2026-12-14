@@ -27,6 +27,7 @@
     "  return result;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ต้องแก้ค่าในตัวเองโดยตรง ไม่ใช่สร้างคู่อันดับใหม่แล้วคัดลอกกลับ",
   "has_tle_subtask": true,
   "subtasks": [

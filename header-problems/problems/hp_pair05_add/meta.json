@@ -21,6 +21,7 @@
     "// not a reference into a temporary.",
     "pair<T1, T2> plus_twice(const pair<T1, T2> &other) const { return *this + other + other; }"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "บวกสมาชิกที่อยู่ตำแหน่งเดียวกันเข้าด้วยกัน",
   "has_tle_subtask": false,
   "subtasks": [

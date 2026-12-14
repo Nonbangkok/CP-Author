@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N, M \\leq 5{,}000$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "แกะแต่ละตัว"
 }

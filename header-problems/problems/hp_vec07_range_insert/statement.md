@@ -37,6 +37,8 @@ void CP::vector<T>::range_insert(size_t pos, const std::vector<T> &values);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -94,6 +96,8 @@ void CP::vector<T>::range_insert(size_t pos, const std::vector<T> &values);
 
 ก้อน $7, 8, 9$ ถูกแทรกไว้ก่อนตำแหน่ง $2$ สมาชิก $30, 40, 50$ ที่เคยอยู่ตั้งแต่
 ตำแหน่ง $2$ จึงเลื่อนไปทางขวาสามช่องพร้อมกันในรอบเดียว
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

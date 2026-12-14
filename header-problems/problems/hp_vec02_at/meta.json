@@ -16,6 +16,7 @@
     "T &at(size_t index);",
     "const T &at(size_t index) const;"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ต้องโยนข้อยกเว้นเมื่อดัชนีอยู่นอกช่วง",
   "has_tle_subtask": false,
   "subtasks": [

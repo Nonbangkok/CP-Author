@@ -14,5 +14,7 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 5{,}000$" },
     { "cases": 4, "percent": 40, "note": "$N \\leq 50{,}000$ (ต้องเร็วกว่า $O(N^2)$)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "แตะกันแค่จุดเดียวก็นับว่าต่อกัน"
 }

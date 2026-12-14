@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 500$, $M \\leq 2{,}000$" },
     { "cases": 5, "percent": 50, "note": "ไม่มีเงื่อนไขเพิ่มเติม" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "ตั๋วฟรีหนึ่งใบใช้ได้กับการนั่งรถหนึ่งเที่ยว"
 }

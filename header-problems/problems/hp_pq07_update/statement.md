@@ -44,6 +44,8 @@ void CP::priority_queue<T, Comp>::update(size_t i, const T &value);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ ไม่ใช่โปรแกรมที่ระบบ
@@ -104,6 +106,8 @@ void CP::priority_queue<T, Comp>::update(size_t i, const T &value);
 `update(5, 99)` แทนที่ค่าในช่องสุดท้าย (ซึ่งขณะนั้นคือ `5`) ด้วย `99` ซึ่งต้อง
 เลื่อน <b>ขึ้น</b> ไปเป็นราก ทำให้ `top()` เป็น `99` สุดท้ายเมื่อไล่เอาสมาชิกออก
 ทั้งหมดจะได้ `99 50 40 30 20 10` ซึ่งเรียงจากมากไปน้อย
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

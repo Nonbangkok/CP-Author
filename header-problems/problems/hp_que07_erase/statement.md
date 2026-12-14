@@ -47,6 +47,8 @@ void CP::queue<T>::erase(size_t i);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -112,6 +114,8 @@ void CP::queue<T>::erase(size_t i);
 3. `erase(1)` สมาชิกลำดับที่ $1$ คือ $30$ เหลือ $20, 40, 60$
 
 ให้สังเกตว่าดัชนีแต่ละครั้งนับกับคิว ณ ขณะนั้น ไม่ใช่คิวตั้งต้น
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

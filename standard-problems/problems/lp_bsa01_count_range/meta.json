@@ -14,5 +14,7 @@
     { "cases": 2, "percent": 20, "note": "$N, Q \\leq 5{,}000$" },
     { "cases": 5, "percent": 50, "note": "$N, Q \\leq 40{,}000$ (ต้องตอบแต่ละคำถามเร็วกว่า $O(N)$)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "นับจำนวนสมาชิกที่มีค่าอยู่ในช่วง"
 }

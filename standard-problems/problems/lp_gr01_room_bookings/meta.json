@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 3{,}000$" },
     { "cases": 5, "percent": 50, "note": "$N \\leq 10^5$ (ต้องเร็วกว่า $O(N^2)$)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "ต้องเว้นเวลาให้แม่บ้านทำความสะอาด"
 }

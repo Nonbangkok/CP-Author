@@ -13,5 +13,7 @@
     { "cases": 4, "percent": 40, "note": "$N \\leq 1{,}000$" },
     { "cases": 6, "percent": 60, "note": "$N \\leq 30{,}000$ (ต้องเรียงเร็วกว่า $O(N^2)$)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "เรียงตามคะแนนจากมากไปน้อย"
 }

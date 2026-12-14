@@ -14,5 +14,7 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 9$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกวิธีจัดไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "ความไม่สะดวกรวมที่น้อยที่สุด"
 }

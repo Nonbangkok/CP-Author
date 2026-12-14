@@ -66,9 +66,11 @@ REQUIRED_SECTIONS = [
 
 META_KEYS = {
     "id", "title", "author", "categories", "difficulty", "collection", "time_limit_ms",
-    "memory_limit_mb", "has_tle_subtask", "subtasks", "pdf_probe", "lesson",
+    "memory_limit_mb", "has_tle_subtask", "subtasks", "pdf_probe", "lesson", "page_break_before_examples",
+    "page_break_before_contacts",
 }
-OPTIONAL_META_KEYS = {"collection", "lesson", "difficulty"}
+OPTIONAL_META_KEYS = {"collection", "lesson", "difficulty", "page_break_before_examples", "page_break_before_contacts"}
+PAGE_BREAK = '<div class="forced-page-break"></div>'
 
 
 @dataclass(frozen=True)
@@ -86,6 +88,8 @@ class Meta:
     pdf_probe: str
     lesson: str | None
     source_dir: Path
+    page_break_before_examples: tuple[int, ...] = ()
+    page_break_before_contacts: bool = False
 
     @property
     def dist_dir(self) -> Path:
@@ -172,6 +176,16 @@ def load_meta(problem_dir: Path) -> Meta:
     _require(lesson is None or (isinstance(lesson, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", lesson)),
              f"{pid}: lesson must be the slug of the lesson that uses the problem")
 
+    # Layout only: start these examples (2, 3, ...) on a new page; the examples block is
+    # generated, so statement.html cannot place a break inside it.
+    breaks = raw.get("page_break_before_examples", [])
+    _require(isinstance(breaks, list) and all(isinstance(n, int) and not isinstance(n, bool) and n >= 2 for n in breaks)
+             and breaks == sorted(set(breaks)),
+             f"{pid}: page_break_before_examples must be increasing example numbers, each at least 2")
+    # Layout only: start Contacts (inside the shared author block) on a new page.
+    contacts_break = raw.get("page_break_before_contacts", False)
+    _require(isinstance(contacts_break, bool), f"{pid}: page_break_before_contacts must be true or false")
+
     for required in ("statement.html", "gen.py", "solution.cpp"):
         _require((problem_dir / required).is_file(), f"{pid}: {required} is missing")
     _require((problem_dir / "slow.cpp").is_file() == has_tle,
@@ -184,6 +198,7 @@ def load_meta(problem_dir: Path) -> Meta:
         id=pid, title=title, author=raw["author"], categories=categories, difficulty=difficulty,
         collection=collection, time_limit_ms=time_limit, memory_limit_mb=memory_limit,
         has_tle_subtask=has_tle, subtasks=subtasks, pdf_probe=probe, lesson=lesson, source_dir=problem_dir,
+        page_break_before_examples=tuple(breaks), page_break_before_contacts=contacts_break,
     )
 
 
@@ -237,9 +252,11 @@ def sample_inputs(meta: Meta) -> list[Path]:
     return inputs
 
 
-def examples_html(samples: list[tuple[str, str]]) -> str:
+def examples_html(samples: list[tuple[str, str]], breaks: tuple[int, ...] = ()) -> str:
     parts = ["<h2>Examples :</h2>"]
     for number, (sample_in, sample_out) in enumerate(samples, start=1):
+        if number in breaks:
+            parts.append(PAGE_BREAK)
         cells = []
         for text in (sample_in, sample_out):
             body = escape_html(text.rstrip("\n"))
@@ -273,10 +290,16 @@ def assemble_statement(meta: Meta, samples: list[tuple[str, str]]) -> str:
              f"{meta.id}: statement.html must start with <h1>{meta.title}</h1> (the title in meta.json)")
     for placeholder in REQUIRED_PLACEHOLDERS:
         _require(text.count(placeholder) == 1, f"{meta.id}: statement.html must contain {placeholder} exactly once")
-    text = (text.replace("{{examples}}", examples_html(samples))
+    _require(all(n <= len(samples) for n in meta.page_break_before_examples),
+             f"{meta.id}: page_break_before_examples names an example that does not exist ({len(samples)} samples)")
+    author = (TEMPLATE_ROOT / "author.html").read_text(encoding="utf-8").strip()
+    if meta.page_break_before_contacts:
+        _require(author.count("<h2>Contacts :</h2>") == 1, "template/author.html must hold one <h2>Contacts :</h2>")
+        author = author.replace("<h2>Contacts :</h2>", PAGE_BREAK + "\n\n<h2>Contacts :</h2>")
+    text = (text.replace("{{examples}}", examples_html(samples, meta.page_break_before_examples))
                 .replace("{{subtasks}}", subtasks_html(meta))
                 .replace("{{limits}}", limits_html(meta))
-                .replace("{{> author}}", (TEMPLATE_ROOT / "author.html").read_text(encoding="utf-8").strip()))
+                .replace("{{> author}}", author))
     scan = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     _require("{{" not in scan and "}}" not in scan, f"{meta.id}: statement.html still contains an unexpanded placeholder")
     _require(not re.search(r"<script|<style|\son[a-z]+\s*=|javascript:", scan, flags=re.IGNORECASE),

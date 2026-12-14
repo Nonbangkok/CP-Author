@@ -41,6 +41,8 @@ Time Limit Exceeded
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -94,6 +96,8 @@ Time Limit Exceeded
 คิวเริ่มต้นเป็น $10, 20, 30, 40, 50$ จึงได้ `front()` เป็น $10$ และ `back()`
 เป็น $50$ หลังจาก `pop()` สองครั้งและ `push(99)` คิวกลายเป็น $30, 40, 50, 99$
 จึงได้ `front()` เป็น $30$, `back()` เป็น $99$ และ `size()` เป็น $4$
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

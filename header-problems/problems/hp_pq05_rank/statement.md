@@ -40,6 +40,8 @@ size_t CP::priority_queue<T, Comp>::rank(size_t i) const;
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ ไม่ใช่โปรแกรมที่ระบบ
@@ -90,6 +92,8 @@ size_t CP::priority_queue<T, Comp>::rank(size_t i) const;
 เก็บ `50` ซึ่งไม่มีใครสำคัญกว่า จึงได้ `rank` เป็น `0` ทั้งคู่ (สังเกตว่าทั้ง
 สองตัวสำคัญเท่ากัน จึงไม่นับกันเอง) ส่วนช่องที่ `3` เก็บ `10` ซึ่งมีสมาชิก
 สำคัญกว่าอยู่ `5` ตัว
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

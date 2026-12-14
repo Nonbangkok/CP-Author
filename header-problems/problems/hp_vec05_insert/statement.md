@@ -36,6 +36,8 @@ void CP::vector<T>::insert(size_t pos, const T &value);
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -96,6 +98,8 @@ $value$ ที่จะแทรก
 เริ่มจาก $10, 20, 30$ คำสั่ง `insert(0, 99)` ได้ $99, 10, 20, 30$ ต่อด้วย
 `insert(2, 77)` ได้ $99, 10, 77, 20, 30$ ส่วน `insert(9, 55)` มีตำแหน่งมากกว่า
 `size()` ซึ่งขณะนั้นเท่ากับ $5$ จึงไม่ทำอะไรเลย
+
+<div style="page-break-after: always;"></div>
 
 ## การทดสอบใน grader :
 

@@ -19,6 +19,7 @@
     "void push(const T &element);",
     "void pop();"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "คืนค่าสมาชิกที่น้อยที่สุดในสแตก",
   "has_tle_subtask": true,
   "subtasks": [

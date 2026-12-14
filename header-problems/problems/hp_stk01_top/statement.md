@@ -108,6 +108,8 @@ const T &CP::stack<T>::top() const;
 
 {{subtasks}}
 
+<div style="page-break-after: always;"></div>
+
 {{limits}}
 
 {{> author}}

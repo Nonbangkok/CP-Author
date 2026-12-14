@@ -22,6 +22,7 @@
     "bool operator<(const pair<T1, T2> &other) const { return !(*this >= other); }",
     "bool operator<=(const pair<T1, T2> &other) const { return other >= *this; }"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "คู่อันดับที่เท่ากันทุกตำแหน่งต้องคืนค่าจริง",
   "has_tle_subtask": false,
   "subtasks": [

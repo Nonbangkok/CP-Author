@@ -34,6 +34,7 @@
     "  mSize--;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ย้ายข้อมูลเพียงฝั่งที่สั้นกว่า",
   "has_tle_subtask": true,
   "subtasks": [

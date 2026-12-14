@@ -47,6 +47,8 @@ $O(\text{size()})$ ทุกครั้ง และจะได้ Time Limit 
 
 {{> rules}}
 
+<div style="page-break-after: always;"></div>
+
 ## คำอธิบายฟังก์ชัน main :
 
 ไฟล์ `main.cpp` ที่ให้ดาวน์โหลดเป็นโปรแกรมทดลองสั้น ๆ <b>ไม่ใช่</b> โปรแกรมที่
@@ -106,6 +108,8 @@ $O(\text{size()})$ ทุกครั้ง และจะได้ Time Limit 
 `push_front(8)` ได้ $8, 7, 10, 20, 30$ จึงได้ `front()` เป็น $8$, `back()`
 เป็น $30$ และ `size()` เป็น $5$
 
+<div style="page-break-after: always;"></div>
+
 ## การทดสอบใน grader :
 
 ข้อมูลเข้าของ grader เป็นชุดคำสั่ง ประกอบด้วยหลายบล็อก แต่ละบล็อกเริ่มจาก
@@ -143,5 +147,7 @@ $O(\text{size()})$ ทุกครั้ง และจะได้ Time Limit 
 {{subtasks}}
 
 {{limits}}
+
+<div style="page-break-after: always;"></div>
 
 {{> author}}

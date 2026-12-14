@@ -14,5 +14,6 @@
     { "cases": 3, "percent": 30, "note": "$N \\leq 9$" },
     { "cases": 4, "percent": 40, "note": "ไม่มีเงื่อนไขเพิ่มเติม (ลองทุกวิธีแบ่งกลุ่มไม่ทัน)" }
   ],
+  "page_break_before_examples": [2],
   "pdf_probe": "คะแนนรวมที่มากที่สุด"
 }

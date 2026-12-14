@@ -14,5 +14,7 @@
     { "cases": 2, "percent": 20, "note": "$N \\leq 50{,}000$ และมีคำที่ต่างกันไม่เกิน $20$ คำ" },
     { "cases": 5, "percent": 50, "note": "$N \\leq 50{,}000$ (ไม่มีเงื่อนไขเพิ่มเติม)" }
   ],
+  "page_break_before_examples": [2],
+  "page_break_before_contacts": true,
   "pdf_probe": "นับรวมครั้งนี้ด้วย"
 }

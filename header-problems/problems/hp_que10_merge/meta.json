@@ -34,6 +34,7 @@
     "  mSize--;",
     "}"
   ],
+  "page_break_before_contacts": true,
   "pdf_probe": "ต้องจองที่เผื่อไว้ให้พอในครั้งเดียว",
   "has_tle_subtask": true,
   "subtasks": [
